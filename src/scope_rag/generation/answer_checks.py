@@ -6,6 +6,14 @@ import re
 # 功能：核对已知限定、确定性表达和句内触发条件，返回可用于一次修正的错误。
 def answer_issues(answer, text, cited_evidence, parents):
     issues = []
+    if answer.status == "answered" and re.search(
+        r"(?:本轮|当前|所提供的)?证据(?:未|没有)(?:提供|包含|说明)[^。\n]{0,100}"
+        r"(?:无法确认|不能确认)",
+        text,
+    ):
+        issues.append(
+            "回答承认缺少所需证据且无法确认，status不能为answered；保留已知事实并标记insufficient_evidence"
+        )
     if (
         answer.status == "answered"
         and any(re.search(r"(?:详情页|详情页面).*?为准", e["text"]) for e in cited_evidence)

@@ -18,7 +18,7 @@ class PolicyApiTests(unittest.TestCase):
         with (
             patch("scope_rag.api.policy.get_runtime", return_value=runtime),
             patch(
-                "scope_rag.generation.evidence.assemble_policy_evidence",
+                "scope_rag.pipelines.adaptive_qa.assemble_policy_evidence",
                 return_value={"status": "insufficient_evidence", "evidence": []},
             ) as assemble,
         ):

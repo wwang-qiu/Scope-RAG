@@ -15,7 +15,9 @@ def flowchart_unavailable(question, package):
 
 
 # 功能：只把已组装证据交给生成适配器，校验引用并从可信证据映射来源。
-def answer_from_evidence(question, package, client=None, *, allow_candidates=False):
+def answer_from_evidence(
+    question, package, client=None, *, allow_candidates=False, require_insufficient=False
+):
     if not question.strip() or len(question) > 2000:
         raise ValueError("问题不能为空且不能超过2000字符")
     if package["status"] == "needs_clarification":
@@ -58,6 +60,8 @@ def answer_from_evidence(question, package, client=None, *, allow_candidates=Fal
             raise ValueError("生成前缺少必需父上下文")
     if client is None:
         raise ValueError("请在本机配置DeepSeek API Key后再调用生成")
+    if require_insufficient and hasattr(client, "evidence_incomplete"):
+        client.evidence_incomplete = True
     answer = client.answer(question, package["context"])
     usages = [dict(getattr(client, "last_usage", {}))]
     revision_count = 0
@@ -66,6 +70,10 @@ def answer_from_evidence(question, package, client=None, *, allow_candidates=Fal
         inline = re.findall(r"\[([EP]\d+)\]", text)
         citations = list(dict.fromkeys(answer.citations))
         issues = []
+        if require_insufficient and answer.status == "answered":
+            issues.append(
+                "多轮检索证据未确认充足，必须说明缺口并返回insufficient_evidence或needs_clarification"
+            )
         if any(cid not in mapping for cid in [*inline, *citations]) or set(inline) != set(
             citations
         ):

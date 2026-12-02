@@ -22,7 +22,7 @@
     "semantic_review": "assistant_review_of_targeted_issues"
   },
   "automated_tests": {
-    "passed": 80,
+    "passed": 96,
     "scope": "program_behaviour_not_answer_accuracy",
     "removed_legacy_entrypoint_tests": 18
   },
@@ -55,5 +55,31 @@
       "removed_flow_generation_calls": 0,
       "paid_generation_calls_during_migration": 0
     }
+  },
+  "adaptive_extension": {
+    "new_tests": 16,
+    "router": "rule-based",
+    "max_retrieval_rounds": 3,
+    "session_memory": "6 user questions / 30 minutes / 128 sessions / local memory",
+    "integration": "real Milvus and ONNX; simulated generation transport; five scenarios passed",
+    "live_generation_validation": {
+      "report": "adaptive-live-20261202T103745358335Z.json",
+      "http_success": "5/5",
+      "multi_actual_rounds": 3,
+      "reported_llm_calls": 7,
+      "reported_tokens": 14070,
+      "semantic_review": "five-case initial run preserved with one followup status issue; targeted fix and two-case recheck passed",
+      "independent_test": false,
+      "targeted_recheck": {
+        "report": "adaptive-followup-20261202T105052880386Z.json",
+        "sha256": "0c8ef3e2a07087a535e7b4577b695193e7a6800621a4941de6f0e78cab37e1f9",
+        "http_success": "2/2",
+        "review": "assistant reviewed targeted status and scope conditions",
+        "reported_llm_calls": 4,
+        "reported_tokens": 7878,
+        "independent_test": false
+      }
+    },
+    "old_scores_apply_to_adaptive_extension": false
   }
 }

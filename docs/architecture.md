@@ -25,28 +25,25 @@ BGE使用CLS、L2归一化，输出404×512 float32向量，逐行对应chunk_id
 
 ```mermaid
 flowchart TD
-    A[问题和明确商家品类] --> B[输入校验与范围准入过滤]
-    B --> C[同一BGE编码问题]
-    C --> D[Milvus向量召回20]
-    B --> E[BM25召回20]
-    D --> F[RRF融合 k=60]
-    E --> F
-    F --> G[前10候选 BGE reranker重排]
-    G --> H[前5证据和必需父上下文 预算与快照校验]
-    H --> I{证据可用}
-    I -->|否| J[资料不足或明确错误]
-    I -->|是| K[DeepSeek结构化生成]
-    K --> L[引用与有限条件检查]
-    L -->|失败且未修正| M[最多修正一次]
-    M --> N[再次检查]
-    N -->|失败| O[返回生成错误]
-    N -->|通过| P[答案与来源]
-    L -->|通过| P
+    Q[问题与会话ID] --> R[规则路由 / 追问消歧]
+    R -->|白名单交流| D[固定直接回复 零检索]
+    R -->|单轮| S[固定范围 混合召回 重排]
+    R -->|多条件| M[检索并合并候选]
+    M --> G[规范证据组装与模型充分性评估]
+    G -->|不足且未到3轮| W[改写补充查询]
+    W --> M
+    G -->|充足或达到停止条件| E[有界证据包]
+    S --> E
+    E --> A[生成与引用 条件检查]
+    A -->|失败| C[最多一次答案修正]
+    C --> F[再次检查 仍失败返回错误]
+    A --> O[答案 引用 检索轨迹 用量]
 ```
 
-调用入口：`api/policy.py`；检索在`retrieval/`，证据组装在`generation/evidence.py`，问答编排在`pipelines/qa.py`，模型适配在`generation/deepseek.py`，有限内容规则在`generation/answer_checks.py`。默认所有问题独立检索，无跨轮语义记忆。
 
-商家、品类来自页面选择，系统尚不自动解决“下拉框汽车、问题电脑”的冲突。未知范围不放开，第三方七天无理由通用来源显式登记。前5是当前配置，不表示任意问题用5条就足够；父上下文补齐仍受预算约束。证据预算以BGE tokenizer作为参考，并非DeepSeek tokenizer的精确计数；不能声称已精确计算生成模型上下文长度。
+调用入口：`api/policy.py`；检索在`retrieval/`，证据组装在`generation/evidence.py`，问答编排在`pipelines/qa.py`，模型适配在`generation/deepseek.py`，有限内容规则在`generation/answer_checks.py`。当前编排入口为`pipelines/adaptive_qa.py`，旧`pipelines/qa.py`只负责证据后的生成与修正。`retrieval/adaptive.py`做规则路由，`retrieval/self_rag.py`做有界循环，`generation/planning.py`定义评估与消歧Schema，`memory.py`保存有界用户历史。
+
+商家、品类来自页面选择，系统尚不自动解决“下拉框汽车、问题电脑”的冲突。未知范围不放开，第三方七天无理由通用来源显式登记。单轮前5、多轮合并重排后上限10条是当前配置，不表示任意问题都能覆盖；父上下文补齐仍受预算约束。证据预算以BGE tokenizer作为参考，并非DeepSeek tokenizer的精确计数；不能声称已精确计算生成模型上下文长度。
 
 Milvus用FLAT/COSINE，小规模精确搜索，不宣称ANN性能优势。BM25按同一准入范围工作，RRF融合名次而非直接相加不同量纲分数，重排分数不等于回答正确概率。
 
@@ -65,3 +62,17 @@ Milvus用FLAT/COSINE，小规模精确搜索，不宣称ANN性能优势。BM25�
 密钥仅后端进程持有；健康接口检查进程，就绪接口检查配置、模型文件、快照与集合存在，不调用外部模型也不预热权重。首次问答可能包含加载开销。来源通过chunk_id→locator/block/位置→解析原文和官方URL追溯。
 
 评测与复现见 [验收报告](evaluation.md)、[交付说明](deployment.md)。
+
+## 多轮检索的停止条件与状态
+
+最多3轮，每轮至多一个新的查询，候选按chunk_id去重，使用原问题重新排序。评估看到的是已经组装且通过范围、哈希、准入检查的证据，不是任意召回全文。新证据也必须携带父上下文，不能为了补答案放开213条隔离材料。
+
+充分性评估输出relevant/sufficient/missing_aspect/queries。足够则提前结束；查询重复、无新候选或达到上限仍不充足时，整体答案只能为insufficient_evidence或needs_clarification，可分句引用已知事实。控制JSON格式错误或调用失败视为生成服务错误，不伪装成已找到答案。
+
+直接交流不调用模型，仅限精确白名单。自动模式由规则识别多条件问题；没有复制参考项目的工具Agent分支。控制调用最多512输出token、30秒；答案最多1024输出token、90秒；不存在自动网络重试。最坏包含一次消歧、3次评估及2次答案请求，最多6次模型调用，不代表每次都会用满。
+
+## 会话数据流
+
+API接受可选session_id、strategy(auto/single/multi)和max_retrieval_rounds(1至3)。返回effective_question、memory_used、strategy、retrieval_rounds、trace、llm_calls、generation_calls及用量。generation_calls仅统计答案及修正；llm_calls包含消歧和充分性评估。usage汇总已报告的模型用量，缺报用usage_complete=false标记，不当平台完整账单。
+
+会话只保存最多6个已消歧的用户问题，用最近3条消解追问；不保存助手答案作为事实，不把历史引用直接搬进本轮。商家/品类/候选开关改变或DELETE /api/v1/sessions/{session_id}会清除历史。服务重启清空全部会话，30分钟过期，容量128，只有本机内存，不是跨设备长记忆。

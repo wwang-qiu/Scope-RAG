@@ -42,6 +42,9 @@ SYSTEM_PROMPT = (
     "纯拒答没有需要支持的政策事实时，citations应为空列表，answer正文不出现E编号；不得为凑引用列出全部材料。"
     '纯拒答结构示例：{"status":"insufficient_evidence","answer":"本轮证据未提供相关时限，无法确认。","citations":[]}。'
     "每个政策结论在正文中用[E1]等编号引用，citations列出实际使用的全部E编号。不要生成网址。"
+    "若回答指出本轮证据缺少用户所需条件而无法确认，整体status必须是insufficient_evidence，"
+    "不能因为附带列出了其他政策事实就标成answered。安装后排除条款是独立限制，"
+    "不要据此推断安装就意味着不满足商品完好等其他通用条件。"
     "只输出json对象，不输出思考过程或Markdown代码围栏。"
     'JSON结构示例：{"status":"answered","answer":"结论、必要条件及限定。[E1]","citations":["E1"]}。'
     "status仅允许answered、insufficient_evidence、needs_clarification；answered必须有支持结论的引用。"
@@ -58,6 +61,9 @@ class DeepSeekClient:
         self.transport = transport
         self.last_usage = {}
         self.last_diagnostics = {}
+        self.call_count = 0
+        self.usage_events = []
+        self.evidence_incomplete = False
 
     # 功能：仅根据本地检查结果修正一次；网络错误不自动重试。
     def revise(self, question, context, previous, issues):
@@ -79,7 +85,16 @@ class DeepSeekClient:
         if len(question) > 2000:
             raise ValueError("问题超过2000字符")
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT
+                + (
+                    "本次多轮检索未确认全部证据充足。不得输出answered；可说明已知事实并引用，"
+                    "但整体status必须是insufficient_evidence或needs_clarification。"
+                    if self.evidence_incomplete
+                    else ""
+                ),
+            },
             {
                 "role": "user",
                 "content": json.dumps(
@@ -98,13 +113,51 @@ class DeepSeekClient:
                 }
             )
             messages.append({"role": "user", "content": json.dumps(feedback, ensure_ascii=False)})
+        content = self._request_content(messages, task="answer", revision=feedback is not None)
+        # 只接受完整包裹的代码围栏，不从解释文字或截断内容中猜取JSON片段。
+        fence = re.fullmatch(r"```(?:json)?\s*\n([\s\S]*?)\n```", content)
+        if fence:
+            content = fence.group(1).strip()
+        self.last_diagnostics["stage"] = "answer_schema"
+        try:
+            answer = ModelAnswer.model_validate_json(content, strict=True)
+        except ValidationError as exc:
+            errors = exc.errors(include_input=False, include_context=False, include_url=False)
+            self.last_diagnostics["schema_error_types"] = sorted(
+                {error["type"] for error in errors}
+            )
+            if any(error["type"] == "json_invalid" for error in errors):
+                raise ValueError("DeepSeek content不是完整合法JSON；未提取或猜测答案") from None
+            descriptions = []
+            for error in errors:
+                location = error.get("loc", ())
+                field = (
+                    location[0]
+                    if location and location[0] in {"status", "answer", "citations"}
+                    else "unknown_field"
+                )
+                descriptions.append(f"{field}:{error['type']}")
+            detail = ", ".join(dict.fromkeys(descriptions))
+            raise ValueError(
+                f"DeepSeek JSON字段不符合答案Schema：{detail}；要求status、answer、citations"
+            ) from None
+        if not answer.answer.strip():
+            raise ValueError("DeepSeek JSON中的answer正文为空")
+        self.last_diagnostics["stage"] = "validated_model_answer"
+        return answer
+
+    # 功能：统一发送JSON请求，校验HTTP封装与结束原因，保留脱敏诊断和逐次用量。
+    def _request_content(self, messages, *, task, revision=False):
         # 这是保守输入字符护栏，不冒充DeepSeek分词器的精确token计数。
         if len(json.dumps(messages, ensure_ascii=False)) > 16000:
             raise ValueError("完整问题、证据和系统提示超过输入字符护栏")
-        self.last_diagnostics["stage"] = "transport"
+        self.last_usage = {}
+        self.last_diagnostics = {"stage": "transport", "task": task, "revision": revision}
+        self.call_count += 1
         try:
             with httpx.Client(
-                timeout=httpx.Timeout(90, connect=10), transport=self.transport
+                timeout=httpx.Timeout(90 if task == "answer" else 30, connect=10),
+                transport=self.transport,
             ) as client:
                 response = client.post(
                     "https://api.deepseek.com/chat/completions",
@@ -114,7 +167,7 @@ class DeepSeekClient:
                         "messages": messages,
                         "response_format": {"type": "json_object"},
                         "thinking": {"type": "disabled"},
-                        "max_tokens": 1024,
+                        "max_tokens": 1024 if task == "answer" else 512,
                         "stream": False,
                     },
                 )
@@ -154,6 +207,7 @@ class DeepSeekClient:
                 for key in ("prompt_tokens", "completion_tokens", "total_tokens")
                 if type(usage.get(key)) is int and usage[key] >= 0
             }
+        self.usage_events.append(dict(self.last_usage))
         finish = choice.get("finish_reason")
         self.last_diagnostics["finish_reason"] = (
             finish
@@ -180,34 +234,20 @@ class DeepSeekClient:
         content = content.strip()
         if not content:
             raise ValueError("DeepSeek返回空白content（JSON模式未产生有效结果）；请稍后单次重试")
-        # 只接受完整包裹的代码围栏，不从解释文字或截断内容中猜取JSON片段。
+        return content
+
+    # 功能：以严格结构请求追问消歧或证据评估，不从模型自由文字猜测控制指令。
+    def control_json(self, task, instructions, data, schema):
+        messages = [
+            {"role": "system", "content": instructions},
+            {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
+        ]
+        content = self._request_content(messages, task=task)
         fence = re.fullmatch(r"```(?:json)?\s*\n([\s\S]*?)\n```", content)
         if fence:
             content = fence.group(1).strip()
-        self.last_diagnostics["stage"] = "answer_schema"
         try:
-            answer = ModelAnswer.model_validate_json(content, strict=True)
-        except ValidationError as exc:
-            errors = exc.errors(include_input=False, include_context=False, include_url=False)
-            self.last_diagnostics["schema_error_types"] = sorted(
-                {error["type"] for error in errors}
-            )
-            if any(error["type"] == "json_invalid" for error in errors):
-                raise ValueError("DeepSeek content不是完整合法JSON；未提取或猜测答案") from None
-            descriptions = []
-            for error in errors:
-                location = error.get("loc", ())
-                field = (
-                    location[0]
-                    if location and location[0] in {"status", "answer", "citations"}
-                    else "unknown_field"
-                )
-                descriptions.append(f"{field}:{error['type']}")
-            detail = ", ".join(dict.fromkeys(descriptions))
-            raise ValueError(
-                f"DeepSeek JSON字段不符合答案Schema：{detail}；要求status、answer、citations"
-            ) from None
-        if not answer.answer.strip():
-            raise ValueError("DeepSeek JSON中的answer正文为空")
-        self.last_diagnostics["stage"] = "validated_model_answer"
-        return answer
+            return schema.model_validate_json(content, strict=True)
+        except ValidationError:
+            self.last_diagnostics["stage"] = "control_schema"
+            raise ValueError("DeepSeek控制结果结构校验失败") from None

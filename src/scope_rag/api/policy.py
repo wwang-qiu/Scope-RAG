@@ -4,14 +4,19 @@ import logging
 import os
 from pathlib import Path
 from threading import Lock
+from typing import Literal
+from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
+
+from scope_rag.memory import SessionStore
 
 logger = logging.getLogger("scope_rag.api")
 router = APIRouter()
 _lock = Lock()
 _runtime = None
+_sessions = SessionStore()
 
 
 class AskRequest(BaseModel):
@@ -19,6 +24,9 @@ class AskRequest(BaseModel):
     seller_type: str = Field(min_length=1, max_length=128)
     category: str = Field(min_length=1, max_length=128)
     allow_candidates: bool = False
+    strategy: Literal["auto", "single", "multi"] = "auto"
+    max_retrieval_rounds: int = Field(default=3, ge=1, le=3)
+    session_id: UUID | None = None
 
 
 # 功能：首次问答加载模型和数据库连接，后续请求复用，避免重复加载。
@@ -59,39 +67,40 @@ def ask(request: AskRequest, http_request: Request):
     client = None
     try:
         from scope_rag.generation.deepseek import DeepSeekClient
-        from scope_rag.generation.evidence import assemble_policy_evidence
-        from scope_rag.pipelines.qa import answer_from_evidence, flowchart_unavailable
+        from scope_rag.pipelines.adaptive_qa import AdaptivePolicyQA
 
-        root, store, encoder, search = get_runtime()
-        stage = "retrieval"
-        result = search.search(
-            request.question,
-            encoder,
-            request.seller_type,
-            request.category,
-            5,
-            request.allow_candidates,
-        )
-        stage = "evidence"
-        package = assemble_policy_evidence(
-            result,
-            store.bundle,
-            root,
-            seller_type=request.seller_type,
-            category=request.category,
-            allow_candidates=request.allow_candidates,
-            count_tokens=lambda text: len(encoder.tokenizer.encode(text).ids),
-        )
-        client = None
-        if package.get("evidence") and not flowchart_unavailable(request.question, package):
+        # 功能：把各阶段错误归类沿用现有脱敏响应，不记录用户会话内容。
+        def phase(value):
+            nonlocal stage
+            stage = value
+
+        # 功能：仅需模型调用时读取进程密钥，直接交流不依赖生成服务。
+        def model():
+            nonlocal client
             key = os.getenv("DEEPSEEK_API_KEY", "").strip()
             if not key:
                 raise HTTPException(503, "后端尚未配置 DEEPSEEK_API_KEY，请在启动终端中设置")
             client = DeepSeekClient(key, model=os.getenv("DEEPSEEK_MODEL", "deepseek-flash"))
-        stage = "generation"
-        return answer_from_evidence(
-            request.question, package, client, allow_candidates=request.allow_candidates
+            return client
+
+        sid, history = _sessions.open(
+            str(request.session_id) if request.session_id else None,
+            (request.seller_type, request.category, request.allow_candidates),
         )
+        pipeline = AdaptivePolicyQA(get_runtime, model, phase)
+        result = pipeline.run(
+            request.question,
+            request.seller_type,
+            request.category,
+            requested=request.strategy,
+            history=history,
+            allow_candidates=request.allow_candidates,
+            max_hops=request.max_retrieval_rounds,
+        )
+        result["session_id"] = sid
+        if result["status"] != "needs_clarification" and result["strategy"] != "direct":
+            _sessions.remember(sid, result["effective_question"])
+        return result
     except HTTPException:
         raise
     except Exception as exc:
@@ -136,6 +145,15 @@ def ask(request: AskRequest, http_request: Request):
 def close_runtime():
     global _runtime
     with _lock:
+        _sessions.clear()
         previous, _runtime = _runtime, None
         if previous is not None:
             previous[1].client.close()
+
+
+# 功能：清除本机会话，已有答案展示可保留，后续请求不再继承其上下文。
+@router.delete("/sessions/{session_id}")
+def clear_session(session_id: UUID):
+    with _lock:
+        _sessions.forget(str(session_id))
+    return {"status": "cleared"}

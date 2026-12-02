@@ -132,3 +132,10 @@ class RerankedPolicySearch:
             "hits": hits,
             "note": "重排logit不是正确率，不修复缺失证据或自动批准候选。",
         }
+
+    # 功能：多轮候选按ID去重，以原问题统一重排，避免不同查询分数直接混排。
+    def merge_candidates(self, question, hits, result):
+        unique = {h["chunk_id"]: h for h in hits}
+        pool = [{**hit, "rank": i + 1} for i, hit in enumerate(unique.values())]
+        scores = self.reranker.score(question, [hit["retrieval_text"] for hit in pool])
+        return {**result, "hits": rank_candidates(pool, scores)[:10]}

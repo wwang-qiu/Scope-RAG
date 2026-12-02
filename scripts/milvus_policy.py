@@ -1,11 +1,10 @@
 """Milvus候选政策库命令：导入、核对、检索和最小集成验证。"""
 
 import argparse
-import getpass
 import json
-import os
 from pathlib import Path
 
+import httpx
 import numpy as np
 
 from scope_rag.retrieval.embedding import BgeEncoder
@@ -76,6 +75,28 @@ def smoke(store, encoder):
     return report
 
 
+# 功能：命令行问答复用已启动的API，和网页共用路由、会话、预算及引用检查。
+def ask_api(args, transport=None):
+    payload = {
+        "question": args.question,
+        "seller_type": args.seller_type,
+        "category": args.category,
+        "allow_candidates": args.allow_candidates,
+        "strategy": args.strategy,
+        "max_retrieval_rounds": args.max_retrieval_rounds,
+        "session_id": args.session_id,
+    }
+    with httpx.Client(timeout=httpx.Timeout(360, connect=10), transport=transport) as client:
+        response = client.post("http://127.0.0.1:8002/api/v1/ask", json=payload)
+    if not response.is_success:
+        try:
+            detail = response.json().get("detail", "问答服务拒绝请求")
+        except ValueError:
+            detail = "后端响应格式异常"
+        raise ValueError(f"HTTP {response.status_code}：{detail}")
+    return response.json()
+
+
 # 功能：统一执行全量知识库导入、验证、检索、证据组装与问答。
 def main():
     root = Path(__file__).resolve().parents[1]
@@ -96,13 +117,25 @@ def main():
     parser.add_argument("--top-k", type=int)
     parser.add_argument("--allow-candidates", action="store_true")
     parser.add_argument("--method", choices=["dense", "hybrid", "rerank"])
-    parser.add_argument("--generation-model", default=os.getenv("DEEPSEEK_MODEL", "deepseek-flash"))
+    parser.add_argument("--strategy", choices=["auto", "single", "multi"], default="auto")
+    parser.add_argument("--max-retrieval-rounds", type=int, choices=[1, 2, 3], default=3)
+    parser.add_argument("--session-id", help="沿用API返回的会话编号以继续追问")
     parser.add_argument(
         "--reranker-dir",
         type=Path,
         default=Path(r"C:\Users\Public\ScopeRAGModels\bge-reranker-base-onnx"),
     )
     args = parser.parse_args()
+    if args.command == "ask":
+        if not args.question or not args.seller_type or not args.category:
+            parser.error("ask需要问题、--seller-type和--category")
+        if args.method or args.top_k is not None:
+            parser.error("ask由自适应流程控制检索；基线参数请用于search/evidence命令")
+        try:
+            print(json.dumps(ask_api(args), ensure_ascii=False, indent=2))
+        except (ValueError, httpx.HTTPError):
+            parser.exit(1, "问答服务未完成，请确认8002后端已启动并检查服务错误提示。\n")
+        return
     method = args.method or ("rerank" if args.command == "ask" else "dense")
     top_k = args.top_k if args.top_k is not None else (5 if args.command == "ask" else 3)
     store = MilvusPolicyStore(PolicyBundle(root, args.bundle), args.uri)
@@ -140,7 +173,7 @@ def main():
                     top_k,
                     args.allow_candidates,
                 )
-                if args.command in {"evidence", "ask"}:
+                if args.command == "evidence":
                     from scope_rag.generation.evidence import assemble_policy_evidence
 
                     result = assemble_policy_evidence(
@@ -157,21 +190,6 @@ def main():
                         path.write_text(
                             json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8",
-                        )
-                    else:
-                        from scope_rag.generation.deepseek import DeepSeekClient
-                        from scope_rag.pipelines.qa import answer_from_evidence
-
-                        client = None
-                        if result.get("evidence"):
-                            key = os.getenv("DEEPSEEK_API_KEY", "").strip()
-                            if not key:
-                                key = getpass.getpass(
-                                    "请输入DeepSeek API Key（输入不显示）："
-                                ).strip()
-                            client = DeepSeekClient(key, model=args.generation_model)
-                        result = answer_from_evidence(
-                            args.question, result, client, allow_candidates=args.allow_candidates
                         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
         if result.get("status") == "failed":

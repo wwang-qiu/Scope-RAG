@@ -40,6 +40,13 @@ class AnswerFaithfulnessTests(unittest.TestCase):
             )
         )
 
+    # 功能：回放真实追问答案中的状态错误；有旁支事实不等于主问题证据完整。
+    def test_answered_status_cannot_hide_missing_evidence(self):
+        source = "质量问题属于退换货原因。"
+        text = "质量问题属于退换货原因。[E1]本轮证据未提供具体办理条件，无法确认能否办理。"
+        self.assertTrue(check(text, source))
+        self.assertFalse(check(text, source, status="insufficient_evidence"))
+
     # 功能：纯拒答可经一次受限修正清除无关引用，不伪造新政策、不无限重试。
     def test_revision_returns_citation_free_abstention(self):
         class Client:
