@@ -1,4 +1,4 @@
-"""DeepSeek请求协议、异常脱敏与V2问答引用验证；全部使用模拟API。"""
+"""DeepSeek请求协议、异常脱敏与问答引用验证；全部使用模拟API。"""
 
 import json
 import unittest
@@ -9,8 +9,8 @@ import httpx
 
 from scope_rag.generation.client import ModelAnswer
 from scope_rag.generation.deepseek import DeepSeekClient
-from scope_rag.generation.evidence_v2 import render_context
-from scope_rag.pipelines.qa_v2 import answer_from_evidence
+from scope_rag.generation.evidence import render_context
+from scope_rag.pipelines.qa import answer_from_evidence
 
 
 class DeepSeekTests(unittest.TestCase):

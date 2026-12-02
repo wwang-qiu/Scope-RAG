@@ -47,10 +47,10 @@ def group_for(chunk):
     raise ValueError("发现未归类隔离原因：" + ",".join(sorted(reasons)))
 
 
-# 功能：校验完整快照后输出来源级与逐块范围报告，并生成可交付的V1范围文档。
+# 功能：校验完整快照后输出来源级与逐块范围报告，并生成可交付的范围文档。
 def main():
     root = Path(__file__).resolve().parents[1]
-    bundle = PolicyBundle(root, root / "data/vectors/policies_v2")
+    bundle = PolicyBundle(root, root / "data/vectors/policies")
     chunks = bundle.chunks
     approved = [c for c in chunks if c["index_admission_approved"]]
     quarantined = [c for c in chunks if not c["index_admission_approved"]]
@@ -116,18 +116,18 @@ def main():
         "index_changed": False,
         "note": "191/213等数字由当前快照计算；来源准入数不等于该主题全部问题都能回答。",
     }
-    output = root / "evaluation/reports/v1-scope-audit.json"
+    output = root / "evaluation/reports/scope-audit.json"
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = [
-        "# V1支持范围与隔离处理清单",
+        "# 支持范围与隔离处理清单",
         "",
-        "依据当前快照自动核对，决策为：V1只使用已经满足准入条件的本地政策条款。",
+        "依据当前快照自动核对，决策为：本项目只使用已经满足准入条件的本地政策条款。",
         "范围核对不放宽现有准入，不修改原文，也不意味着政策当前有效性已经确认。",
         "",
         f"当前共{len(sources)}个来源、{len(chunks)}个知识块；{len(approved)}个可默认检索，"
         f"{len(quarantined)}个继续隔离。",
         "",
-        "## V1可演示内容",
+        "## 可演示内容",
         "",
         "- 自营汽车用品、电脑、手机数码、家具厨具家装：已保留的退换修条件及完整条款。",
         "- 第三方商家：七天无理由退货通用规则、适用分类与详情页限定。",
@@ -174,12 +174,12 @@ def main():
         "- 默认关闭“使用待审核材料”，测试正常回答、证据不足和删除图后的行为。",
         "- 选择的商家/品类与问题冲突时，当前仍需用户更正选择；自动识别与澄清不是已完成能力。",
         "- 完整213条逐块清单、原文位置、全部拒绝原因和处理决定见本地 "
-        "`evaluation/reports/v1-scope-audit.json`。",
-        "- `python scripts/audit_v1_scope.py` 可重新生成，报告绑定当前快照哈希。",
+        "`evaluation/reports/scope-audit.json`。",
+        "- `python scripts/audit_scope.py` 可重新生成，报告绑定当前快照哈希。",
         "- 此文档是当前版本范围说明，不是完整电商政策覆盖或生产上线承诺。",
         "",
     ]
-    (root / "docs/v1-supported-scope.md").write_text("\n".join(lines), encoding="utf-8")
+    (root / "docs/supported-scope.md").write_text("\n".join(lines), encoding="utf-8")
     print(
         json.dumps(
             {

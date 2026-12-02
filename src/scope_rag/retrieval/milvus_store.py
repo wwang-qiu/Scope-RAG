@@ -23,13 +23,13 @@ class PolicyBundle:
         self.raw_manifest = (directory / "manifest.json").read_bytes()
         self.manifest = json.loads(self.raw_manifest)
         if self.manifest["schema_version"] != 2:
-            raise ValueError("只支持V2向量包")
+            raise ValueError("向量包格式版本不支持")
         files = {
             name: checked(directory / name, digest)
             for name, digest in self.manifest["files"].items()
         }
         source_manifest = checked(
-            root / "data/processed/chunks_v2/manifest.json", self.manifest["input_manifest_sha256"]
+            root / "data/processed/chunks/manifest.json", self.manifest["input_manifest_sha256"]
         )
         source = json.loads(source_manifest)
         if source.get("manual_review_sha256"):

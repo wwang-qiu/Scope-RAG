@@ -87,7 +87,7 @@ def main():
     for entry in entries:
         source = ROOT / entry["local_path"]
         base = ROOT / "data/processed" / entry["source_id"] / source.parents[1].name
-        output = base / "parse_v2/images" / f"image_{entry['image_number']:02d}"
+        output = base / "parsed/images" / f"image_{entry['image_number']:02d}"
         row = {
             "source_id": entry["source_id"],
             "image_number": entry["image_number"],
@@ -169,7 +169,7 @@ def supervise():
     for entry in entries:
         source = ROOT / entry["local_path"]
         base = ROOT / "data/processed" / entry["source_id"] / source.parents[1].name
-        output = base / "parse_v2/images" / f"image_{entry['image_number']:02d}"
+        output = base / "parsed/images" / f"image_{entry['image_number']:02d}"
         row = {
             "source_id": entry["source_id"],
             "image_number": entry["image_number"],

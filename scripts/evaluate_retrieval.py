@@ -118,7 +118,7 @@ def main():
     args = parser.parse_args()
     case_raw = (root / "evaluation/retrieval-cases.json").read_bytes()
     dataset = json.loads(case_raw)
-    bundle = PolicyBundle(root, root / "data/vectors/policies_v2")
+    bundle = PolicyBundle(root, root / "data/vectors/policies")
     encoder = BgeEncoder(Path(r"C:\Users\Public\ScopeRAGModels\bge-small-zh-v1.5-onnx"))
     store = MilvusPolicyStore(bundle, args.uri)
     try:

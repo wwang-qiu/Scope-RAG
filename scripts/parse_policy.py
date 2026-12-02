@@ -7,86 +7,7 @@ import re
 from pathlib import Path
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
-
 from scope_rag.ingestion.html_text import parse_text_html
-
-
-# 功能：定位京东帮助页正文，保留段落和图片位置，拒绝静默压平表格。
-def extract(html: str, expected_title: str, base_url: str) -> dict:
-    soup = BeautifulSoup(html, "html.parser")
-    regions = soup.select("#pdfContainer .contxt")
-    if len(regions) != 1:
-        raise ValueError("政策正文区域缺失或不唯一，请检查页面结构")
-    region = regions[0]
-    title = region.select_one(".help-tit1")
-    if title is None or title.get_text(strip=True) != expected_title:
-        raise ValueError("正文标题与来源清单不一致")
-    if region.find("table") is not None:
-        raise ValueError("当前简版解析器不支持表格，需人工检查")
-    for node in region.select("script, style"):
-        node.decompose()
-    title.decompose()
-    images = []
-    for image in region.find_all("img"):
-        number = len(images) + 1
-        images.append(
-            {
-                "id": number,
-                "url": urljoin(base_url, image.get("src", "")),
-                "alt": image.get("alt", ""),
-                "status": "not_recognized",
-            }
-        )
-        image.replace_with(f"[图片{number}：未识别，内容不可作为文字证据]")
-    # 保留段落边界；br是原文换行，span等行内标签不额外插入空格。
-    for br in region.find_all("br"):
-        br.replace_with("\n")
-    for block in region.find_all(["p", "div", "li", "h1", "h2", "h3", "h4"]):
-        block.insert_before("\n\n")
-        block.insert_after("\n\n")
-    paragraphs = [line.strip() for line in region.get_text().splitlines() if line.strip()]
-    if not paragraphs:
-        raise ValueError("正文为空")
-    body = "# " + expected_title + "\n\n" + "\n\n".join(paragraphs) + "\n"
-    return {"body": body, "images": images, "paragraph_count": len(paragraphs)}
-
-
-# 功能：验证原始网页哈希，调用解析器，并将正文与解析记录保存到独立目录。
-def parse(source_id: str) -> Path:
-    root = Path(__file__).resolve().parents[1]
-    registry = json.loads((root / "data/sources/sources.json").read_text(encoding="utf-8"))
-    source = next(item for item in registry["sources"] if item["source_id"] == source_id)
-    record_path = root / source["latest_record"]
-    record = json.loads(record_path.read_text(encoding="utf-8"))
-    raw = (root / record["raw_path"]).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != record["sha256"]:
-        raise ValueError("原始网页已变化，停止解析")
-    result = extract(raw.decode(record["encoding"]), source["title"], record["final_url"])
-    destination = root / "data/processed" / source_id / record_path.parent.name
-    destination.mkdir(parents=True, exist_ok=False)
-    (destination / "body.txt").write_text(result["body"], encoding="utf-8", newline="\n")
-    metadata = {
-        "source_id": source_id,
-        "title": source["title"],
-        "url": record["final_url"],
-        "seller_type": source["seller_type"],
-        "product_category": source["product_category"],
-        "source_record": record_path.relative_to(root).as_posix(),
-        "raw_sha256": record["sha256"],
-        "parser_version": "jd_text_v1",
-        "selector": "#pdfContainer .contxt",
-        "body_path": (destination / "body.txt").relative_to(root).as_posix(),
-        "body_sha256": hashlib.sha256(result["body"].encode("utf-8")).hexdigest(),
-        "paragraph_count": result["paragraph_count"],
-        "images": result["images"],
-        "parse_status": "text_extracted_with_image_gaps" if result["images"] else "text_extracted",
-        "review_status": "pending_review",
-    }
-    (destination / "parse.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    return destination
 
 
 # 功能：按已核对的来源配置章节层级，不将带编号的具体规则或行内标签当标题。
@@ -138,8 +59,8 @@ def get_heading_levels(source_id: str) -> dict[str, int]:
     return profiles.get(source_id, {})
 
 
-# 功能：在独立parse_v2目录保存纯文字解析结果和可追溯结构，不覆盖旧结果。
-def parse_v2(source_id: str, allow_images: bool = False) -> Path:
+# 功能：解析指定政策的正文、表格与图片引用，保存统一结构及可追溯位置。
+def parse(source_id: str, allow_images: bool = False) -> Path:
     root = Path(__file__).resolve().parents[1]
     registry = json.loads((root / "data/sources/sources.json").read_text(encoding="utf-8"))
     source = next(item for item in registry["sources"] if item["source_id"] == source_id)
@@ -203,7 +124,7 @@ def parse_v2(source_id: str, allow_images: bool = False) -> Path:
                 }
             )
         result["checks"]["image_references_and_hashes"] = "passed"
-    destination = root / "data/processed" / source_id / record_path.parent.name / "parse_v2"
+    destination = root / "data/processed" / source_id / record_path.parent.name / "parsed"
     destination.mkdir(parents=True, exist_ok=False)
     preview_path = destination / "body.md"
     preview_path.write_text(result["preview"], encoding="utf-8", newline="\n")
@@ -284,14 +205,11 @@ def parse_v2(source_id: str, allow_images: bool = False) -> Path:
 # 功能：解析指定来源的最新采集快照，失败时输出原因。
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", default="jd_automotive_aftersale")
-    parser.add_argument("--v2", action="store_true", help="纯文字结构化解析，写入独立parse_v2目录")
-    parser.add_argument("--allow-images", action="store_true", help="V2正文保留图片占位及来源")
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--allow-images", action="store_true", help="正文保留图片占位及来源")
     args = parser.parse_args()
-    if args.allow_images and not args.v2:
-        parser.error("--allow-images需与--v2一起使用")
     try:
-        print(parse_v2(args.source, args.allow_images) if args.v2 else parse(args.source))
+        print(parse(args.source, args.allow_images))
     except (OSError, ValueError, KeyError, StopIteration) as exc:
         parser.exit(1, f"解析失败：{exc}\n")
 

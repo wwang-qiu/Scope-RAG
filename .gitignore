@@ -18,8 +18,6 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-data/indexes/*
-!data/indexes/.gitkeep
 data/vectors/
 evaluation/reports/*
 !evaluation/reports/.gitkeep

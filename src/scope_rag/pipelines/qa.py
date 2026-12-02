@@ -1,61 +1,110 @@
-"""首版命令行问答流程，范围由用户明确提供。"""
+"""证据到生成的边界：澄清、空证据阻断、开发隔离和引用一致性。"""
 
 import re
-from pathlib import Path
 
-from scope_rag.generation.client import GlmClient
-from scope_rag.generation.evidence import assemble_evidence
-from scope_rag.retrieval.search import VectorSearch
+from scope_rag.generation.answer_checks import answer_issues
+from scope_rag.generation.evidence import render_context
 
 
-# 功能：串联检索、证据组装、生成和引用校验，映射真实出处。
-def answer_question(
-    question: str, filters: dict, searcher: VectorSearch, client: GlmClient, root: Path
-) -> dict:
+# 功能：只在显式询问流程图且整个范围无可用流程边时跳过模型，不把召回失败当作无资料。
+def flowchart_unavailable(question, package):
+    return (
+        "流程图" in question
+        and package.get("flowchart_coverage", {}).get("eligible_edges_in_scope") == 0
+    )
+
+
+# 功能：只把已组装证据交给生成适配器，校验引用并从可信证据映射来源。
+def answer_from_evidence(question, package, client=None, *, allow_candidates=False):
     if not question.strip() or len(question) > 2000:
         raise ValueError("问题不能为空且不能超过2000字符")
-    missing = [key for key in ("seller_type", "product_category") if not filters.get(key)]
-    if missing:
+    if package["status"] == "needs_clarification":
         return {
             "status": "needs_clarification",
-            "answer": (
-                "当前原型需要明确商家类型与商品类别，请通过参数补充；暂未自动理解问题中的条件。"
-            ),
-            "missing_fields": missing,
+            "answer": "请补充明确的商家类型、商品类别或适用条件。",
+            "missing_fields": package.get("missing_fields", []),
             "sources": [],
         }
-    result = searcher.search(question, top_k=3, filters=filters)
-    evidence = assemble_evidence(result, searcher.chunks, root)
-    if not evidence["evidence"]:
+    if flowchart_unavailable(question, package):
         return {
             "status": "insufficient_evidence",
-            "answer": "当前知识库没有找到该范围的证据。",
+            "answer": "当前检索范围内未提供可用的相关流程图，无法确认其中的步骤；"
+            "不能据此判断官方原图是否展示了该步骤。",
             "sources": [],
+            "reason": "flowchart_unavailable_in_scope",
+            "generation_calls": 0,
+            "collection": package.get("collection"),
         }
-    answer = client.answer(question, evidence["context"])
-    mapping = {item["citation_id"]: item for item in evidence["evidence"]}
-    cited = list(dict.fromkeys(answer.citations))
-    # 统一中文引用括号后检查，避免【E9】绕过正文引用校验。
-    answer.answer = re.sub(r"【(E\d+)】", r"[\1]", answer.answer)
-    # 同时检查正文中出现的[E数字]，避免只检查单独的citations字段。
-    inline = re.findall(r"\[(E\d+)\]", answer.answer)
-    if any(key not in mapping for key in [*cited, *inline]) or any(
-        key not in cited for key in inline
-    ):
-        raise ValueError("回答引用了未提供或未声明的证据，校验失败")
-    if answer.status == "answered" and not cited:
-        raise ValueError("正常回答缺少证据引用")
-    sources = [
-        {
-            key: mapping[citation][key]
-            for key in ("citation_id", "chunk_id", "title", "section", "source_url", "text")
+    if not package.get("evidence"):
+        return {
+            "status": "insufficient_evidence",
+            "answer": "当前范围内没有可用于回答的合格证据。",
+            "sources": [],
+            "skipped": package.get("skipped", []),
         }
-        for citation in cited
-    ]
+    evidence, parents = package["evidence"], package["parents"]
+    if package["context"] != render_context(evidence, parents):
+        raise ValueError("证据正文与证据包映射不一致")
+    mapping = {e["citation_id"]: e for e in evidence}
+    if len(mapping) != len(evidence):
+        raise ValueError("证据引用编号重复")
+    parent_ids = {p["context_id"] for p in parents}
+    for item in evidence:
+        if not item["index_admission_approved"] and not allow_candidates:
+            raise ValueError("待审核证据仅允许显式开发验证")
+        if item.get("conflict_ids") or "〔原图文字截断〕" in item["text"]:
+            raise ValueError("证据存在未解决冲突或截断")
+        if set(item["required_context_ids"]) - parent_ids:
+            raise ValueError("生成前缺少必需父上下文")
+    if client is None:
+        raise ValueError("请在本机配置DeepSeek API Key后再调用生成")
+    answer = client.answer(question, package["context"])
+    usages = [dict(getattr(client, "last_usage", {}))]
+    revision_count = 0
+    for attempt in range(2):
+        text = re.sub(r"【([EP]\d+)】", r"[\1]", answer.answer)
+        inline = re.findall(r"\[([EP]\d+)\]", text)
+        citations = list(dict.fromkeys(answer.citations))
+        issues = []
+        if any(cid not in mapping for cid in [*inline, *citations]) or set(inline) != set(
+            citations
+        ):
+            issues.append("回答引用了不存在、未声明或正文未使用的证据；只能使用原证据中的E编号")
+        if answer.status == "answered" and not citations:
+            issues.append("正常回答必须在正文中引用支持证据")
+        cited_evidence = [mapping[cid] for cid in citations if cid in mapping]
+        if not issues:
+            issues = answer_issues(answer, text, cited_evidence, parents)
+        if not issues:
+            break
+        if attempt or not callable(getattr(type(client), "revise", None)):
+            raise ValueError("；".join(issues))
+        answer = client.revise(question, package["context"], answer, issues)
+        usages.append(dict(getattr(client, "last_usage", {})))
+        revision_count = 1
+    usage = dict(usages[-1])
+    if revision_count:
+        usage = {
+            key: sum(u.get(key, 0) for u in usages)
+            for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+        }
+    required = {pid for e in cited_evidence for pid in e["required_context_ids"]}
     return {
         "status": answer.status,
-        "answer": answer.answer,
-        "sources": sources,
-        "model": "glm-4-flash-250414",
-        "note": "开发原型；引用合法不代表结论必然正确，尚需评测；政策当前有效性未确认",
+        "answer": text,
+        "sources": cited_evidence,
+        "required_parent_contexts": [p for p in parents if p["context_id"] in required],
+        "model": client.model,
+        "usage": usage,
+        "generation_calls": 1 + revision_count,
+        "revision_count": revision_count,
+        "collection": package.get("collection"),
+        "development_only": any(not e["index_admission_approved"] for e in evidence),
+        "checks": {
+            "citation_ids_and_inline_consistency": "passed",
+            "claim_support": "not_automatically_verified",
+            "limited_condition_and_qualifier_checks": "passed",
+            "scope_and_condition_faithfulness": "requires_review",
+        },
+        "note": "引用编号一致不代表结论已被语义验证；开发候选及政策有效性仍需审核。",
     }

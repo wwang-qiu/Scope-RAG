@@ -1,4 +1,4 @@
-"""网页问答接口，复用现有 V2 检索和证据生成流程。"""
+"""网页问答接口，复用现有 全量检索和证据生成流程。"""
 
 import logging
 import os
@@ -33,7 +33,7 @@ def get_runtime():
         root = Path(__file__).resolve().parents[3]
         models = Path(os.getenv("SCOPE_RAG_MODELS", r"C:\Users\Public\ScopeRAGModels"))
         store = MilvusPolicyStore(
-            PolicyBundle(root, root / "data/vectors/policies_v2"),
+            PolicyBundle(root, root / "data/vectors/policies"),
             os.getenv("MILVUS_URI", "http://127.0.0.1:19530"),
         )
         try:
@@ -59,8 +59,8 @@ def ask(request: AskRequest, http_request: Request):
     client = None
     try:
         from scope_rag.generation.deepseek import DeepSeekClient
-        from scope_rag.generation.evidence_v2 import assemble_policy_evidence
-        from scope_rag.pipelines.qa_v2 import answer_from_evidence, flowchart_unavailable
+        from scope_rag.generation.evidence import assemble_policy_evidence
+        from scope_rag.pipelines.qa import answer_from_evidence, flowchart_unavailable
 
         root, store, encoder, search = get_runtime()
         stage = "retrieval"

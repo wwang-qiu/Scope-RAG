@@ -41,7 +41,7 @@ def build(root, model_dir, output, batch_size=16):
         raise ValueError("输出应位于data/vectors下，避免覆盖在线索引")
     if output.exists():
         raise ValueError("输出已存在，请先核对已有向量包，不覆盖")
-    base = "data/processed/chunks_v2/"
+    base = "data/processed/chunks/"
     manifest_raw = checked(root, base + "manifest.json")
     source = json.loads(manifest_raw)
     chunk_raw = checked(root, base + "chunks.json", source["files"]["chunks.json"])
@@ -59,7 +59,7 @@ def build(root, model_dir, output, batch_size=16):
     chunks = bundle["chunks"]
     parents = json.loads(parent_raw)["parents"]
     if bundle["schema_version"] != 2 or not chunks:
-        raise ValueError("需要非空的V2切分结果")
+        raise ValueError("需要非空的切分结果")
     ids = [c["chunk_id"] for c in chunks]
     mapping = {p["parent_id"]: p for p in parents}
     if len(set(ids)) != len(ids) or len(mapping) != len(parents):
@@ -144,7 +144,7 @@ def main():
         type=Path,
         default=Path(r"C:\Users\Public\ScopeRAGModels\bge-small-zh-v1.5-onnx"),
     )
-    parser.add_argument("--output", type=Path, default=root / "data/vectors/policies_v2")
+    parser.add_argument("--output", type=Path, default=root / "data/vectors/policies")
     parser.add_argument("--batch-size", type=int, default=16)
     args = parser.parse_args()
     try:

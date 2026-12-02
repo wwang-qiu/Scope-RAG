@@ -148,7 +148,7 @@ def main():
             / "data/processed"
             / sid
             / source.parents[1].name
-            / "parse_v2/images"
+            / "parsed/images"
             / f"image_{number:02d}"
             / (
                 "table_structure"

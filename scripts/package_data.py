@@ -1,4 +1,4 @@
-"""打包当前V1最小数据依赖，不含模型权重、环境文件、密钥或数据库卷。"""
+"""打包当前项目最小数据依赖，不含模型权重、环境文件、密钥或数据库卷。"""
 
 import hashlib
 import json
@@ -26,22 +26,23 @@ def data_references(value):
 # 功能：校验当前快照并打包最小依赖，内部清单记录每个文件哈希，可在解压后复核。
 def main():
     root = Path(__file__).resolve().parents[1]
-    bundle = PolicyBundle(root, root / "data/vectors/policies_v2")
+    bundle = PolicyBundle(root, root / "data/vectors/policies")
     seeds = [
         "data/sources/sources.json",
         "data/processed/materials-manifest.json",
-        "data/processed/chunks_v2/manifest.json",
-        "data/processed/chunks_v2/chunks.json",
-        "data/processed/chunks_v2/parents.json",
-        "data/processed/chunks_v2/preview.md",
-        "data/vectors/policies_v2/manifest.json",
-        "data/vectors/policies_v2/embeddings.npy",
-        "data/vectors/policies_v2/chunks.json",
-        "data/vectors/policies_v2/parents.json",
+        "data/processed/chunks/manifest.json",
+        "data/processed/chunks/chunks.json",
+        "data/processed/chunks/parents.json",
+        "data/processed/chunks/preview.md",
+        "data/vectors/policies/manifest.json",
+        "data/vectors/policies/embeddings.npy",
+        "data/vectors/policies/chunks.json",
+        "data/vectors/policies/parents.json",
         "evaluation/reports/manual-review-confirmation.json",
         "evaluation/reports/policy-scope-and-conflicts.json",
         "evaluation/reports/manual-review-admission.json",
-        "evaluation/reports/v1-scope-audit.json",
+        "evaluation/reports/scope-audit.json",
+        "evaluation/reports/repository-unification.json",
         "evaluation/reports/v1-acceptance-first-run.json",
         "evaluation/reports/v1-faithfulness-development-run.json",
     ]
@@ -55,7 +56,7 @@ def main():
         path = (root / relative).resolve()
         if not path.is_relative_to(root):
             raise ValueError("数据路径越界")
-        removed = "data/processed/jd_computer_self/20261120T122509044579Z/parse_v2/images/image_01/"
+        removed = "data/processed/jd_computer_self/20261120T122509044579Z/parsed/images/image_01/"
         if relative.startswith(removed):
             excluded_references.append(relative)
             continue
@@ -65,7 +66,7 @@ def main():
         files[relative] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
         if path.suffix == ".json" and relative.startswith("data/"):
             queue.extend(data_references(json.loads(raw)))
-    output = root / "dist/scope-rag-v1-data.zip"
+    output = root / "dist/scope-rag-data.zip"
     output.parent.mkdir(exist_ok=True)
     manifest = {
         "schema_version": 1,
@@ -88,7 +89,7 @@ def main():
             info = zipfile.ZipInfo(relative, date_time=(2026, 12, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, (root / relative).read_bytes())
-        info = zipfile.ZipInfo("v1-data-manifest.json", date_time=(2026, 12, 1, 0, 0, 0))
+        info = zipfile.ZipInfo("data-manifest.json", date_time=(2026, 12, 1, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED
         archive.writestr(info, json.dumps(manifest, ensure_ascii=False, indent=2).encode())
     with zipfile.ZipFile(output) as archive:

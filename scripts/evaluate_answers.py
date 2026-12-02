@@ -8,8 +8,8 @@ import os
 from pathlib import Path
 
 from scope_rag.generation.deepseek import SYSTEM_PROMPT, DeepSeekClient
-from scope_rag.generation.evidence_v2 import assemble_policy_evidence
-from scope_rag.pipelines.qa_v2 import answer_from_evidence
+from scope_rag.generation.evidence import assemble_policy_evidence
+from scope_rag.pipelines.qa import answer_from_evidence
 from scope_rag.retrieval.embedding import BgeEncoder
 from scope_rag.retrieval.hybrid import HybridPolicySearch
 from scope_rag.retrieval.milvus_store import MilvusPolicyStore, PolicyBundle
@@ -74,7 +74,7 @@ def main():
     args = parser.parse_args()
     raw = (root / "evaluation/answer-quality-cases.json").read_bytes()
     cases = json.loads(raw)["cases"][: args.limit]
-    bundle = PolicyBundle(root, root / "data/vectors/policies_v2")
+    bundle = PolicyBundle(root, root / "data/vectors/policies")
     store = MilvusPolicyStore(bundle, args.uri)
     try:
         store.verify()

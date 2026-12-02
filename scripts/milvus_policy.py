@@ -16,7 +16,16 @@ from scope_rag.retrieval.milvus_store import MilvusPolicyStore, PolicyBundle
 def smoke(store, encoder):
     b = store.bundle
     question = "京东自营轮胎安装后，还能无理由退货吗？"
-    expected = "chunk_147eba8e7c0534fb67ddec52"
+    matches = [
+        c["chunk_id"]
+        for c in b.chunks
+        if c["source_id"] == "jd_automotive_aftersale"
+        and "轮胎" in c["text"]
+        and "不支持无理由退货" in c["text"]
+    ]
+    if len(matches) != 1:
+        raise ValueError("轮胎限制条款缺失或不唯一，请核对当前材料")
+    expected = matches[0]
     result = store.search(question, encoder, "self_operated", "automotive", allow_candidates=True)
     ids = [h["chunk_id"] for h in result["hits"]]
     vector = encoder.encode([question], is_query=True)[0]
@@ -43,7 +52,9 @@ def smoke(store, encoder):
         "candidate_scope_isolation": all(
             h["scope"]["product_category"] == "automotive" for h in result["hits"]
         ),
-        "approval_filter_blocks_pending": not approved["hits"],
+        "approval_filter_blocks_pending": all(
+            b.by_id[h["chunk_id"]]["index_admission_approved"] for h in approved["hits"]
+        ),
         "unknown_scope_returns_empty": not empty["hits"],
         "repeat_query_consistent": ids == [h["chunk_id"] for h in repeated["hits"]],
     }
@@ -65,7 +76,7 @@ def smoke(store, encoder):
     return report
 
 
-# 功能：按命令加载当前候选快照，不变更旧在线问答入口和原有索引。
+# 功能：统一执行全量知识库导入、验证、检索、证据组装与问答。
 def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
@@ -74,7 +85,7 @@ def main():
     )
     parser.add_argument("question", nargs="?")
     parser.add_argument("--uri", default="http://127.0.0.1:19530")
-    parser.add_argument("--bundle", type=Path, default=root / "data/vectors/policies_v2")
+    parser.add_argument("--bundle", type=Path, default=root / "data/vectors/policies")
     parser.add_argument(
         "--model-dir",
         type=Path,
@@ -130,7 +141,7 @@ def main():
                     args.allow_candidates,
                 )
                 if args.command in {"evidence", "ask"}:
-                    from scope_rag.generation.evidence_v2 import assemble_policy_evidence
+                    from scope_rag.generation.evidence import assemble_policy_evidence
 
                     result = assemble_policy_evidence(
                         result,
@@ -149,7 +160,7 @@ def main():
                         )
                     else:
                         from scope_rag.generation.deepseek import DeepSeekClient
-                        from scope_rag.pipelines.qa_v2 import answer_from_evidence
+                        from scope_rag.pipelines.qa import answer_from_evidence
 
                         client = None
                         if result.get("evidence"):

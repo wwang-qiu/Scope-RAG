@@ -4,8 +4,8 @@ import unittest
 from unittest.mock import Mock
 
 from scope_rag.generation.client import ModelAnswer
-from scope_rag.generation.evidence_v2 import render_context
-from scope_rag.pipelines.qa_v2 import answer_from_evidence
+from scope_rag.generation.evidence import render_context
+from scope_rag.pipelines.qa import answer_from_evidence
 
 
 class GenerationBoundaryTests(unittest.TestCase):

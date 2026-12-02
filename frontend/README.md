@@ -38,4 +38,4 @@ npm run dev
 
 
 
-支持范围清单见 ../docs/v1-supported-scope.md；第三方软件电脑办公可在品类下拉框选择，仅用于第三方商家。
+支持范围清单见 ../docs/supported-scope.md；第三方软件电脑办公可在品类下拉框选择，仅用于第三方商家。

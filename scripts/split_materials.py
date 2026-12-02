@@ -126,7 +126,7 @@ def run(root, tokenizer_path):
         )
     apply_admission(chunks, parents, reviewed)
     validate(chunks, parents, count)
-    destination = root / "data/processed/chunks_v2"
+    destination = root / "data/processed/chunks"
     destination.mkdir(exist_ok=True)
     output = {
         "schema_version": 2,

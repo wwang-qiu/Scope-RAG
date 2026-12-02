@@ -1,5 +1,6 @@
-"""识别第一张第三方七天规则表格；上传已登记原图，不保存密钥。"""
+"""按明确来源和图片编号识别已登记表格；可选远程视觉辅助，不保存密钥。"""
 
+import argparse
 import getpass
 import hashlib
 import json
@@ -12,6 +13,10 @@ from scope_rag.ingestion.vision_table import recognize_table
 
 # 功能：核对样本原图哈希，隐藏读取密钥，运行识别并保存待核候选。
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--image-number", type=int, required=True)
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     try:
         inventory = json.loads(
@@ -20,7 +25,7 @@ def main() -> None:
         image = next(
             item
             for item in inventory["images"]
-            if item["source_id"] == "jd_third_party_seven_days" and item["image_number"] == 1
+            if item["source_id"] == args.source and item["image_number"] == args.image_number
         )
         path = (root / image["local_path"]).resolve()
         if not path.is_relative_to(root):
@@ -38,7 +43,7 @@ def main() -> None:
             / "data/processed"
             / image["source_id"]
             / path.parent.parent.name
-            / ("image_sample_" + now.strftime("%Y%m%dT%H%M%S%fZ"))
+            / ("vision_" + now.strftime("%Y%m%dT%H%M%S%fZ"))
         )
         output.mkdir(parents=True, exist_ok=False)
         result.update(

@@ -65,9 +65,8 @@ $env:PYTHONPATH = "$PWD\src"
 .\.venv\Scripts\python.exe scripts/evaluate_web.py --suite reviewed
 ```
 
-最后一条会通过本机后端进行真实模型调用并产生费用，候选材料开关关闭。`--suite fixes`仅运行两道生成修正题。`basic/images`是历史开发候选测试，不作为当前准入验收依据；其中历史预期可能尚未更新。
+最后一条会通过本机后端进行真实模型调用并产生费用，候选材料开关关闭。`--suite fixes`仅运行两道生成修正题。当前HTTP评测入口仅保留reviewed和fixes，均默认关闭候选材料。
 
-已有10题开发集的历史结果：dense Hit@10=0.8、hybrid=1.0；重排后Hit@5=1.0、MRR@10=0.95。这是早期已查看开发集的结果，快照后续发生变化，不能当作当前独立测试准确率。生成实际结果、问题和复核意见见本地 `evaluation/reports/`。
 
 ## 目录
 
@@ -89,24 +88,26 @@ docs/                    需求、工作流和学习记录
 
 本项目是可演示的本地政策问答原型。退款冲突、未确定范围和部分截断内容仍隔离；政策有效日期未完全核实。已完成24题首轮验收及针对性开发复测；外部盲测和全新环境复现尚未完成。公网鉴权、用户隔离、订单操作、多轮记忆和流式输出不属于当前版本交付范围。
 
-旧入口 `scripts/ask_policy.py` 使用汽车用品小样本和智谱，与当前Milvus/DeepSeek入口分开；默认演示使用网页和 `scripts/milvus_policy.py ask`。
 
-更多说明：[网页启动](frontend/README.md)、[Milvus部署](deploy/milvus/README.md)、[需求](docs/v1-requirements.md)、[工作流](docs/v1-workflow.md)。
+更多说明：[网页启动](frontend/README.md)、[Milvus部署](deploy/milvus/README.md)、[需求](docs/requirements.md)、[工作流](docs/architecture.md)。
 
-2026-12-01按用户要求移除电脑自营图片1及其16个流程知识块；该篇29个其他正文/标题块保持不变，其他来源同类图不受影响。
+## 验证结果
 
-流程图可用性：用户显式询问流程图时，若当前商家与品类整个范围内没有可用流程边，程序直接说明当前未提供相关资料，返回 insufficient_evidence 与 generation_calls=0；不会推断官方原图缺失。该分支不影响普通正文问答。
+| 检查 | 已观察结果 | 解释 |
+| --- | --- | --- |
+| 自动化测试 | 80项通过；Ruff、依赖检查、前端安装构建通过 | 验证程序行为，不代表问答准确率 |
+| 24题冻结首轮 | 18题指定证据全部Top-1；HTTP成功18/24 | 小集合、助手标注；存在6次执行失败及内容问题 |
+| 6题忠实表达开发回归 | HTTP成功6/6，目标问题改善 | 已用于修改，不是独立成绩 |
+| 网页演示 | 普通规则、复杂条件、资料不足三种可见结果符合检查重点 | 用户截图未展开全部引用 |
 
-2026-12-01当前快照的9题HTTP开发回归：请求与审核过滤均通过，3道已移除流程图问题零生成调用；电脑正文分组与可选路径保留。轮胎回答冗长、退款时效拒答引用过多仍作为质量改进项保留。不是独立测试准确率。实际回答与逐题复核见 evaluation/reports/web-reviewed-acceptance.json。
+原始失败不覆盖。评测口径、问题与后续回归见 [验收报告](docs/evaluation.md)；公开摘要和原报告哈希见 [评测摘要](evaluation/results-summary.json)。不要把指定证据命中或HTTP成功写成答案正确率。
 
-V1最终支持范围与213条隔离项的处理决定见 [V1支持范围](docs/v1-supported-scope.md)。本版本固定使用191个准入块；其余按退款冲突66、商家待拆分13、服务标识23、通用范围103、截断8分组保留。第三方软件电脑办公已有16条专属准入块，页面已补上对应品类入口；这不代表第三方所有品类的售后细则均已覆盖。
+## 交付与演示
 
-新增24题冻结验收的首次结果见 [首次验收报告](docs/v1-acceptance-report.md)：18道可回答题的指定条款均为第1名，但HTTP仅18/24成功，存在6次生成阶段执行失败和部分条件表述问题。检索命中不等于答案准确率；首次失败保留，未改题重跑刷成绩。
+- [复现和排错](docs/deployment.md)：环境、资料包、模型目录、启动顺序和常见问题。
+- [演示与面试](docs/demo-and-interview.md)：三分钟演示、代码入口、取舍和简历表述。
+- [支持范围](docs/supported-scope.md)：191条准入及213条隔离项的边界。
 
-内容校验补充：厂家可能调整包装等说明不能被扩写成拒绝描述不符售后的新判定；证据不足结论不使用无关条款作证明，有依据的已知事实可分句保留引用。新增检查仍属有限模式，失败最多修正一次，不代表完整语义验证。首次验收与后续开发回归分开保存。
+Python版本快照见requirements-windows.txt，前端依赖使用package-lock.json。Git仓库不含本地资料包、原始资料、模型权重及完整运行报告；克隆代码不等于已有可用知识库。见交付说明准备资料和外部模型。
 
-
-交付复现、资料包和演示步骤见 [V1交付说明](docs/v1-delivery.md)。Python本机依赖版本见 `requirements-v1-windows.txt`。
-
-
-V1收尾：演示、面试讲述和简历表述见 [演示与面试准备](docs/v1-demo-and-interview.md)；公开评测摘要见 [结果摘要](evaluation/v1-results-summary.json)。2026-12-02已通过用户截图核对三种网页场景，未据此宣称全量正确。
+统一数据目录：`data/processed/<source>/<snapshot>/parsed/`、`data/processed/chunks/`、`data/vectors/policies/`。只有一套问答入口：网页/API或`scripts/milvus_policy.py ask`。当前80项测试覆盖保留的全量流程；已移除旧汽车样本入口及其18项测试。路径迁移后集合为`scope_policy_candidates_64052ee03900df8f`，原评测报告保留原快照，不声称重新完成全量生成评测。

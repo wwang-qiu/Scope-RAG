@@ -14,14 +14,14 @@ from scope_rag.retrieval.milvus_store import MilvusPolicyStore, PolicyBundle
 # 功能：重建准入元数据并复用已核验的原向量，发布新集合，核对实际审核过滤。
 def main():
     root = Path(__file__).resolve().parents[1]
-    directory = root / "data/vectors/policies_v2"
+    directory = root / "data/vectors/policies"
     previous = PolicyBundle(root, directory)
     cache = {
         (c["source_id"], c["retrieval_text"]): previous.vectors[i]
         for i, c in enumerate(previous.chunks)
     }
     subprocess.run([sys.executable, "scripts/split_materials.py"], cwd=root, check=True)
-    base = root / "data/processed/chunks_v2"
+    base = root / "data/processed/chunks"
     chunk_raw = (base / "chunks.json").read_bytes()
     parent_raw = (base / "parents.json").read_bytes()
     chunks = json.loads(chunk_raw)["chunks"]

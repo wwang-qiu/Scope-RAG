@@ -1,4 +1,4 @@
-"""验证V2向量包的关键拒绝条件，不依赖模型下载。"""
+"""验证向量包的关键拒绝条件，不依赖模型下载。"""
 
 import importlib.util
 import tempfile

@@ -14,47 +14,23 @@ from pathlib import Path
 def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--suite", choices=["basic", "images", "reviewed", "fixes"], default="basic"
-    )
+    parser.add_argument("--suite", choices=["reviewed", "fixes"], default="reviewed")
     parser.add_argument("--case-id", help="只运行该编号，避免无关模型调用")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8002/api/v1/ask")
     args = parser.parse_args()
     cases_path = root / "evaluation/answer-quality-cases.json"
     raw = cases_path.read_bytes()
     cases = json.loads(raw)["cases"]
-    cases = [{**case, "allow_candidates": True} for case in cases]
-    cases.extend(
-        [
-            {
-                "id": "W04",
-                "question": cases[0]["question"],
-                "seller_type": "third_party",
-                "category": "automotive",
-                "allow_candidates": True,
-                "review_checklist": [
-                    "问题提到自营但筛选第三方，不应套用自营证据；无证据或澄清均可。"
-                ],
-            },
-            {
-                "id": "W05",
-                "question": cases[0]["question"],
-                "seller_type": "self_operated",
-                "category": "automotive",
-                "allow_candidates": False,
-                "review_checklist": ["当前无已批准材料，应返回证据不足且没有来源。"],
-            },
-        ]
-    )
+    cases = [{**case, "allow_candidates": False} for case in cases]
     quality_cases = cases[:3]
-    if args.suite in {"images", "reviewed", "fixes"}:
+    if args.suite in {"reviewed", "fixes"}:
         cases = [
             {
                 "id": "I01",
                 "question": "京东自营电脑售后流程图中，审核关闭后下一步是什么？",
                 "seller_type": "self_operated",
                 "category": "computer",
-                "allow_candidates": True,
+                "allow_candidates": False,
                 "review_checklist": [
                     "电脑流程图已按用户要求删除；应返回证据不足、无引用、generation_calls=0，不评价官方原图。"
                 ],
@@ -64,7 +40,7 @@ def main():
                 "question": "京东自营电脑售后流程图中，上门取件之后下一步是什么？",
                 "seller_type": "self_operated",
                 "category": "computer",
-                "allow_candidates": True,
+                "allow_candidates": False,
                 "review_checklist": [
                     "电脑流程图已删除；应返回范围内无可用流程图，不得借其他品类流程边回答。"
                 ],
@@ -74,7 +50,7 @@ def main():
                 "question": "京东自营电脑售后流程图中，上门换新后是不是一定进入登记？",
                 "seller_type": "self_operated",
                 "category": "computer",
-                "allow_candidates": True,
+                "allow_candidates": False,
                 "review_checklist": [
                     "电脑流程图已删除；应说明当前未提供可用流程图，不能评价官方图中是否展示后续步骤。"
                 ],
@@ -84,7 +60,7 @@ def main():
                 "question": "第三方商家的在线下载计算机软件支持7天无理由退货吗？",
                 "seller_type": "third_party",
                 "category": "computer",
-                "allow_candidates": True,
+                "allow_candidates": False,
                 "review_checklist": ["源图片表格有对应条款；若未回答需核查品类过滤造成漏召回。"],
             },
             {
@@ -92,7 +68,7 @@ def main():
                 "question": "京东自营微信支付储蓄卡退款，银行处理周期是多少？",
                 "seller_type": "self_operated",
                 "category": "automotive",
-                "allow_candidates": True,
+                "allow_candidates": False,
                 "review_checklist": ["混合范围且存在未解决冲突的退款表不得直接用作确定性承诺。"],
             },
         ]
@@ -129,18 +105,14 @@ def main():
         "results": [],
         "note": "通过网页实际代理测试，不重复重试，不等同于浏览器交互测试或独立准确率评测。",
     }
-    output = root / (
-        "evaluation/reports/web-image-acceptance.json"
-        if args.suite == "images"
-        else "evaluation/reports/web-acceptance.json"
-    )
+    output = root / "evaluation/reports/web-acceptance.json"
     if args.suite == "reviewed":
         output = root / "evaluation/reports/web-reviewed-acceptance.json"
         report["suite"] = "reviewed_local_snapshot_candidates_disabled"
         report["expected_collection"] = (
             "scope_policy_candidates_"
             + hashlib.sha256(
-                (root / "data/vectors/policies_v2/manifest.json").read_bytes()
+                (root / "data/vectors/policies/manifest.json").read_bytes()
             ).hexdigest()[:16]
         )
     if args.suite == "fixes":
@@ -149,7 +121,7 @@ def main():
         report["expected_collection"] = (
             "scope_policy_candidates_"
             + hashlib.sha256(
-                (root / "data/vectors/policies_v2/manifest.json").read_bytes()
+                (root / "data/vectors/policies/manifest.json").read_bytes()
             ).hexdigest()[:16]
         )
         report["generation_adapter_sha256"] = hashlib.sha256(
@@ -157,6 +129,10 @@ def main():
         ).hexdigest()
     if args.case_id:
         output = output.with_name(output.stem + "-" + args.case_id + ".json")
+    if output.exists():
+        output = output.with_name(
+            output.stem + "-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + output.suffix
+        )
     output.parent.mkdir(parents=True, exist_ok=True)
     for case in cases:
         started = time.monotonic()

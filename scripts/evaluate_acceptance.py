@@ -121,7 +121,7 @@ def main():
         raise ValueError("首次验收报告已存在，不覆盖；若后续调参须另立开发回归报告")
     raw = (root / "evaluation/v1-acceptance-cases.json").read_bytes()
     dataset = json.loads(raw)
-    bundle = PolicyBundle(root, root / "data/vectors/policies_v2")
+    bundle = PolicyBundle(root, root / "data/vectors/policies")
     if dataset["snapshot_sha256"] != bundle.digest:
         raise ValueError("冻结题集与当前快照不同，不运行")
     report = {
@@ -143,7 +143,7 @@ def main():
             for name in (
                 "src/scope_rag/generation/deepseek.py",
                 "src/scope_rag/generation/answer_checks.py",
-                "src/scope_rag/pipelines/qa_v2.py",
+                "src/scope_rag/pipelines/qa.py",
             )
         },
         "review_status": "execution_in_progress",

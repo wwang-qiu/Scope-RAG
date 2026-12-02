@@ -22,8 +22,9 @@
     "semantic_review": "assistant_review_of_targeted_issues"
   },
   "automated_tests": {
-    "passed": 98,
-    "scope": "program_behaviour_not_answer_accuracy"
+    "passed": 80,
+    "scope": "program_behaviour_not_answer_accuracy",
+    "removed_legacy_entrypoint_tests": 18
   },
   "browser_demo": {
     "reviewed_from_user_screenshots": 3,
@@ -34,5 +35,25 @@
     "designated evidence hit is not answer accuracy or exhaustive recall",
     "original execution failures preserved; historical causes not all confirmed",
     "no fresh-machine reproduction, load test or current policy validity proof"
-  ]
+  ],
+  "metric_definitions": {
+    "hit_at_k": "fraction of 18 answerable cases with designated evidence within top k; not exhaustive recall",
+    "mrr_at_5": "mean reciprocal first designated-evidence rank within top 5; no hit is zero",
+    "http_success_rate": "18/24 = 0.75; not semantic accuracy"
+  },
+  "reproduction_status": "validated on existing Windows environment; fresh-machine reproduction not yet verified",
+  "reference_metrics_imported": false,
+  "current_snapshot": {
+    "collection": "scope_policy_candidates_64052ee03900df8f",
+    "migration": "paths and metadata only; chunk text, IDs, admission and vector bytes unchanged",
+    "full_generation_evaluation_repeated": false,
+    "verification": {
+      "milvus_full_consistency": true,
+      "retrieval_evidence_cases": 2,
+      "homepage_http_status": 200,
+      "removed_flow_http_status": 200,
+      "removed_flow_generation_calls": 0,
+      "paid_generation_calls_during_migration": 0
+    }
+  }
 }

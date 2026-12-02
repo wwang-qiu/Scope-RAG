@@ -30,7 +30,7 @@ def inspect_dependencies(root):
 
         from scope_rag.retrieval.milvus_store import PolicyBundle
 
-        bundle = PolicyBundle(root, root / "data/vectors/policies_v2")
+        bundle = PolicyBundle(root, root / "data/vectors/policies")
         checks["snapshot_integrity"] = True
         checks["admitted_evidence_available"] = any(
             c["index_admission_approved"] for c in bundle.chunks

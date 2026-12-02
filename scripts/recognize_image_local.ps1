@@ -1,4 +1,4 @@
-﻿param([string]$ImagePath = '')
+﻿param([Parameter(Mandatory = $true)][string]$ImagePath)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null = [Windows.Storage.StorageFile, Windows.Storage, ContentType=WindowsRuntime]
@@ -19,14 +19,11 @@ function Wait-WinRt($Operation, [Type]$ResultType) {
 
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $inventory = Get-Content -LiteralPath (Join-Path $projectRoot 'evaluation/reports/image-inventory-v1.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if (-not $ImagePath) {
-    $item = $inventory.images | Where-Object { $_.source_id -eq 'jd_third_party_seven_days' -and $_.image_number -eq 1 }
-    $ImagePath = Join-Path $projectRoot $item.local_path
-} else {
-    $resolvedInput = (Resolve-Path -LiteralPath $ImagePath).Path
-    $item = $inventory.images | Where-Object {
-        (Resolve-Path -LiteralPath (Join-Path $projectRoot $_.local_path)).Path -eq $resolvedInput
-    }
+$resolvedInput = (Resolve-Path -LiteralPath $ImagePath).Path
+$item = $inventory.images | Where-Object {
+    $candidate = Join-Path $projectRoot $_.local_path
+    (Test-Path -LiteralPath $candidate) -and
+    ((Resolve-Path -LiteralPath $candidate).Path -eq $resolvedInput)
 }
 if (@($item).Count -ne 1) { throw 'Image must match one registered source occurrence' }
 $ImagePath = (Resolve-Path -LiteralPath $ImagePath).Path
