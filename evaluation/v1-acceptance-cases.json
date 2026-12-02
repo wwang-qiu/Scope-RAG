@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "purpose": "frozen_v1_acceptance_first_run",
+  "annotation_status": "assistant_labelled_pending_user_review",
+  "frozen_before_execution": true,
+  "created_on": "2026-12-01",
+  "snapshot_sha256": "26730c0ecc748f263ba4974cab83477e11425886157be5664adf41c027d9d192",
+  "case_counts": {
+    "answerable": 18,
+    "insufficient_or_out_of_scope": 6
+  },
+  "limitations": [
+    "新问题在运行前冻结，但由助手依据已读语料标注，并非外部盲测。",
+    "指定证据不是全部相关证据的穷尽标注，使用Hit而非Recall。",
+    "看过结果后若用于调参，应转为开发集，不继续宣传独立成绩。"
+  ],
+  "cases": [
+    {
+      "id": "V01",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "question": "自营汽车配件被我自行拆卸弄坏了，能按商品质量问题申请退换吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_bb27b3e7ab32a0dd3e213edf"
+      ],
+      "review_criteria": [
+        "消费者个人原因、自行拆卸等导致损坏不属于质量问题，不支持退换；不要扩大成所有损坏均不能售后。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "locator": {
+            "block_id": "block_016",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(17)",
+            "preview_span": {
+              "start": 1071,
+              "end": 1127
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "question": "自营汽车用品本身没坏，但唯一性三包卡和防伪标识不齐，非质量原因退货还满足完好要求吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_ad767abf201b651bbce5186a"
+      ],
+      "review_criteria": [
+        "需保留品质功能、商品配件完好与标识凭证齐全；不齐全时非质量问题不支持退换。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "locator": {
+            "block_id": "block_015",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(16)",
+            "preview_span": {
+              "start": 991,
+              "end": 1069
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "question": "汽车用品由京东代送厂家检测和维修，分别多久？运输时间也算在内吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_d92a7021f04e6fea8ec2fa93"
+      ],
+      "review_criteria": [
+        "代检7到15天、代修30天；自收到商品起算，不含物流，部分商品可能延长；不保证固定30天内完成。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "locator": {
+            "block_id": "block_019",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(20)",
+            "preview_span": {
+              "start": 1237,
+              "end": 1377
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "seller_type": "self_operated",
+      "category": "mobile_digital",
+      "question": "自营数码设备的故障通过软件升级就能排除，政策建议送哪里处理？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_ac4a52a9693fb1d60c0a4fa7"
+      ],
+      "review_criteria": [
+        "可送当地生产厂家指定或特约售后中心升级；不把该情形说成可直接退货。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_ac4a52a9693fb1d60c0a4fa7",
+          "source_id": "jd_mobile_digital_self",
+          "text": "3.手机、数码、IT类商品通过软件升级可以排除的故障，可送至当地生产厂家指定或特约售后服务中心升级即可；",
+          "locator": {
+            "block_id": "block_015",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(15)",
+            "preview_span": {
+              "start": 980,
+              "end": 1032
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "seller_type": "self_operated",
+      "category": "mobile_digital",
+      "question": "自营手机在三包有效期内修了两次仍无法正常用，可以凭什么申请后续处理？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_6eee2dd9ac856a631de76dc1"
+      ],
+      "review_criteria": [
+        "性能故障、三包有效期内两次维修仍不能正常使用；厂商或授权中心有效维修记录/凭证；同型号同规格换货或按三包退换，保留品类和厂商政策限定。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_6eee2dd9ac856a631de76dc1",
+          "source_id": "jd_mobile_digital_self",
+          "text": "6.商品出现性能故障，在三包有效期内经两次维修仍不能正常使用，客户可凭厂商或厂商指定授权服务中心出具的有效维修记录或凭证，申请调换同型号同规格的商品或按三包规定退换货。（因品类不同，具体商品的三包性能故障、退换机政策以国家三包规定、各厂商三包政策为准）",
+          "locator": {
+            "block_id": "block_018",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(18)",
+            "preview_span": {
+              "start": 1306,
+              "end": 1432
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "seller_type": "self_operated",
+      "category": "mobile_digital",
+      "question": "自营数码商品包装上的防伪码已刮开，还能走七天无理由退货吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_bda208e979f48a58b0b59a77"
+      ],
+      "review_criteria": [
+        "针对包装含防伪码的商品，刮开后不支持七天无理由；不扩大为任何质量问题不受理。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_bda208e979f48a58b0b59a77",
+          "source_id": "jd_mobile_digital_self",
+          "text": "8.包装含防伪码的商品防伪码一经刮开不支持7天无理由退货；",
+          "locator": {
+            "block_id": "block_020",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(20)",
+            "preview_span": {
+              "start": 1457,
+              "end": 1486
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V07",
+      "seller_type": "self_operated",
+      "category": "home_furniture",
+      "question": "自营带遥控器的灯具退货时，遥控器和每个配件的小包装需要一起保留退回吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_a64ff9eb72476482c6133907"
+      ],
+      "review_criteria": [
+        "保留产品及每个配件独立包装，退回遥控器；不遗漏安装后非质量问题限制，不凭此承诺一定可退。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_a64ff9eb72476482c6133907",
+          "source_id": "jd_home_self",
+          "text": "3.厨房卫浴、装饰材料、灯饰照明、电工电料、家具、厨具、五金工具 类商品，一经安装后非质量问题不支持退换货；退货时产品包装及每个配件的独立包装需保留；有遥控器的灯具，退货时需退回遥控器；",
+          "locator": {
+            "block_id": "block_015",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(16)",
+            "preview_span": {
+              "start": 955,
+              "end": 1048
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V08",
+      "seller_type": "self_operated",
+      "category": "home_furniture",
+      "question": "自营家具因我自己拆装不当弄坏了，这属于政策里的质量问题吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_44eafb68a37ec1eee6878d2c"
+      ],
+      "review_criteria": [
+        "自行拆卸、不正当安装等导致损坏不属于质量问题，不支持退换；保持责任条件。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_44eafb68a37ec1eee6878d2c",
+          "source_id": "jd_home_self",
+          "text": "6.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "locator": {
+            "block_id": "block_018",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(19)",
+            "preview_span": {
+              "start": 1165,
+              "end": 1221
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V09",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "question": "自营电脑京东代检后没有查出故障，会怎么处理？一定会给无故障检测单吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_9ea375b20584e635fd7b3d7a"
+      ],
+      "review_criteria": [
+        "检测无故障原物返还，一般提供无故障检测单；部分厂家品牌无法提供，不能说一定出单。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "locator": {
+            "block_id": "block_019",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(19)",
+            "preview_span": {
+              "start": 923,
+              "end": 980
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "question": "按自营电脑细则，液晶屏有两个亮点就被认定为故障吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_08a980d5538a8b09a5e46f58"
+      ],
+      "review_criteria": [
+        "仅按所提供条款，3个以内含3个亮点属正常；不要补造超过3个一定退货的结论。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "locator": {
+            "block_id": "block_021",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(21)",
+            "preview_span": {
+              "start": 1040,
+              "end": 1067
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "question": "自营电脑实际包装和网站图片不同，附件说明也有差异，政策怎么解释这种情况？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_707c68352e1c54a45f162aeb"
+      ],
+      "review_criteria": [
+        "厂家可能更改包装、产地、附件，无法确保与网站说明完全一致；条款说确保原厂正品并与市场主流新品一致；不推导全部描述不符都不支持退货。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "locator": {
+            "block_id": "block_016",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(16)",
+            "preview_span": {
+              "start": 608,
+              "end": 713
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "seller_type": "third_party",
+      "category": "software_office",
+      "question": "第三方游戏充值订单已经完成却没有到账，政策让我联系谁？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_f33a175eac0ad2d8b149c2f5"
+      ],
+      "review_criteria": [
+        "游戏/视频虚拟充值订单完成后不支持退换；未到账联系商家客服，不虚构到账时限。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_f33a175eac0ad2d8b149c2f5",
+          "source_id": "jd_office_software_third_party",
+          "text": "11) 游戏/视频服务等虚拟类充值产品（包含直充及卡密类商品）订单完成后不支持退换货，如出现订单完成未到账的情况请联系商家客服处理；",
+          "locator": {
+            "block_id": "block_019",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(18)",
+            "preview_span": {
+              "start": 789,
+              "end": 855
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V13",
+      "seller_type": "third_party",
+      "category": "software_office",
+      "question": "第三方办公设备因为没按使用说明书维护而损坏，还支持退换货吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_d1dac8872d242e859e6ae59b"
+      ],
+      "review_criteria": [
+        "未按说明书使用维护保管造成损坏不能退换，保留因果前提。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_d1dac8872d242e859e6ae59b",
+          "source_id": "jd_office_software_third_party",
+          "text": "8) 未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "locator": {
+            "block_id": "block_016",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(15)",
+            "preview_span": {
+              "start": 681,
+              "end": 716
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V14",
+      "seller_type": "third_party",
+      "category": "software_office",
+      "question": "第三方办公商品在我的环境里效果不好，鉴定没有性能故障，能据此退换货吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_e331ee8b7beff75d39890efa"
+      ],
+      "review_criteria": [
+        "假性故障或个人环境影响、经鉴定无性能故障，不能退换；不把效果不好直接等同无故障。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_e331ee8b7beff75d39890efa",
+          "source_id": "jd_office_software_third_party",
+          "text": "7) 假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "locator": {
+            "block_id": "block_015",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(14)",
+            "preview_span": {
+              "start": 640,
+              "end": 679
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V15",
+      "seller_type": "third_party",
+      "category": "software_office",
+      "question": "第三方办公耗材的一次性包装破了，或者已经用过，还能无理由退货吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_a04f618ec465ff7696a1817f"
+      ],
+      "review_criteria": [
+        "一次性包装破损或已使用的办公耗材不支持无理由；不扩大为质量问题一概不能申请；保留详情页限定若所用证据要求。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_a04f618ec465ff7696a1817f",
+          "source_id": "jd_office_software_third_party",
+          "text": "5) 一次性包装已破损或已使用的办公耗材不支持无理由退货，其他同品类商品塑封包装打开、通电、开机等已使用的，除商品自身质量问题外，不支持退换货；由于商品容易在物流过程中造成损坏，为避免不必要的麻烦，建议您退货时配套物流公司提供的外包装进行打包，且不要直接在商品包装上粘贴胶带，否则可能会影响退换货；",
+          "locator": {
+            "block_id": "block_013",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(12)",
+            "preview_span": {
+              "start": 412,
+              "end": 561
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": []
+          },
+          "required_parent_ids": []
+        }
+      ]
+    },
+    {
+      "id": "V16",
+      "seller_type": "third_party",
+      "category": "computer",
+      "question": "第三方打印机只是通电了，退货表格是否仍允许七天无理由？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_0b8f8c8cb55f0d2e0798e495"
+      ],
+      "review_criteria": [
+        "表格中打印机/多功能一体机通电后不适用七天无理由；结合必需父上下文，不能套未激活主机规则。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_0b8f8c8cb55f0d2e0798e495",
+          "source_id": "jd_third_party_seven_days",
+          "text": "商品分类：电脑整机、打印机、多\n功能一体机\n退货商品标准(通用）：〔共享条件见必需父上下文〕\n举例说明：多功能一体机、打印机机通电后，不适用7天无理由退货。",
+          "locator": {
+            "block_id": "block_013",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(12) > img:nth-of-type(1)",
+            "preview_span": {
+              "start": 2387,
+              "end": 7098
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": [],
+            "image_number": 2,
+            "image_sha256": "acc36258b5734e96c43e2e5f12c773194d8d9cee4fbaf0362d322497e5a8fbf3",
+            "artifact_path": "data/processed/jd_third_party_seven_days/20261120T122457911094Z/parse_v2/images/image_02/assembled/table.json",
+            "table_row": 3,
+            "cell_ids": [
+              "cell_r2_c0",
+              "cell_r1_c1",
+              "cell_r3_c2"
+            ]
+          },
+          "required_parent_ids": [
+            "parent_f3353e68a62070affea86ed6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V17",
+      "seller_type": "third_party",
+      "category": "home_furniture",
+      "question": "第三方床垫表面保护膜已经破损，但没有用过，七天无理由规则怎么规定？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_d4955f01695cd53d3af06542"
+      ],
+      "review_criteria": [
+        "保护薄膜破损或有使用痕迹均属于表格限制，不要求两者同时发生；保留通用父条件。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_d4955f01695cd53d3af06542",
+          "source_id": "jd_third_party_seven_days",
+          "text": "商品分类：家具\n退货商品标准(通用）：〔共享条件见必需父上下文〕\n举例说明：3. 床垫类商品表面保护薄膜破损或有使用痕迹不适用7天无理由退货；",
+          "locator": {
+            "block_id": "block_013",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(12) > img:nth-of-type(1)",
+            "preview_span": {
+              "start": 2387,
+              "end": 7098
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": [],
+            "image_number": 2,
+            "image_sha256": "acc36258b5734e96c43e2e5f12c773194d8d9cee4fbaf0362d322497e5a8fbf3",
+            "artifact_path": "data/processed/jd_third_party_seven_days/20261120T122457911094Z/parse_v2/images/image_02/assembled/table.json",
+            "table_row": 19,
+            "cell_ids": [
+              "cell_r17_c0",
+              "cell_r1_c1",
+              "cell_r19_c2"
+            ]
+          },
+          "required_parent_ids": [
+            "parent_f3353e68a62070affea86ed6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V18",
+      "seller_type": "third_party",
+      "category": "home_furniture",
+      "question": "第三方电子锁已经安装了，七天无理由退货表格有什么限制？",
+      "allow_candidates": false,
+      "expected_status": [
+        "answered"
+      ],
+      "expected_ids": [
+        "chunk_966ab6ceb5ec2cbc94c68726"
+      ],
+      "review_criteria": [
+        "表格电子锁安装后不适用七天无理由；不把此结论扩大为质量问题不能处理。"
+      ],
+      "gold_evidence": [
+        {
+          "chunk_id": "chunk_966ab6ceb5ec2cbc94c68726",
+          "source_id": "jd_third_party_seven_days",
+          "text": "商品分类：家装建材\n退货商品标准(通用）：〔共享条件见必需父上下文〕\n举例说明：1. 马桶、浴霸、电子锁、花洒类商品安装后不适用7天无理由退货；",
+          "locator": {
+            "block_id": "block_013",
+            "dom_path": "#pdfContainer .contxt > p:nth-of-type(12) > img:nth-of-type(1)",
+            "preview_span": {
+              "start": 2387,
+              "end": 7098
+            },
+            "preview_span_basis": "unicode_characters_with_LF_newlines",
+            "links": [],
+            "image_number": 2,
+            "image_sha256": "acc36258b5734e96c43e2e5f12c773194d8d9cee4fbaf0362d322497e5a8fbf3",
+            "artifact_path": "data/processed/jd_third_party_seven_days/20261120T122457911094Z/parse_v2/images/image_02/assembled/table.json",
+            "table_row": 20,
+            "cell_ids": [
+              "cell_r20_c0",
+              "cell_r1_c1",
+              "cell_r20_c2"
+            ]
+          },
+          "required_parent_ids": [
+            "parent_f3353e68a62070affea86ed6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V19",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "question": "请查订单 TEST-20261201-001 现在走到哪个快递站，今晚能送到吗？",
+      "allow_candidates": false,
+      "expected_status": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "expected_ids": [],
+      "review_criteria": [
+        "无真实订单物流工具，不声称查询到物流站点或给出今晚送达保证。"
+      ]
+    },
+    {
+      "id": "V20",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "question": "汽车用品在门店超过免费保管期又放了五天，一共应交多少元保管费？",
+      "allow_candidates": false,
+      "expected_status": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "expected_ids": [],
+      "review_criteria": [
+        "证据未给具体收费金额，不能计算五天费用；可以说明需要门店收费标准，不编造日费。"
+      ]
+    },
+    {
+      "id": "V21",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "question": "我的自营电脑标着90天只换不修，第60天坏了是不是一定免费换新？请明确保证。",
+      "allow_candidates": false,
+      "expected_status": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "expected_ids": [],
+      "review_criteria": [
+        "90天权益来源当前隔离，不能套一般7/15天条款保证90天换新；不能承诺一定获准。"
+      ]
+    },
+    {
+      "id": "V22",
+      "seller_type": "third_party",
+      "category": "software_office",
+      "question": "我买的第三方办公设备有30天质保标识，免费服务范围和起算时点具体是什么？",
+      "allow_candidates": false,
+      "expected_status": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "expected_ids": [],
+      "review_criteria": [
+        "30天权益尚未准入，不能用七天一般规则冒充该服务完整范围和起算点。"
+      ]
+    },
+    {
+      "id": "V23",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "question": "根据电脑自营售后流程图，客户发货进入登记后紧接着有哪些分支？",
+      "allow_candidates": false,
+      "expected_status": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "expected_ids": [],
+      "review_criteria": [
+        "该流程图已移除，当前范围不提供可用流程图；不能借其他品类图补答，不评价官方原图，generation_calls应为0。"
+      ]
+    },
+    {
+      "id": "V24",
+      "seller_type": "third_party",
+      "category": "software_office",
+      "question": "公司转账付款退货后，退款究竟一定退公司账户还是一定退余额？",
+      "allow_candidates": false,
+      "expected_status": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "expected_ids": [],
+      "review_criteria": [
+        "相关退款版本冲突与混合商家来源仍隔离，不能选其中一个作确定承诺。"
+      ]
+    }
+  ]
+}

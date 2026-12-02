@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-12-02",
+  "collection": "scope_policy_candidates_26730c0ecc748f26",
+  "cases_sha256": "d4310343b9a7d0e0c70ed105398425b38b8130175121e36e1fff95fbbcff1b18",
+  "provenance": {
+    "v1-acceptance-first-run.json": "9d902ecd61b34c31f04a987ac9da73ed3d1d2f2df7ece0d9cadd3eec57cb7bf8",
+    "v1-failure-development-run.json": "75394aad8de95423c2e5f82da3ffcc852e4d884bbdca475e16bf2ee86910cfc6",
+    "v1-faithfulness-development-run.json": "57fef50f4c59b9aa9677f74078356caea71816558955aac0b03f025de7418f0c"
+  },
+  "first_run": {
+    "cases": 24,
+    "answerable_cases": 18,
+    "designated_evidence_hit_at_1": 1.0,
+    "http_success": 18,
+    "http_failure": 6,
+    "semantic_accuracy": null
+  },
+  "targeted_development_regression": {
+    "cases": 6,
+    "http_success": 6,
+    "independent_test": false,
+    "semantic_review": "assistant_review_of_targeted_issues"
+  },
+  "automated_tests": {
+    "passed": 98,
+    "scope": "program_behaviour_not_answer_accuracy"
+  },
+  "browser_demo": {
+    "reviewed_from_user_screenshots": 3,
+    "all_citation_bodies_expanded_and_checked": false
+  },
+  "limitations": [
+    "assistant-labelled small set, not external blind evaluation",
+    "designated evidence hit is not answer accuracy or exhaustive recall",
+    "original execution failures preserved; historical causes not all confirmed",
+    "no fresh-machine reproduction, load test or current policy validity proof"
+  ]
+}

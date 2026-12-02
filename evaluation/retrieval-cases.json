@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "development_regression",
+  "annotation_status": "assistant_labelled_pending_human_review",
+  "note": "小型开发集；预期ID为指定证据，不是全部相关块的穷尽标注。材料有效性和审核状态仍保留；不评测答案生成。",
+  "cases": [
+    {"id":"R01","question":"京东自营轮胎安装后，还能无理由退货吗？","seller_type":"self_operated","category":"automotive","expected_ids":["chunk_147eba8e7c0534fb67ddec52"],"evidence_hint":"轮胎等商品安装、使用或一次性包装破损后的无理由退货限制，具体以详情页为准"},
+    {"id":"R02","question":"京东自营汽车用品收到后，包装建议保留多久？","seller_type":"self_operated","category":"automotive","expected_ids":["chunk_9b18233e7fe5ce258e54af90"],"evidence_hint":"包装含主要部件独立包装，建议至少保留15天"},
+    {"id":"R03","question":"京东自营汽车用品退货时，赠品没退回会影响全额退款吗？","seller_type":"self_operated","category":"automotive","expected_ids":["chunk_03d8397b2f599f6a0cf63342"],"evidence_hint":"赠品缺失无法全额退款；换货无需返回"},
+    {"id":"R04","question":"京东自营电脑送修前，硬盘里的资料需要我自己导出吗？","seller_type":"self_operated","category":"computer","expected_ids":["chunk_94753720b7fadefa5dc04ab1"],"evidence_hint":"京东不提供存储类商品数据保存和导出服务"},
+    {"id":"R05","question":"京东自营电脑激活了Windows或Office，还支持七天无理由退货吗？","seller_type":"self_operated","category":"computer","expected_ids":["chunk_fca88fdc812a1d3e057664e0"],"evidence_hint":"激活Windows或Office后的无理由退货限制"},
+    {"id":"R06","question":"京东自营电脑签收后发现外观损坏，需要多久内申请售后？","seller_type":"self_operated","category":"computer","expected_ids":["chunk_1071e56b06abc190b1e6dcab"],"evidence_hint":"签收后发现外观异常，24小时内申请，可能要求照片"},
+    {"id":"R07","question":"京东自营家纺洗过了，没有质量问题，还能退换吗？","seller_type":"self_operated","category":"home_furniture","expected_ids":["chunk_df55d7c838f446bfa7bb194a"],"evidence_hint":"吊牌被摘或水洗后非质量问题不支持退换"},
+    {"id":"R08","question":"京东自营油漆的一次性包装破了，还能无理由退货吗？","seller_type":"self_operated","category":"home_furniture","expected_ids":["chunk_791c9249e7f6c2dd0768f375"],"evidence_hint":"油漆涂料等一次性包装破损后的无理由退货限制"},
+    {"id":"R09","question":"京东自营手机数码中含授权激活信息的商品，激活后能七天无理由退货吗？","seller_type":"self_operated","category":"mobile_digital","expected_ids":["chunk_cd61d0a4c8c77c3e60a2a610"],"evidence_hint":"授权激活信息商品激活后留有激活痕迹，不支持七天无理由退货"},
+    {"id":"R10","question":"京东自营电脑的返修退换货申请，审核关闭后是什么步骤？","seller_type":"self_operated","category":"computer","expected_ids":["chunk_8e623f53c32365f1f7762c18"],"evidence_hint":"审核关闭指向受理终止；仅核对该局部流程连接"}
+  ]
+}

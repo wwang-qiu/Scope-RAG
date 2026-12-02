@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "开发回归样例；已用于调试，不作为独立测试集或准确率证明",
+  "cases": [
+    {
+      "case_id": "automotive_installed_tire_001",
+      "question": "京东自营轮胎安装后还能无理由退货吗？",
+      "filters": {
+        "platform": "jd",
+        "seller_type": "self_operated",
+        "product_category": "automotive"
+      },
+      "expected_evidence_id": "chunk_4a22cf9e3da70e7954227a1d",
+      "checks": [
+        "按提供的自营汽车用品政策说明安装后的无理由退货限制",
+        "保留具体以商品详情页面标注为准的限定",
+        "不声称核实了用户实际商品详情页",
+        "不扩大成任何原因都不能退货或所有售后均不支持",
+        "引用注意事项第2条及真实来源",
+        "只围绕轮胎简洁作答，不复制整份商品清单"
+      ],
+      "previous_run": {
+        "evidence": "user_reported_live_output",
+        "model": "glm-4-flash-250414",
+        "result": "目标证据命中，引用存在；回答遗漏详情页限定且复制商品列表",
+        "metrics_claimed": false
+      },
+      "after_prompt_change": {
+        "status": "partial_improvement_user_reported",
+        "evidence": "user_reported_live_output",
+        "detail_page_qualifier_preserved": true,
+        "concise_product_specific_answer": false,
+        "observed_citation_style": "【E1】",
+        "note": "详情页限定恢复，但仍复制整份商品清单；单个开发样例不代表整体效果"
+      },
+      "next_prompt_change": {
+        "status": "pending_live_run",
+        "change": "只保留所问商品，短答目标，原文放sources；兼容中文引用括号"
+      }
+    }
+  ]
+}

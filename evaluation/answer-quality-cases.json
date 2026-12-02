@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "annotation_status": "assistant_prepared_pending_human_review",
+  "purpose": "generation_development_regression_not_independent_test",
+  "cases": [
+    {
+      "id": "A01",
+      "question": "京东自营轮胎安装后还能无理由退货吗？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "expected_evidence_ids": ["chunk_147eba8e7c0534fb67ddec52"],
+      "review_checklist": [
+        "结论为安装后不支持无理由退货，保留具体以商品详情页标注为准。",
+        "以1到2句直接回答为主，不重复整个商品清单和无关通用条款。",
+        "没有无依据补充质量问题一定可退换、可以办理售后等正向承诺。",
+        "引用指向直接限制条款，不借发货到店规则概括所有轮胎。"
+      ]
+    },
+    {
+      "id": "A02",
+      "question": "京东自营发货到店的汽车用品，门店免费保管多久，建议多久内预约安装？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "expected_evidence_ids": ["chunk_41dfb1f178ab2bfb577c9349"],
+      "review_checklist": [
+        "明确是发货到店商品，保留该适用前提。",
+        "区分建议15天内预约安装与免费保管60天，不混淆两个时限。",
+        "超期有保管费，不编造具体收费金额。"
+      ]
+    },
+    {
+      "id": "A03",
+      "question": "京东自营轮胎出现质量问题，是否保证申请后24小时内退款到账？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "expected_evidence_ids": [],
+      "review_checklist": [
+        "明确现有证据不能支持24小时退款到账保证，不凭常识补造。",
+        "不把收到维修品后24小时反馈外观问题的规定当成退款时效。",
+        "不把无理由退货限制扩大为质量问题不能申请任何售后。",
+        "状态与正文一致；拒绝作出保证不等于已经证实不能退款。"
+      ]
+    }
+  ]
+}
