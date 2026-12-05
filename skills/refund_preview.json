@@ -1,0 +1,7 @@
+{
+  "name": "refund_preview",
+  "description": "根据用户指定费用做模拟退款金额试算",
+  "tools": [
+    "preview_demo_refund"
+  ]
+}

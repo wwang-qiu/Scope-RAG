@@ -1,1 +1,6 @@
 * text=auto eol=lf
+
+# Evaluation fixtures and original-code snapshots are byte-hashed.
+# Preserve original bytes across Windows/Linux checkouts.
+evaluation/** -text whitespace=cr-at-eol
+evaluation/frozen/** -whitespace

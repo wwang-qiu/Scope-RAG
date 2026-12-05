@@ -1,0 +1,2207 @@
+{
+  "annotation": "assistant source-based exhaustive scoped judgments, not external human gold",
+  "positive_definition": "direct answer-bearing facts or required constraints; merely topical chunks are nonrelevant",
+  "all_eligible_pairs_labelled": true,
+  "binary_relevance": true,
+  "cases": [
+    {
+      "id": "H01",
+      "question": "自营汽车存储配件准备返修，里面的视频要我自己导出，还是京东会负责保存？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "judgments": [
+        {
+          "chunk_id": "chunk_b6ef4e9636ed50e191642772",
+          "source_id": "jd_automotive_aftersale",
+          "text": "适用范围：汽车用品等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bafc9ab0c13dee7b991b4bd7",
+          "source_id": "jd_automotive_aftersale",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_5c13703411d7de30b7743925",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_2127c0ffebcc97c465e4c365",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_441103affd06e5108289cde3",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核通过",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_13da1e635d5c86614d0abf24",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核关闭",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_3a3bf02efe3b41f75156578b",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核关闭 → 受理终止",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32579b159ca940a3469c4ad5",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门换新",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af9f8339f09fa77bde360792",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门取件",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9864c47eebfc7de53ff5a6c9",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户发货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_04cd1494dc0c8cca67ada62d",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户送货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b6cbeb3e3288cb5c346c5680",
+          "source_id": "jd_automotive_aftersale",
+          "text": "上门取件 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d574783cbf1f0db0539be677",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户发货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_477383a672765ec067f608ee",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户送货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_070c9c9fbc66c81f0448763c",
+          "source_id": "jd_automotive_aftersale",
+          "text": "登记 → 不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_40f478d46dbf243684b11852",
+          "source_id": "jd_automotive_aftersale",
+          "text": "不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则 → 原物返回",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_18d61db57c30659023ee8922",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：审核通过后，请您将商品、附件、发票、包装、赠品，一并返回京东，核实属实后，办理退换货手续（电子发票无需返回）。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_519f5609d135354d61ce1e7a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品包装（含主要部件的独立包装）建议在收货之日起至少保留15天；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_c817635c5233688cb083204e",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.机油、添加剂、防冻液、轮胎、轮毂、刹车盘/片、减震器、火花塞、滤清器、胎压监测、玻璃水、清洁剂、车蜡、香水、车灯、后视镜、车机、蓄电池、音响、洗车机、汽车喇叭、空气净化、镀晶镀膜、底盘装甲/护板、柴机油/辅助油、补漆笔、变速箱油/滤 类商品（具体以商品详情页面标注为准），出于安全因素考虑一经售出，安装后/使用后/商品一次性包装破损后，不支持无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_4eda74bd4bb4f3953d3e399f",
+          "source_id": "jd_automotive_aftersale",
+          "text": "5.对于存储类商品，京东不提供数据保存、数据导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_aea6560326b81f757ce8003a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "6.退货时赠品需一并返回，如赠品缺失，则主商品无法全额退款（换货无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_07f081ae9b00c0d315462bb1",
+          "source_id": "jd_automotive_aftersale",
+          "text": "8.发货到店商品，建议您在15天内预约到店安装，配送到店商品门店代为免费保管60天，超期将有保管费产生。到店安装时，请仔细检查商品包装（缠绕膜/编织袋）、京东快递面单、商品本身标识等是否被拆开或损坏，如有损坏可立即提交退换货申请，如您未及时申请，商品一经安装或使用后非质量问题不支持退换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "question": "自营汽车用品原配赠品找不到了：退货还能全额退吗？如果只是换货呢？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "judgments": [
+        {
+          "chunk_id": "chunk_b6ef4e9636ed50e191642772",
+          "source_id": "jd_automotive_aftersale",
+          "text": "适用范围：汽车用品等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bafc9ab0c13dee7b991b4bd7",
+          "source_id": "jd_automotive_aftersale",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_5c13703411d7de30b7743925",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_2127c0ffebcc97c465e4c365",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_441103affd06e5108289cde3",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核通过",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_13da1e635d5c86614d0abf24",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核关闭",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_3a3bf02efe3b41f75156578b",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核关闭 → 受理终止",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32579b159ca940a3469c4ad5",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门换新",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af9f8339f09fa77bde360792",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门取件",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9864c47eebfc7de53ff5a6c9",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户发货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_04cd1494dc0c8cca67ada62d",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户送货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b6cbeb3e3288cb5c346c5680",
+          "source_id": "jd_automotive_aftersale",
+          "text": "上门取件 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d574783cbf1f0db0539be677",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户发货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_477383a672765ec067f608ee",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户送货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_070c9c9fbc66c81f0448763c",
+          "source_id": "jd_automotive_aftersale",
+          "text": "登记 → 不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_40f478d46dbf243684b11852",
+          "source_id": "jd_automotive_aftersale",
+          "text": "不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则 → 原物返回",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_18d61db57c30659023ee8922",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：审核通过后，请您将商品、附件、发票、包装、赠品，一并返回京东，核实属实后，办理退换货手续（电子发票无需返回）。",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_519f5609d135354d61ce1e7a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品包装（含主要部件的独立包装）建议在收货之日起至少保留15天；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_c817635c5233688cb083204e",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.机油、添加剂、防冻液、轮胎、轮毂、刹车盘/片、减震器、火花塞、滤清器、胎压监测、玻璃水、清洁剂、车蜡、香水、车灯、后视镜、车机、蓄电池、音响、洗车机、汽车喇叭、空气净化、镀晶镀膜、底盘装甲/护板、柴机油/辅助油、补漆笔、变速箱油/滤 类商品（具体以商品详情页面标注为准），出于安全因素考虑一经售出，安装后/使用后/商品一次性包装破损后，不支持无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_4eda74bd4bb4f3953d3e399f",
+          "source_id": "jd_automotive_aftersale",
+          "text": "5.对于存储类商品，京东不提供数据保存、数据导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_aea6560326b81f757ce8003a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "6.退货时赠品需一并返回，如赠品缺失，则主商品无法全额退款（换货无需返回）；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_07f081ae9b00c0d315462bb1",
+          "source_id": "jd_automotive_aftersale",
+          "text": "8.发货到店商品，建议您在15天内预约到店安装，配送到店商品门店代为免费保管60天，超期将有保管费产生。到店安装时，请仔细检查商品包装（缠绕膜/编织袋）、京东快递面单、商品本身标识等是否被拆开或损坏，如有损坏可立即提交退换货申请，如您未及时申请，商品一经安装或使用后非质量问题不支持退换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "question": "汽车配件售后审核通过要寄回，电子发票也必须打印放进去吗？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "judgments": [
+        {
+          "chunk_id": "chunk_b6ef4e9636ed50e191642772",
+          "source_id": "jd_automotive_aftersale",
+          "text": "适用范围：汽车用品等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bafc9ab0c13dee7b991b4bd7",
+          "source_id": "jd_automotive_aftersale",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_5c13703411d7de30b7743925",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_2127c0ffebcc97c465e4c365",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_441103affd06e5108289cde3",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核通过",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_13da1e635d5c86614d0abf24",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核关闭",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_3a3bf02efe3b41f75156578b",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核关闭 → 受理终止",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32579b159ca940a3469c4ad5",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门换新",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af9f8339f09fa77bde360792",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门取件",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9864c47eebfc7de53ff5a6c9",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户发货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_04cd1494dc0c8cca67ada62d",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户送货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b6cbeb3e3288cb5c346c5680",
+          "source_id": "jd_automotive_aftersale",
+          "text": "上门取件 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d574783cbf1f0db0539be677",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户发货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_477383a672765ec067f608ee",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户送货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_070c9c9fbc66c81f0448763c",
+          "source_id": "jd_automotive_aftersale",
+          "text": "登记 → 不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_40f478d46dbf243684b11852",
+          "source_id": "jd_automotive_aftersale",
+          "text": "不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则 → 原物返回",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_18d61db57c30659023ee8922",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：审核通过后，请您将商品、附件、发票、包装、赠品，一并返回京东，核实属实后，办理退换货手续（电子发票无需返回）。",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_519f5609d135354d61ce1e7a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品包装（含主要部件的独立包装）建议在收货之日起至少保留15天；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_c817635c5233688cb083204e",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.机油、添加剂、防冻液、轮胎、轮毂、刹车盘/片、减震器、火花塞、滤清器、胎压监测、玻璃水、清洁剂、车蜡、香水、车灯、后视镜、车机、蓄电池、音响、洗车机、汽车喇叭、空气净化、镀晶镀膜、底盘装甲/护板、柴机油/辅助油、补漆笔、变速箱油/滤 类商品（具体以商品详情页面标注为准），出于安全因素考虑一经售出，安装后/使用后/商品一次性包装破损后，不支持无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_4eda74bd4bb4f3953d3e399f",
+          "source_id": "jd_automotive_aftersale",
+          "text": "5.对于存储类商品，京东不提供数据保存、数据导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_aea6560326b81f757ce8003a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "6.退货时赠品需一并返回，如赠品缺失，则主商品无法全额退款（换货无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_07f081ae9b00c0d315462bb1",
+          "source_id": "jd_automotive_aftersale",
+          "text": "8.发货到店商品，建议您在15天内预约到店安装，配送到店商品门店代为免费保管60天，超期将有保管费产生。到店安装时，请仔细检查商品包装（缠绕膜/编织袋）、京东快递面单、商品本身标识等是否被拆开或损坏，如有损坏可立即提交退换货申请，如您未及时申请，商品一经安装或使用后非质量问题不支持退换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "question": "我的汽车配件代修后收到了，发现外观擦伤，政策要求多快反馈？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "judgments": [
+        {
+          "chunk_id": "chunk_b6ef4e9636ed50e191642772",
+          "source_id": "jd_automotive_aftersale",
+          "text": "适用范围：汽车用品等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bafc9ab0c13dee7b991b4bd7",
+          "source_id": "jd_automotive_aftersale",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_5c13703411d7de30b7743925",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_2127c0ffebcc97c465e4c365",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_441103affd06e5108289cde3",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核通过",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_13da1e635d5c86614d0abf24",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核关闭",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_3a3bf02efe3b41f75156578b",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核关闭 → 受理终止",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32579b159ca940a3469c4ad5",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门换新",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af9f8339f09fa77bde360792",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门取件",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9864c47eebfc7de53ff5a6c9",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户发货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_04cd1494dc0c8cca67ada62d",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户送货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b6cbeb3e3288cb5c346c5680",
+          "source_id": "jd_automotive_aftersale",
+          "text": "上门取件 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d574783cbf1f0db0539be677",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户发货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_477383a672765ec067f608ee",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户送货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_070c9c9fbc66c81f0448763c",
+          "source_id": "jd_automotive_aftersale",
+          "text": "登记 → 不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_40f478d46dbf243684b11852",
+          "source_id": "jd_automotive_aftersale",
+          "text": "不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则 → 原物返回",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_18d61db57c30659023ee8922",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：审核通过后，请您将商品、附件、发票、包装、赠品，一并返回京东，核实属实后，办理退换货手续（电子发票无需返回）。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_519f5609d135354d61ce1e7a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品包装（含主要部件的独立包装）建议在收货之日起至少保留15天；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_c817635c5233688cb083204e",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.机油、添加剂、防冻液、轮胎、轮毂、刹车盘/片、减震器、火花塞、滤清器、胎压监测、玻璃水、清洁剂、车蜡、香水、车灯、后视镜、车机、蓄电池、音响、洗车机、汽车喇叭、空气净化、镀晶镀膜、底盘装甲/护板、柴机油/辅助油、补漆笔、变速箱油/滤 类商品（具体以商品详情页面标注为准），出于安全因素考虑一经售出，安装后/使用后/商品一次性包装破损后，不支持无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_4eda74bd4bb4f3953d3e399f",
+          "source_id": "jd_automotive_aftersale",
+          "text": "5.对于存储类商品，京东不提供数据保存、数据导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_aea6560326b81f757ce8003a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "6.退货时赠品需一并返回，如赠品缺失，则主商品无法全额退款（换货无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_07f081ae9b00c0d315462bb1",
+          "source_id": "jd_automotive_aftersale",
+          "text": "8.发货到店商品，建议您在15天内预约到店安装，配送到店商品门店代为免费保管60天，超期将有保管费产生。到店安装时，请仔细检查商品包装（缠绕膜/编织袋）、京东快递面单、商品本身标识等是否被拆开或损坏，如有损坏可立即提交退换货申请，如您未及时申请，商品一经安装或使用后非质量问题不支持退换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "question": "发货到门店的汽车用品，建议几天预约安装，门店免费保管多少天？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "judgments": [
+        {
+          "chunk_id": "chunk_b6ef4e9636ed50e191642772",
+          "source_id": "jd_automotive_aftersale",
+          "text": "适用范围：汽车用品等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bafc9ab0c13dee7b991b4bd7",
+          "source_id": "jd_automotive_aftersale",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_5c13703411d7de30b7743925",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_2127c0ffebcc97c465e4c365",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_441103affd06e5108289cde3",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核通过",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_13da1e635d5c86614d0abf24",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核关闭",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_3a3bf02efe3b41f75156578b",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核关闭 → 受理终止",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32579b159ca940a3469c4ad5",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门换新",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af9f8339f09fa77bde360792",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门取件",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9864c47eebfc7de53ff5a6c9",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户发货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_04cd1494dc0c8cca67ada62d",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户送货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b6cbeb3e3288cb5c346c5680",
+          "source_id": "jd_automotive_aftersale",
+          "text": "上门取件 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d574783cbf1f0db0539be677",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户发货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_477383a672765ec067f608ee",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户送货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_070c9c9fbc66c81f0448763c",
+          "source_id": "jd_automotive_aftersale",
+          "text": "登记 → 不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_40f478d46dbf243684b11852",
+          "source_id": "jd_automotive_aftersale",
+          "text": "不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则 → 原物返回",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_18d61db57c30659023ee8922",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：审核通过后，请您将商品、附件、发票、包装、赠品，一并返回京东，核实属实后，办理退换货手续（电子发票无需返回）。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_519f5609d135354d61ce1e7a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品包装（含主要部件的独立包装）建议在收货之日起至少保留15天；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_c817635c5233688cb083204e",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.机油、添加剂、防冻液、轮胎、轮毂、刹车盘/片、减震器、火花塞、滤清器、胎压监测、玻璃水、清洁剂、车蜡、香水、车灯、后视镜、车机、蓄电池、音响、洗车机、汽车喇叭、空气净化、镀晶镀膜、底盘装甲/护板、柴机油/辅助油、补漆笔、变速箱油/滤 类商品（具体以商品详情页面标注为准），出于安全因素考虑一经售出，安装后/使用后/商品一次性包装破损后，不支持无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_4eda74bd4bb4f3953d3e399f",
+          "source_id": "jd_automotive_aftersale",
+          "text": "5.对于存储类商品，京东不提供数据保存、数据导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_aea6560326b81f757ce8003a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "6.退货时赠品需一并返回，如赠品缺失，则主商品无法全额退款（换货无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_07f081ae9b00c0d315462bb1",
+          "source_id": "jd_automotive_aftersale",
+          "text": "8.发货到店商品，建议您在15天内预约到店安装，配送到店商品门店代为免费保管60天，超期将有保管费产生。到店安装时，请仔细检查商品包装（缠绕膜/编织袋）、京东快递面单、商品本身标识等是否被拆开或损坏，如有损坏可立即提交退换货申请，如您未及时申请，商品一经安装或使用后非质量问题不支持退换货。",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "question": "轮毂尚未装车也未用过，但一次性包装已经破了，还能按无理由退吗？",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "judgments": [
+        {
+          "chunk_id": "chunk_b6ef4e9636ed50e191642772",
+          "source_id": "jd_automotive_aftersale",
+          "text": "适用范围：汽车用品等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bafc9ab0c13dee7b991b4bd7",
+          "source_id": "jd_automotive_aftersale",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_5c13703411d7de30b7743925",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_2127c0ffebcc97c465e4c365",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_441103affd06e5108289cde3",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核通过",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_13da1e635d5c86614d0abf24",
+          "source_id": "jd_automotive_aftersale",
+          "text": "返修退换货申请 → 审核关闭",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_3a3bf02efe3b41f75156578b",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核关闭 → 受理终止",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32579b159ca940a3469c4ad5",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门换新",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af9f8339f09fa77bde360792",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 上门取件",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9864c47eebfc7de53ff5a6c9",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户发货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_04cd1494dc0c8cca67ada62d",
+          "source_id": "jd_automotive_aftersale",
+          "text": "审核通过 → 客户送货",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b6cbeb3e3288cb5c346c5680",
+          "source_id": "jd_automotive_aftersale",
+          "text": "上门取件 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d574783cbf1f0db0539be677",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户发货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_477383a672765ec067f608ee",
+          "source_id": "jd_automotive_aftersale",
+          "text": "客户送货 → 登记",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_070c9c9fbc66c81f0448763c",
+          "source_id": "jd_automotive_aftersale",
+          "text": "登记 → 不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_40f478d46dbf243684b11852",
+          "source_id": "jd_automotive_aftersale",
+          "text": "不符合《消保法》、《三包规定》及厂商授权的退换货或返修准则 → 原物返回",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_18d61db57c30659023ee8922",
+          "source_id": "jd_automotive_aftersale",
+          "text": "注：审核通过后，请您将商品、附件、发票、包装、赠品，一并返回京东，核实属实后，办理退换货手续（电子发票无需返回）。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_519f5609d135354d61ce1e7a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "1.商品包装（含主要部件的独立包装）建议在收货之日起至少保留15天；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_c817635c5233688cb083204e",
+          "source_id": "jd_automotive_aftersale",
+          "text": "2.机油、添加剂、防冻液、轮胎、轮毂、刹车盘/片、减震器、火花塞、滤清器、胎压监测、玻璃水、清洁剂、车蜡、香水、车灯、后视镜、车机、蓄电池、音响、洗车机、汽车喇叭、空气净化、镀晶镀膜、底盘装甲/护板、柴机油/辅助油、补漆笔、变速箱油/滤 类商品（具体以商品详情页面标注为准），出于安全因素考虑一经售出，安装后/使用后/商品一次性包装破损后，不支持无理由退货；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_ad767abf201b651bbce5186a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "3.无理由退换货要求商品能够保持原有品质、功能，商品本身、配件完好，防伪标识码、唯一性三包卡、合格证/批号、商品标识/吊牌齐全，否则非质量问题不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+          "source_id": "jd_automotive_aftersale",
+          "text": "4.因消费者个人原因或自行拆卸、不正当安装及非正常情况/环境下使用造成的商品损坏，不属于质量问题，不支持退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_4eda74bd4bb4f3953d3e399f",
+          "source_id": "jd_automotive_aftersale",
+          "text": "5.对于存储类商品，京东不提供数据保存、数据导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_aea6560326b81f757ce8003a",
+          "source_id": "jd_automotive_aftersale",
+          "text": "6.退货时赠品需一并返回，如赠品缺失，则主商品无法全额退款（换货无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d92a7021f04e6fea8ec2fa93",
+          "source_id": "jd_automotive_aftersale",
+          "text": "7.京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_07f081ae9b00c0d315462bb1",
+          "source_id": "jd_automotive_aftersale",
+          "text": "8.发货到店商品，建议您在15天内预约到店安装，配送到店商品门店代为免费保管60天，超期将有保管费产生。到店安装时，请仔细检查商品包装（缠绕膜/编织袋）、京东快递面单、商品本身标识等是否被拆开或损坏，如有损坏可立即提交退换货申请，如您未及时申请，商品一经安装或使用后非质量问题不支持退换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "question": "自营笔记本的Office已经激活，不过机身没划痕，还能七天无理由退吗？",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "judgments": [
+        {
+          "chunk_id": "chunk_89032e11481bc76d7379761a",
+          "source_id": "jd_computer_self",
+          "text": "适用范围：笔记本、超极本、上网本、平板电脑、台式机、笔记本配件、平板电脑配件等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ec06dcb6660a71dff7e36bc0",
+          "source_id": "jd_computer_self",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+          "source_id": "jd_computer_self",
+          "text": "（1）商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+          "source_id": "jd_computer_self",
+          "text": "（2）7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b4bc277f5eca921ae80cefa1",
+          "source_id": "jd_computer_self",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+          "source_id": "jd_computer_self",
+          "text": "注：属于质量问题的，商品将返回京东检测，若是性能故障且无非正常使用情况同时为京东所售商品，我们将为您办理退换修。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_dffebba12a7ba89865b325a6",
+          "source_id": "jd_computer_self",
+          "text": "1、如您需要自行确认商品故障，您可按照使用说明书上面的联系方式与厂家售后联系，并携带商品发票及保修卡到当地厂家售后进行性能故障检测。确认性能故障后，请您将厂家售后开具的检测单、商品、附件、保修卡、发票原件、包装、赠品（如购买时含赠品，且需办理退货），一并返回京东，核实属实后，办理返修退换货手续（电子发票无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32c34fe82d9c1b0606a616d5",
+          "source_id": "jd_computer_self",
+          "text": "2、附件、赠品：退货时请务必一并退回，如附件有破损或缺失，将无法办理退货服务，赠品缺失，则无法全额退款；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_e00dbb4d43ef33524a85378f",
+          "source_id": "jd_computer_self",
+          "text": "3、关于物流损：请您在收货时务必仔细验货，如发现商品外包装或商品本身外观存在异常，需当场向配送人员指出，并拒收整个包裹；如您在收货后发现外观异常，请在签收后的24小时内提交退换货申请,可能需要您提供实物照片,以便核实处理。如超时未申请，将无法受理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_080694d68fa07005ceea4a09",
+          "source_id": "jd_computer_self",
+          "text": "5、对于存储类商品，京东不提供数据保存、导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af3840ea11e09c26c90ab995",
+          "source_id": "jd_computer_self",
+          "text": "6、京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_1f4e1ea20a06716d5161b369",
+          "source_id": "jd_computer_self",
+          "text": "8、如果您在使用时对商品质量表示质疑，您可出具权威机构出具的质量检测报告、鉴定文件，将按照国家法律规定予以处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+          "source_id": "jd_computer_self",
+          "text": "10、任何非京东出售的商品（如：商品序列号不符等，将以京东记载为准），将无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+          "source_id": "jd_computer_self",
+          "text": "11、未经授权的维修、误用、碰撞、疏忽、滥用、进液、事故、改动、不正确的安装所造成的商品问题，或撕毁、涂改标贴、机器序号、防伪标记的，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8a1a8304544e768c73f83076",
+          "source_id": "jd_computer_self",
+          "text": "12、假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_78fad1c27eda6076701c823e",
+          "source_id": "jd_computer_self",
+          "text": "13、未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abd3d7a50fb2b9346e9861fd",
+          "source_id": "jd_computer_self",
+          "text": "14、保修卡等三包凭证与商品不符及被涂改，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+          "source_id": "jd_computer_self",
+          "text": "15、包装含防伪码的商品防伪码一经刮开，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_685e24d488c9f00a4588c785",
+          "source_id": "jd_computer_self",
+          "text": "16、通过软件升级可以排除的故障，您可直接将商品送至当地厂家指定或特约售后服务中心升级解决；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+          "source_id": "jd_computer_self",
+          "text": "17、已激活windows系统或office的商品，不支持7天无理由退货；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_d803cb451f14ac8e747764dc",
+          "source_id": "jd_computer_self",
+          "text": "18、外包装建议在收货之日起保留至少15天。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "question": "自营电脑签收后才发现外壳有磕痕，申请时限和可能要提供的材料是什么？",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "judgments": [
+        {
+          "chunk_id": "chunk_89032e11481bc76d7379761a",
+          "source_id": "jd_computer_self",
+          "text": "适用范围：笔记本、超极本、上网本、平板电脑、台式机、笔记本配件、平板电脑配件等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ec06dcb6660a71dff7e36bc0",
+          "source_id": "jd_computer_self",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+          "source_id": "jd_computer_self",
+          "text": "（1）商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+          "source_id": "jd_computer_self",
+          "text": "（2）7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b4bc277f5eca921ae80cefa1",
+          "source_id": "jd_computer_self",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+          "source_id": "jd_computer_self",
+          "text": "注：属于质量问题的，商品将返回京东检测，若是性能故障且无非正常使用情况同时为京东所售商品，我们将为您办理退换修。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_dffebba12a7ba89865b325a6",
+          "source_id": "jd_computer_self",
+          "text": "1、如您需要自行确认商品故障，您可按照使用说明书上面的联系方式与厂家售后联系，并携带商品发票及保修卡到当地厂家售后进行性能故障检测。确认性能故障后，请您将厂家售后开具的检测单、商品、附件、保修卡、发票原件、包装、赠品（如购买时含赠品，且需办理退货），一并返回京东，核实属实后，办理返修退换货手续（电子发票无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32c34fe82d9c1b0606a616d5",
+          "source_id": "jd_computer_self",
+          "text": "2、附件、赠品：退货时请务必一并退回，如附件有破损或缺失，将无法办理退货服务，赠品缺失，则无法全额退款；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_e00dbb4d43ef33524a85378f",
+          "source_id": "jd_computer_self",
+          "text": "3、关于物流损：请您在收货时务必仔细验货，如发现商品外包装或商品本身外观存在异常，需当场向配送人员指出，并拒收整个包裹；如您在收货后发现外观异常，请在签收后的24小时内提交退换货申请,可能需要您提供实物照片,以便核实处理。如超时未申请，将无法受理；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_080694d68fa07005ceea4a09",
+          "source_id": "jd_computer_self",
+          "text": "5、对于存储类商品，京东不提供数据保存、导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af3840ea11e09c26c90ab995",
+          "source_id": "jd_computer_self",
+          "text": "6、京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_1f4e1ea20a06716d5161b369",
+          "source_id": "jd_computer_self",
+          "text": "8、如果您在使用时对商品质量表示质疑，您可出具权威机构出具的质量检测报告、鉴定文件，将按照国家法律规定予以处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+          "source_id": "jd_computer_self",
+          "text": "10、任何非京东出售的商品（如：商品序列号不符等，将以京东记载为准），将无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+          "source_id": "jd_computer_self",
+          "text": "11、未经授权的维修、误用、碰撞、疏忽、滥用、进液、事故、改动、不正确的安装所造成的商品问题，或撕毁、涂改标贴、机器序号、防伪标记的，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8a1a8304544e768c73f83076",
+          "source_id": "jd_computer_self",
+          "text": "12、假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_78fad1c27eda6076701c823e",
+          "source_id": "jd_computer_self",
+          "text": "13、未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abd3d7a50fb2b9346e9861fd",
+          "source_id": "jd_computer_self",
+          "text": "14、保修卡等三包凭证与商品不符及被涂改，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+          "source_id": "jd_computer_self",
+          "text": "15、包装含防伪码的商品防伪码一经刮开，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_685e24d488c9f00a4588c785",
+          "source_id": "jd_computer_self",
+          "text": "16、通过软件升级可以排除的故障，您可直接将商品送至当地厂家指定或特约售后服务中心升级解决；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+          "source_id": "jd_computer_self",
+          "text": "17、已激活windows系统或office的商品，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d803cb451f14ac8e747764dc",
+          "source_id": "jd_computer_self",
+          "text": "18、外包装建议在收货之日起保留至少15天。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "question": "自营电脑退货，配件少一个和赠品少一个，在政策里后果一样吗？",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "judgments": [
+        {
+          "chunk_id": "chunk_89032e11481bc76d7379761a",
+          "source_id": "jd_computer_self",
+          "text": "适用范围：笔记本、超极本、上网本、平板电脑、台式机、笔记本配件、平板电脑配件等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ec06dcb6660a71dff7e36bc0",
+          "source_id": "jd_computer_self",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+          "source_id": "jd_computer_self",
+          "text": "（1）商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+          "source_id": "jd_computer_self",
+          "text": "（2）7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b4bc277f5eca921ae80cefa1",
+          "source_id": "jd_computer_self",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+          "source_id": "jd_computer_self",
+          "text": "注：属于质量问题的，商品将返回京东检测，若是性能故障且无非正常使用情况同时为京东所售商品，我们将为您办理退换修。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_dffebba12a7ba89865b325a6",
+          "source_id": "jd_computer_self",
+          "text": "1、如您需要自行确认商品故障，您可按照使用说明书上面的联系方式与厂家售后联系，并携带商品发票及保修卡到当地厂家售后进行性能故障检测。确认性能故障后，请您将厂家售后开具的检测单、商品、附件、保修卡、发票原件、包装、赠品（如购买时含赠品，且需办理退货），一并返回京东，核实属实后，办理返修退换货手续（电子发票无需返回）；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_32c34fe82d9c1b0606a616d5",
+          "source_id": "jd_computer_self",
+          "text": "2、附件、赠品：退货时请务必一并退回，如附件有破损或缺失，将无法办理退货服务，赠品缺失，则无法全额退款；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_e00dbb4d43ef33524a85378f",
+          "source_id": "jd_computer_self",
+          "text": "3、关于物流损：请您在收货时务必仔细验货，如发现商品外包装或商品本身外观存在异常，需当场向配送人员指出，并拒收整个包裹；如您在收货后发现外观异常，请在签收后的24小时内提交退换货申请,可能需要您提供实物照片,以便核实处理。如超时未申请，将无法受理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_080694d68fa07005ceea4a09",
+          "source_id": "jd_computer_self",
+          "text": "5、对于存储类商品，京东不提供数据保存、导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af3840ea11e09c26c90ab995",
+          "source_id": "jd_computer_self",
+          "text": "6、京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_1f4e1ea20a06716d5161b369",
+          "source_id": "jd_computer_self",
+          "text": "8、如果您在使用时对商品质量表示质疑，您可出具权威机构出具的质量检测报告、鉴定文件，将按照国家法律规定予以处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+          "source_id": "jd_computer_self",
+          "text": "10、任何非京东出售的商品（如：商品序列号不符等，将以京东记载为准），将无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+          "source_id": "jd_computer_self",
+          "text": "11、未经授权的维修、误用、碰撞、疏忽、滥用、进液、事故、改动、不正确的安装所造成的商品问题，或撕毁、涂改标贴、机器序号、防伪标记的，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8a1a8304544e768c73f83076",
+          "source_id": "jd_computer_self",
+          "text": "12、假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_78fad1c27eda6076701c823e",
+          "source_id": "jd_computer_self",
+          "text": "13、未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abd3d7a50fb2b9346e9861fd",
+          "source_id": "jd_computer_self",
+          "text": "14、保修卡等三包凭证与商品不符及被涂改，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+          "source_id": "jd_computer_self",
+          "text": "15、包装含防伪码的商品防伪码一经刮开，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_685e24d488c9f00a4588c785",
+          "source_id": "jd_computer_self",
+          "text": "16、通过软件升级可以排除的故障，您可直接将商品送至当地厂家指定或特约售后服务中心升级解决；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+          "source_id": "jd_computer_self",
+          "text": "17、已激活windows系统或office的商品，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d803cb451f14ac8e747764dc",
+          "source_id": "jd_computer_self",
+          "text": "18、外包装建议在收货之日起保留至少15天。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "question": "保修卡写的是另一台电脑的型号，能拿它办自营电脑退换吗？",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "judgments": [
+        {
+          "chunk_id": "chunk_89032e11481bc76d7379761a",
+          "source_id": "jd_computer_self",
+          "text": "适用范围：笔记本、超极本、上网本、平板电脑、台式机、笔记本配件、平板电脑配件等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ec06dcb6660a71dff7e36bc0",
+          "source_id": "jd_computer_self",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+          "source_id": "jd_computer_self",
+          "text": "（1）商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+          "source_id": "jd_computer_self",
+          "text": "（2）7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b4bc277f5eca921ae80cefa1",
+          "source_id": "jd_computer_self",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+          "source_id": "jd_computer_self",
+          "text": "注：属于质量问题的，商品将返回京东检测，若是性能故障且无非正常使用情况同时为京东所售商品，我们将为您办理退换修。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_dffebba12a7ba89865b325a6",
+          "source_id": "jd_computer_self",
+          "text": "1、如您需要自行确认商品故障，您可按照使用说明书上面的联系方式与厂家售后联系，并携带商品发票及保修卡到当地厂家售后进行性能故障检测。确认性能故障后，请您将厂家售后开具的检测单、商品、附件、保修卡、发票原件、包装、赠品（如购买时含赠品，且需办理退货），一并返回京东，核实属实后，办理返修退换货手续（电子发票无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32c34fe82d9c1b0606a616d5",
+          "source_id": "jd_computer_self",
+          "text": "2、附件、赠品：退货时请务必一并退回，如附件有破损或缺失，将无法办理退货服务，赠品缺失，则无法全额退款；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_e00dbb4d43ef33524a85378f",
+          "source_id": "jd_computer_self",
+          "text": "3、关于物流损：请您在收货时务必仔细验货，如发现商品外包装或商品本身外观存在异常，需当场向配送人员指出，并拒收整个包裹；如您在收货后发现外观异常，请在签收后的24小时内提交退换货申请,可能需要您提供实物照片,以便核实处理。如超时未申请，将无法受理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_080694d68fa07005ceea4a09",
+          "source_id": "jd_computer_self",
+          "text": "5、对于存储类商品，京东不提供数据保存、导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af3840ea11e09c26c90ab995",
+          "source_id": "jd_computer_self",
+          "text": "6、京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_1f4e1ea20a06716d5161b369",
+          "source_id": "jd_computer_self",
+          "text": "8、如果您在使用时对商品质量表示质疑，您可出具权威机构出具的质量检测报告、鉴定文件，将按照国家法律规定予以处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+          "source_id": "jd_computer_self",
+          "text": "10、任何非京东出售的商品（如：商品序列号不符等，将以京东记载为准），将无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+          "source_id": "jd_computer_self",
+          "text": "11、未经授权的维修、误用、碰撞、疏忽、滥用、进液、事故、改动、不正确的安装所造成的商品问题，或撕毁、涂改标贴、机器序号、防伪标记的，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8a1a8304544e768c73f83076",
+          "source_id": "jd_computer_self",
+          "text": "12、假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_78fad1c27eda6076701c823e",
+          "source_id": "jd_computer_self",
+          "text": "13、未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abd3d7a50fb2b9346e9861fd",
+          "source_id": "jd_computer_self",
+          "text": "14、保修卡等三包凭证与商品不符及被涂改，无法办理退换货；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+          "source_id": "jd_computer_self",
+          "text": "15、包装含防伪码的商品防伪码一经刮开，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_685e24d488c9f00a4588c785",
+          "source_id": "jd_computer_self",
+          "text": "16、通过软件升级可以排除的故障，您可直接将商品送至当地厂家指定或特约售后服务中心升级解决；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+          "source_id": "jd_computer_self",
+          "text": "17、已激活windows系统或office的商品，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d803cb451f14ac8e747764dc",
+          "source_id": "jd_computer_self",
+          "text": "18、外包装建议在收货之日起保留至少15天。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "question": "自营电脑送检后确认没故障，是退回原机吗，每个厂家都会出无故障单吗？",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "judgments": [
+        {
+          "chunk_id": "chunk_89032e11481bc76d7379761a",
+          "source_id": "jd_computer_self",
+          "text": "适用范围：笔记本、超极本、上网本、平板电脑、台式机、笔记本配件、平板电脑配件等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ec06dcb6660a71dff7e36bc0",
+          "source_id": "jd_computer_self",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+          "source_id": "jd_computer_self",
+          "text": "（1）商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+          "source_id": "jd_computer_self",
+          "text": "（2）7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b4bc277f5eca921ae80cefa1",
+          "source_id": "jd_computer_self",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+          "source_id": "jd_computer_self",
+          "text": "注：属于质量问题的，商品将返回京东检测，若是性能故障且无非正常使用情况同时为京东所售商品，我们将为您办理退换修。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_dffebba12a7ba89865b325a6",
+          "source_id": "jd_computer_self",
+          "text": "1、如您需要自行确认商品故障，您可按照使用说明书上面的联系方式与厂家售后联系，并携带商品发票及保修卡到当地厂家售后进行性能故障检测。确认性能故障后，请您将厂家售后开具的检测单、商品、附件、保修卡、发票原件、包装、赠品（如购买时含赠品，且需办理退货），一并返回京东，核实属实后，办理返修退换货手续（电子发票无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32c34fe82d9c1b0606a616d5",
+          "source_id": "jd_computer_self",
+          "text": "2、附件、赠品：退货时请务必一并退回，如附件有破损或缺失，将无法办理退货服务，赠品缺失，则无法全额退款；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_e00dbb4d43ef33524a85378f",
+          "source_id": "jd_computer_self",
+          "text": "3、关于物流损：请您在收货时务必仔细验货，如发现商品外包装或商品本身外观存在异常，需当场向配送人员指出，并拒收整个包裹；如您在收货后发现外观异常，请在签收后的24小时内提交退换货申请,可能需要您提供实物照片,以便核实处理。如超时未申请，将无法受理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_080694d68fa07005ceea4a09",
+          "source_id": "jd_computer_self",
+          "text": "5、对于存储类商品，京东不提供数据保存、导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af3840ea11e09c26c90ab995",
+          "source_id": "jd_computer_self",
+          "text": "6、京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        },
+        {
+          "chunk_id": "chunk_1f4e1ea20a06716d5161b369",
+          "source_id": "jd_computer_self",
+          "text": "8、如果您在使用时对商品质量表示质疑，您可出具权威机构出具的质量检测报告、鉴定文件，将按照国家法律规定予以处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+          "source_id": "jd_computer_self",
+          "text": "10、任何非京东出售的商品（如：商品序列号不符等，将以京东记载为准），将无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+          "source_id": "jd_computer_self",
+          "text": "11、未经授权的维修、误用、碰撞、疏忽、滥用、进液、事故、改动、不正确的安装所造成的商品问题，或撕毁、涂改标贴、机器序号、防伪标记的，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8a1a8304544e768c73f83076",
+          "source_id": "jd_computer_self",
+          "text": "12、假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_78fad1c27eda6076701c823e",
+          "source_id": "jd_computer_self",
+          "text": "13、未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abd3d7a50fb2b9346e9861fd",
+          "source_id": "jd_computer_self",
+          "text": "14、保修卡等三包凭证与商品不符及被涂改，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+          "source_id": "jd_computer_self",
+          "text": "15、包装含防伪码的商品防伪码一经刮开，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_685e24d488c9f00a4588c785",
+          "source_id": "jd_computer_self",
+          "text": "16、通过软件升级可以排除的故障，您可直接将商品送至当地厂家指定或特约售后服务中心升级解决；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+          "source_id": "jd_computer_self",
+          "text": "17、已激活windows系统或office的商品，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d803cb451f14ac8e747764dc",
+          "source_id": "jd_computer_self",
+          "text": "18、外包装建议在收货之日起保留至少15天。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "question": "自营电脑外包装打算下周扔掉，细则建议至少留多久？",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "judgments": [
+        {
+          "chunk_id": "chunk_89032e11481bc76d7379761a",
+          "source_id": "jd_computer_self",
+          "text": "适用范围：笔记本、超极本、上网本、平板电脑、台式机、笔记本配件、平板电脑配件等",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_ec06dcb6660a71dff7e36bc0",
+          "source_id": "jd_computer_self",
+          "text": "自实际收到商品第二日起7日内可退货，15日内可换货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+          "source_id": "jd_computer_self",
+          "text": "（1）商品质量问题。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+          "source_id": "jd_computer_self",
+          "text": "（2）7日内在商品（含附件）完好前提下申请无理由退货。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_b4bc277f5eca921ae80cefa1",
+          "source_id": "jd_computer_self",
+          "text": "注：注意事项中约定不适合退换的商品除外，特殊规则以商品详情页介绍为准。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+          "source_id": "jd_computer_self",
+          "text": "注：属于质量问题的，商品将返回京东检测，若是性能故障且无非正常使用情况同时为京东所售商品，我们将为您办理退换修。",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_dffebba12a7ba89865b325a6",
+          "source_id": "jd_computer_self",
+          "text": "1、如您需要自行确认商品故障，您可按照使用说明书上面的联系方式与厂家售后联系，并携带商品发票及保修卡到当地厂家售后进行性能故障检测。确认性能故障后，请您将厂家售后开具的检测单、商品、附件、保修卡、发票原件、包装、赠品（如购买时含赠品，且需办理退货），一并返回京东，核实属实后，办理返修退换货手续（电子发票无需返回）；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_32c34fe82d9c1b0606a616d5",
+          "source_id": "jd_computer_self",
+          "text": "2、附件、赠品：退货时请务必一并退回，如附件有破损或缺失，将无法办理退货服务，赠品缺失，则无法全额退款；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_e00dbb4d43ef33524a85378f",
+          "source_id": "jd_computer_self",
+          "text": "3、关于物流损：请您在收货时务必仔细验货，如发现商品外包装或商品本身外观存在异常，需当场向配送人员指出，并拒收整个包裹；如您在收货后发现外观异常，请在签收后的24小时内提交退换货申请,可能需要您提供实物照片,以便核实处理。如超时未申请，将无法受理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_707c68352e1c54a45f162aeb",
+          "source_id": "jd_computer_self",
+          "text": "4、关于商品实物与网站描述不符：因厂家会在没有任何提前通知的情况下更改产品包装、产地或者一些附件，不能确保客户收到的货物与商城图片、产地、附件说明完全一致。只能确保为原厂正品，并且与当时市场上同样主流新品一致；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_080694d68fa07005ceea4a09",
+          "source_id": "jd_computer_self",
+          "text": "5、对于存储类商品，京东不提供数据保存、导出服务，请务必在返修前将商品内的数据自行导出，否则若有数据遗失、损坏等京东不承担责任；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_af3840ea11e09c26c90ab995",
+          "source_id": "jd_computer_self",
+          "text": "6、京东可代您将商品送往厂家进行检测、维修，周期为：自收到商品后之日起，代检：7到15天、代修：30天（不含物流时间，部分商品维修周期可能会延长，具体的以实际情况确定）。在您收到维修返回的商品后请及时进行检查，若存在外观问题，请在24小时内联系京东；如超时未反馈，将无法为您处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_9ea375b20584e635fd7b3d7a",
+          "source_id": "jd_computer_self",
+          "text": "7、京东代为检测的商品如检测无故障会将原物返还给您，同时，将提供无故障检测单。但部分厂家品牌商品无法提供无故障单；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_1f4e1ea20a06716d5161b369",
+          "source_id": "jd_computer_self",
+          "text": "8、如果您在使用时对商品质量表示质疑，您可出具权威机构出具的质量检测报告、鉴定文件，将按照国家法律规定予以处理；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_08a980d5538a8b09a5e46f58",
+          "source_id": "jd_computer_self",
+          "text": "9、液晶显示屏存在3个以内（含3个）亮点属于正常情况；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+          "source_id": "jd_computer_self",
+          "text": "10、任何非京东出售的商品（如：商品序列号不符等，将以京东记载为准），将无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+          "source_id": "jd_computer_self",
+          "text": "11、未经授权的维修、误用、碰撞、疏忽、滥用、进液、事故、改动、不正确的安装所造成的商品问题，或撕毁、涂改标贴、机器序号、防伪标记的，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_8a1a8304544e768c73f83076",
+          "source_id": "jd_computer_self",
+          "text": "12、假性故障或因个人使用环境影响使用效果，经鉴定无性能故障，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_78fad1c27eda6076701c823e",
+          "source_id": "jd_computer_self",
+          "text": "13、未按照使用说明书使用、维护、保管而造成商品损坏，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_abd3d7a50fb2b9346e9861fd",
+          "source_id": "jd_computer_self",
+          "text": "14、保修卡等三包凭证与商品不符及被涂改，无法办理退换货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+          "source_id": "jd_computer_self",
+          "text": "15、包装含防伪码的商品防伪码一经刮开，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_685e24d488c9f00a4588c785",
+          "source_id": "jd_computer_self",
+          "text": "16、通过软件升级可以排除的故障，您可直接将商品送至当地厂家指定或特约售后服务中心升级解决；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+          "source_id": "jd_computer_self",
+          "text": "17、已激活windows系统或office的商品，不支持7天无理由退货；",
+          "relevance": 0,
+          "reason": "不直接支持本题所问事实；仅同范围/其他条款不足以判相关"
+        },
+        {
+          "chunk_id": "chunk_d803cb451f14ac8e747764dc",
+          "source_id": "jd_computer_self",
+          "text": "18、外包装建议在收货之日起保留至少15天。",
+          "relevance": 1,
+          "reason": "直接回答所问事实或其必需条件/例外"
+        }
+      ]
+    }
+  ],
+  "case_count": 12,
+  "pair_count": 300,
+  "snapshot_sha256": "64052ee03900df8fd918f018c8cd8acc9a8941120006726bac0b6ac50a52c74c"
+}

@@ -1,0 +1,3 @@
+# Collect/parse/chunk/encode offline; model weights stay outside the repo.
+-c constraints.txt
+-e .[ingestion,retrieval]

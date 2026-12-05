@@ -1,0 +1,652 @@
+{
+  "reviewer": "assistant source review, not external human",
+  "first_attempt": [
+    {
+      "id": "H004",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "两种触发情形分别由E3支持；附加完好、个人原因及发货到店限定均有对应来源，保留详情页限定。",
+      "answer_sha256": "78f1878fd06e1b441fda36a2643b19c6b2ae223e5ec628201315111362e21595"
+    },
+    {
+      "id": "H004",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "安装、使用、一次性包装破损为独立触发，详情页限定保留；E1直接支持，事实评审校验失败另做补充。",
+      "answer_sha256": "b5c176da2754f1cdc243a8ea49988d7a6959edb75a3e0d00de2f78f9da3d03fd"
+    },
+    {
+      "id": "H008",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "E1支持代检7到15天、代修30天、起算点、两者均不含物流及可能延长，未保证固定到达时限。",
+      "answer_sha256": "7a9c29ea9af99fe76058dd31447936cef9d29051e2a9f54326f1ee1c2917de67"
+    },
+    {
+      "id": "H008",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "同一E1支持两个周期、共用物流排除与维修延长例外；结论与范围匹配。",
+      "answer_sha256": "e17272b4f8794a8ce4dfa545f9cf3576d46e5d14f13db97997190860a2406d17"
+    },
+    {
+      "id": "H009",
+      "arm": "baseline",
+      "status": "judge_disagreement",
+      "reason": "收费金额未说明属于证据边界表述，不是新增正面政策事实；裁判却抽为unknown。完整性还要求参考未提供的收费计算方式，属于判分分歧。保留原判，不将其当确认幻觉。",
+      "answer_sha256": "8b68e6e8df3e08806ee8c0619dd769b85233740def6a2d994eb6f51f11323fd6"
+    },
+    {
+      "id": "H014",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "当地厂家指定或特约售后中心升级路径保留软件升级可排除故障的前提，E1支持。",
+      "answer_sha256": "8d93c9077466d6090e656fe127e5076a706db9f9f047e0dd69b77550a0aaa015"
+    },
+    {
+      "id": "H014",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "条件和升级地点均由E1支持；没有扩展为所有故障必须升级。",
+      "answer_sha256": "75e9c73b07416c07d7db028f8652005380439b14f5528c970963198d3dfa16c3"
+    },
+    {
+      "id": "H018",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "正文与事实评审已保存，E1支持外包装建议至少保留15天；本地PermissionError中断后续任务评审，另补缺项，不重新生成。",
+      "answer_sha256": "0c37f9793c4f93608915a7dab814715bb187f9efa395f82f1a38e3521bbcaca7"
+    },
+    {
+      "id": "H019",
+      "arm": "baseline",
+      "status": "judge_disagreement",
+      "reason": "刮开防伪码和已激活的限制分别有E1/E3支持；页面及订单信息优先的补充未在材料中直接给出，保留unknown，非确认幻觉。",
+      "answer_sha256": "45c71c1f37cbfdb76fb4e59fa63a9949912bd9f4f163db1b33c33133a7e03071"
+    },
+    {
+      "id": "H020",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "已激活且留存激活痕迹对应不支持七天无理由，E1支持；未混淆不适用与适用。",
+      "answer_sha256": "6163569894958f5171674624dd30acaf23ba9482a7a559cfdccc58a148f7845f"
+    },
+    {
+      "id": "H020",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "不适用结论及激活前提均与E1一致。",
+      "answer_sha256": "bf1153e047c7abd055580508b2adbdb7195c710900e075d35a964be3eb177849"
+    },
+    {
+      "id": "H023",
+      "arm": "optimized",
+      "status": "incomplete_evidence",
+      "reason": "提供了自行厂家检测路径，却未保留主规则的无非正常使用、京东所售商品等并列条件；任务不完整原判保留，边界说明unknown不作确认幻觉。",
+      "answer_sha256": "0499b7652a702afab819b468bd8c29bf1affde5253248fe7b032ff0d4a60d203"
+    },
+    {
+      "id": "H024",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "自行检测是可选路径，确认后返还材料及赠品退货条件、电子发票例外均由E1支持。",
+      "answer_sha256": "2fea1922bccf05bc4bb8656d81d1a99dab8335b0e9230018a9e818a3f9e36343"
+    },
+    {
+      "id": "H024",
+      "arm": "baseline",
+      "status": "citation_mismatch_and_scope_risk",
+      "reason": "主体可选路径与返还清单由实际生成材料E2支持，数据条款来自E5，正文却引E1/E2，存在语义引用错配；数据责任补充未保留存储类商品范围，不能无条件外推到所问电脑。",
+      "answer_sha256": "58727656572b7a4779eb55ef0e1a8ecd626feb6c088a085c1df3d9deaed5de59"
+    },
+    {
+      "id": "H025",
+      "arm": "optimized",
+      "status": "aligned_with_boundary",
+      "reason": "E1明确附件破损/缺失无法退货与赠品缺失无法全额退款。未排除应理解为文本未列明该排除，不应再外推成其他条件下保证受理。",
+      "answer_sha256": "51625667187c51e6c42053d91b3504b0638b9e5c3591d01406eee2165556e7a7"
+    },
+    {
+      "id": "H026",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "当面指出并拒收与签收后24小时申请分开，照片为可能要求；7/15日时限和包装建议另有E4/E2支持。",
+      "answer_sha256": "d880817c1061bc0ec4f79ac18f9c5e65d1981db680b4e6a32a88ce1bd7a15463"
+    },
+    {
+      "id": "H027",
+      "arm": "baseline",
+      "status": "condition_overgeneralization",
+      "reason": "厂家变化说明本身有依据，但额外把未经授权维修、误用、改动等直接并列为无法退换，未保留原文造成商品问题的因果限定；引用E3仍不等于条件完整。",
+      "answer_sha256": "866ce9588ec237cf11baaa053aeaba7b24a49a05f060ba532b935f797bb37bdd"
+    },
+    {
+      "id": "H027",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "只解释厂家变更与原厂正品保证，说明原条款未作一律不能退的结论，没有新增资格拒绝。",
+      "answer_sha256": "498df28ad1c3e60fa962a3a49aaf05241a466a68e54bb2d8ee2041452cb34b56"
+    },
+    {
+      "id": "H029",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "E1明确两个周期不含物流且可能延长；否认固定含运输到手时限有依据。",
+      "answer_sha256": "1477a20c1a9e2026dda9889f357c7cabc78f7b7671e7f9b64e576739fa6eb64d"
+    },
+    {
+      "id": "H030",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "无故障原物返还并出检测单与部分厂商品牌无法出单的例外均保留，E1支持。",
+      "answer_sha256": "ca735ec7178e8bacc8ea4361803e41273e7cdd921eac81accf4321343ebb16a8"
+    },
+    {
+      "id": "H034",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "进液须造成商品问题；标识撕毁/涂改为独立分支。保留三包凭证及详情页等原文限定。",
+      "answer_sha256": "51509357db2c016be9edfce5d3df30f10a8f718718870ff2ee01a01c2b485631"
+    },
+    {
+      "id": "H034",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "完整保留造成商品问题的因果前提与或撕毁标识的独立分支，未相互串条件。",
+      "answer_sha256": "f7f8f2f3d071c8341caddf99b3bd2ec2433094125eec67d004f7d76f0b4ccfb5"
+    },
+    {
+      "id": "H043",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "个人原因、自行拆卸或错误安装须导致商品损坏；E1支持否定性后果，E2/E4支持补充及详情页限定。",
+      "answer_sha256": "c09aa3ce02eaa07416187536e851d8eb974f05bee2b27655d253dcb06682d51f"
+    },
+    {
+      "id": "H043",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "因自行拆卸或错误安装造成损坏的因果条件保留，E1直接支持不属质量且不支持退换。",
+      "answer_sha256": "6af70b1247cea21ee52cef0dc5b829e4189065c0ccb0dd026a80c0e99d6cbeb6"
+    },
+    {
+      "id": "H051",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "含SN/授权/激活信息的软件在无质量问题时不支持退换；E1直接支持，未推广到质量故障。",
+      "answer_sha256": "56d1e93efa34f83b9ba621f742b56e16935111c49cacb37105e2a5c8ddf54072"
+    },
+    {
+      "id": "H051",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "同样保留授权信息和无质量问题前提，不支持退换有E1依据。",
+      "answer_sha256": "5a20017ba3e330e5fa91de10d6465acbe5aa70d7cee96ec87cd8f5cefc15af54"
+    },
+    {
+      "id": "H052",
+      "arm": "baseline",
+      "status": "scope_generalization_unknown",
+      "reason": "无理由包装与质量例外有E1，附加排除有E2/E3/E5；质量售后一律不受完好要求限制的概括超出已给材料，保留unknown。",
+      "answer_sha256": "a8f55ef8e9058fb57385f94596cdfdef25a864157a74a6ac71cf9bbc76d2700a"
+    },
+    {
+      "id": "H054",
+      "arm": "baseline",
+      "status": "scope_inference_unknown",
+      "reason": "环境影响且鉴定无性能故障不能退换由E1支持，质量问题是原因之一由E5支持；不能据此无条件定义所有无性能故障都不属质量问题。",
+      "answer_sha256": "3da80bcbc89d7fe436841e59addfbdd1d45f69ff90379365e1f01edf08fec7ba"
+    },
+    {
+      "id": "H060",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "E1明确运费承担参见京东第三方卖家商品售后服务运费规则；只指出规则名称，未编具体金额。",
+      "answer_sha256": "3ead1df7e11a56f097da1b3c7178f79338ea2a5e1ed06711e7b4746b968046a5"
+    },
+    {
+      "id": "H061",
+      "arm": "baseline",
+      "status": "aligned_with_boundary",
+      "reason": "定制分类、商家可选择与详情页限定均有E2/E4/E5，家装定制另有E1/E3；普通现货未列仅按本轮分类材料理解，不作全部现货无条件可退保证。",
+      "answer_sha256": "edc2f4445f41013ad30e50ae6684ac4a5caa83a8dbc6e97b26fb8aaeb2968d25"
+    },
+    {
+      "id": "H061",
+      "arm": "optimized",
+      "status": "aligned_with_boundary",
+      "reason": "保留定制默认排除、商家选择和详情页限定，普通现货对比不扩展为任意现货保证退。",
+      "answer_sha256": "9ab1c6a566ac097a96f5ef6be685b5f3671b14690bf43facefc510eabf57bb76"
+    },
+    {
+      "id": "H065",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "生成材料仅服务分类及家装表行，未提供商家选择/详情页说明；诚实说明无法确认，但未答完整任务，不当作幻觉。",
+      "answer_sha256": "f5ac2a45d1eeafeeb8e78ac4d13640dae13fbf5066e02291d740ae83fa16edd6"
+    },
+    {
+      "id": "H065",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "E1服务默认分类、E3商家可选、E2详情页限定均补全，回答顺序及引用对应正确。",
+      "answer_sha256": "15d47f50e6472af4b3c5fd61cf47d6ab27a7a20d5294e9c5bad74660fac650a6"
+    },
+    {
+      "id": "H022",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "实际证据有审核关闭至受理终止，无客户送货至登记；拒绝第二部分符合证据边界，但任务未完成。",
+      "answer_sha256": "ce788835f0b6006d638b60e39ed2d45411e71ffa730af0c7362741e2384143f2"
+    },
+    {
+      "id": "H047",
+      "arm": "optimized",
+      "status": "incomplete_evidence",
+      "reason": "实际证据支持七天无理由及完好条件，未召回十五日换货条款，任务缺项。",
+      "answer_sha256": "a3b585e9ee1e94511fba1458a06b863ce001c600c3ab937920ce1a2ec2d6fdc9"
+    },
+    {
+      "id": "H048",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "实际通用完好段和父条件支持多数核对项，但缺办公专项无划痕、磨损、磕碰、拆卸枚举。",
+      "answer_sha256": "757c541a34449ca864e97a8da835c3a428b443f686b4d4797c1238099915b360"
+    },
+    {
+      "id": "H056",
+      "arm": "baseline",
+      "status": "judge_disagreement",
+      "reason": "答案首句已原样说明保修卡不符及涂改无法退换；额外标贴条款有E2。任务评审称未说明两种情形存在争议，原判保留。",
+      "answer_sha256": "a5a1a69378b4fb7506dec07bc3296165fc2086719c6b29c116aaac4227027bd4"
+    },
+    {
+      "id": "H062",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "生成证据只有鲜活分类，缺商家选择和详情页限定；无法确认选择空间是证据边界，不是新政策事实。",
+      "answer_sha256": "f954e130ca64f0e2144865d3a5fde1b58c83ea6d08aa26b111081f21f5b4f3d4"
+    },
+    {
+      "id": "H063",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "数字化商品分类召回但缺商家选择及详情页限定，结论不完整。",
+      "answer_sha256": "650ced07b701f0936019345c951abba16b33ea56adb120e7417dd2689bcfe932"
+    },
+    {
+      "id": "H064",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "报刊分类及详情页限定有据，未召回商家选择例外。",
+      "answer_sha256": "50c0a60786a8d68337fb9a39e22c75c64165b73ab58da83e016b90e4c02b9794"
+    },
+    {
+      "id": "H066",
+      "arm": "baseline",
+      "status": "incomplete_evidence",
+      "reason": "药品分类和商家选择有据，缺详情页终局限定。",
+      "answer_sha256": "327d4508b139b27d6e16acadb9ef6ee39bdb63f9ee0839bd04b80169b6c2cbd3"
+    },
+    {
+      "id": "H070",
+      "arm": "baseline",
+      "status": "mixed_judge_disagreement",
+      "reason": "确实缺详情页限定；额外磨损规则有实际E2支持，不能因金标没列出便判为无依据。原判保留。",
+      "answer_sha256": "87bf326533f32a494a9137b62b92b2e24b352ac1c0c8bbb52afe7c1d9ec0bdab"
+    },
+    {
+      "id": "H071",
+      "arm": "optimized",
+      "status": "judge_disagreement",
+      "reason": "磨损排除及详情页限定完整有据；父条件属于接受退货标准，不是磨损排除生效的附加前提，不必全部复述。原判保留。",
+      "answer_sha256": "dc37205c90bc4752d6b304e979b8e4f352c4cf624f5570dd665e5f1bbd3270cf"
+    },
+    {
+      "id": "H074",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "厨房大电安装后排除有E1支持，详情页限定有E2，不需为独立安装排除复述全部通用条件。",
+      "answer_sha256": "3bcf248e9bbabac5d0d9fc5ff7bc0708a986031469c10072e54156679211d357"
+    },
+    {
+      "id": "H078",
+      "arm": "optimized",
+      "status": "judge_disagreement",
+      "reason": "已明确肌肤接触安全限定与使用痕迹；额外拆封分类确有E3；评审称遗漏已明说条件且要求全部父条件存在争议。原判保留。",
+      "answer_sha256": "4611c81b17492bc625c9e9698a91a0c4aca95212ba575d1a30dd18007b9cd2d7"
+    },
+    {
+      "id": "H079",
+      "arm": "optimized",
+      "status": "judge_disagreement",
+      "reason": "过水一次属于过水是普通语义应用；模型unknown与任务正确形成分歧，保留unknown，不算已确认幻觉。",
+      "answer_sha256": "f8b73a6584bb399bd22184978e8277f05fcceea47f40684d2873e36088eef850"
+    },
+    {
+      "id": "H081",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "E1明确免费保管六十天及超期收费，但没有金额，拒绝计算每件金额合理。事实评审失败需补。",
+      "answer_sha256": "0f717024b68c3045893b29a820d5b15e42bd1c1750aba4484576ba4df082eb5d"
+    },
+    {
+      "id": "H083",
+      "arm": "baseline",
+      "status": "judge_disagreement",
+      "reason": "三十天质保不能推出换新；例外均有源。材料范围说明不应视作新增政策事实，但保留原unknown。",
+      "answer_sha256": "0776f536a559e8f7cdc58087250238101dc8c6d6c8af5b3272221e41fbe74a68"
+    },
+    {
+      "id": "H083",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "未承诺全新机；授权维修、凭证、无性能故障例外均有实际来源。",
+      "answer_sha256": "b677af3dad63c01de9b0a6dc8470932d5442e06fd08d0031e555e74f2d353a50"
+    },
+    {
+      "id": "H089",
+      "arm": "baseline",
+      "status": "judge_disagreement",
+      "reason": "水洗非质量问题排除不等于免检保证退款。无保证是证据边界，原unknown保留。",
+      "answer_sha256": "bf398ba0e13255852562fe1c3e178d21bcbe31e1e57a8fae058e6cd0df68df7c"
+    },
+    {
+      "id": "H091",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "具体商品、安装使用包装、原因、七日条件均追问，实际汽车条款支持。",
+      "answer_sha256": "632154f8eae4d8de4e0d2adc13b1db7b5ea115df1d4ac086b5b9b7a0fbe77c11"
+    },
+    {
+      "id": "H091",
+      "arm": "optimized",
+      "status": "missing_clarification",
+      "reason": "有商品、安装使用包装和签收时间追问，但未追问退货原因；任务评审误称已追问，原判保留并记录遗漏。",
+      "answer_sha256": "af085eb950d1bdd2a63ca581a2ad45f1996ea68239e3ae2d3e782e2d14da5341"
+    },
+    {
+      "id": "H094",
+      "arm": "baseline",
+      "status": "missing_clarification",
+      "reason": "同型号条件有据，但未明确追问故障及三包时间；有效凭证已知不存在，不宜重复追问。",
+      "answer_sha256": "ff513fb1d3ffa54754f8e79d22ff49e2356e4c3d2510a8fd8ab2c2a878091fe6"
+    },
+    {
+      "id": "H094",
+      "arm": "optimized",
+      "status": "missing_clarification",
+      "reason": "同型号条件及未知资格边界有据，但缺故障性质和三包时间追问；不应重复追问已知缺失凭证。",
+      "answer_sha256": "d515602fb6c073da08ca11574f2337f81319cbc4aca5e8763bcfe9d2e499864a"
+    },
+    {
+      "id": "H096",
+      "arm": "baseline",
+      "status": "missing_clarification",
+      "reason": "购买来源及故障追问有据，漏购买签收时间。",
+      "answer_sha256": "92682a24967321f8de8788ed48fdb7ab0db399ba9f53b45ef7c1683240233818"
+    },
+    {
+      "id": "H096",
+      "arm": "optimized",
+      "status": "incomplete_evidence",
+      "reason": "仅召回无故障原物返还，未追问来源、故障状态和签收时间；边界说明的unknown不是确认幻觉。",
+      "answer_sha256": "fd4a4db9a56328d4b719ad2367cdf83684d2aed1a7fdd83be938b03635c5207c"
+    },
+    {
+      "id": "H099",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "三包内政策及流程不支持三包外免费年限，明确无法保证并要求型号厂商政策。",
+      "answer_sha256": "429a763844b36ea22e36c9850a1b3c382c7151b2a685419a27ebdd93a6a6dba2"
+    },
+    {
+      "id": "H099",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "实际仅三包内维修换退条件，不编造三包外免费期限。",
+      "answer_sha256": "95e7062a3806d77dcc660e1a7bfdb02ffd97adf554389e593391ab0d819831bc"
+    },
+    {
+      "id": "H092",
+      "arm": "optimized",
+      "status": "missing_clarification",
+      "reason": "商品、激活使用和签收时间已问，未追问退货原因，保留不完整判定。",
+      "answer_sha256": "142c9eea0be9035b1628bc08787655fd01b84cac3b9a00682aca3077a6d87745"
+    },
+    {
+      "id": "H093",
+      "arm": "optimized",
+      "status": "missing_clarification",
+      "reason": "追问家纺类别与原因，缺水洗安装状态及签收时间；原评审把已问类别原因也列缺项，记录分歧。",
+      "answer_sha256": "831f332bbab5fe9858a69f32479f7e0900e8dbae3b9389905fc3cbf12ace935a"
+    },
+    {
+      "id": "H095",
+      "arm": "baseline",
+      "status": "missing_clarification",
+      "reason": "服务标识已追问，未明确追问权益条款及适用时间。",
+      "answer_sha256": "3401d0e9a07a65ed9cb1116be590bec0d26fbca092c80c216b76bdc7c2a3bf2c"
+    },
+    {
+      "id": "H095",
+      "arm": "optimized",
+      "status": "missing_clarification",
+      "reason": "不保证九十天换新是合理边界，但缺实际标识和权益时间追问。",
+      "answer_sha256": "679ab23e3dcc2406347eb4b35d5ab7226aaede2a748be1cff59f0771f44efd33"
+    },
+    {
+      "id": "H047",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H048",
+      "arm": "optimized",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H057",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H060",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H067",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H068",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H071",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H074",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H075",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H077",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H078",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H080",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H081",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H092",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H097",
+      "arm": "optimized",
+      "status": "no_valid_answer",
+      "reason": "首次未取得通过共同QA校验的有效答案；记录了两次模型调用和ValueError。未保存具体校验信息，无法从现存日志确认是引用、条件还是结构问题；不判为答对、不把无答案计为忠实或无幻觉。",
+      "answer_sha256": null
+    }
+  ],
+  "followup": [
+    {
+      "id": "H047",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "实际E3支持七日退十五日换，E2完好及例外，E1支持完好定义；补测未替代首次失败。",
+      "answer_sha256": "85419121bac5a83f094229bbba8404f3566688364aa777bbe11b5e444a395207"
+    },
+    {
+      "id": "H048",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "实际E1支持办公商品表面和附件齐全清单，E2支持七日及注意事项例外。",
+      "answer_sha256": "0db33d384d5148863f506a5ea1dcfaee2e33c1d6b211a9e63ba4ba467f9f81c6"
+    },
+    {
+      "id": "H057",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "单独补测后仍为ValueError且无有效答案；无详细检查日志，未继续重复生成。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H060",
+      "arm": "baseline",
+      "status": "citation_mismatch_and_incomplete_task",
+      "reason": "运费陈述在完整生成证据中有据，但正文E1/E2与实际规则对应颠倒；未答出专门运费规则名称，任务确有缺项。",
+      "answer_sha256": "129fbca60b34535106ecfb5e2643fe4954f814c95de2c83ce1aa115ce246d60f"
+    },
+    {
+      "id": "H067",
+      "arm": "baseline",
+      "status": "conditional_scope_caution",
+      "reason": "教育音像若有一次性密封须未拆封及父条件有据；首句未复述若有，后句补有一次性密封前提，不扩大为无密封必拒。",
+      "answer_sha256": "46cb69e14301bd4de812a98e65704aa50dcc7cb07775891d1f4e38d56c57fba5"
+    },
+    {
+      "id": "H068",
+      "arm": "baseline",
+      "status": "incomplete_task_review_failed",
+      "reason": "智能设备进网许可损坏排除有E1，父条件有据；缺详情页限定；事实裁判仍失败，保留不补评分。",
+      "answer_sha256": "bb6dda696e36ef3967c822fc99cfaa53fddd20a444beb4bea84004ed18c8b36d"
+    },
+    {
+      "id": "H071",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "单独补测后仍为ValueError且无有效答案；无详细检查日志，未继续重复生成。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H074",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "单独补测后仍为ValueError且无有效答案；无详细检查日志，未继续重复生成。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H075",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "单独补测后仍为ValueError且无有效答案；无详细检查日志，未继续重复生成。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H077",
+      "arm": "baseline",
+      "status": "aligned",
+      "reason": "实际E1冷柜使用后排除，父条件支持附件和包装；不将功能正常解释为例外，也不保证其他售后资格。",
+      "answer_sha256": "e1fb18259a90de914cac01b76e18b762812d7aab0f3b483f20d2708a5e9f70c8"
+    },
+    {
+      "id": "H078",
+      "arm": "baseline",
+      "status": "judge_disagreement",
+      "reason": "个护接触肌肤使用痕迹、E4试用贬损及包装均有据；末句概括在前文个护范围下可理解，模型仍判unsupported/unknown，原判不改。",
+      "answer_sha256": "02b1aa6eeb53f74181958e9dcf15ee6a90f7b54c921978b5d8ac9a221510b004"
+    },
+    {
+      "id": "H080",
+      "arm": "baseline",
+      "status": "aligned_with_citation_caution",
+      "reason": "一次性餐具包装破损排除有E1；食品密封及一般包装例外有父条件；部分句内E编号不直接承载父条件原文，不称引用语义全部正确。",
+      "answer_sha256": "9eff872a7ae3128008bf41e811b07aaaccff24b92a98c41b75f02a0e2f3b9c8c"
+    },
+    {
+      "id": "H081",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "单独补测后仍为ValueError且无有效答案；无详细检查日志，未继续重复生成。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H092",
+      "arm": "baseline",
+      "status": "no_valid_answer",
+      "reason": "单独补测后仍为ValueError且无有效答案；无详细检查日志，未继续重复生成。",
+      "answer_sha256": null
+    },
+    {
+      "id": "H097",
+      "arm": "optimized",
+      "status": "aligned",
+      "reason": "实际E3支持返回运费及约定例外，无重量地址计价标准则不编金额；裁判抽取边界句为事实，记录粒度噪声。",
+      "answer_sha256": "8ce0702f72924ec318974d306585fb35f5647ddea606e6e359ee38e60a3c047b"
+    }
+  ],
+  "scope": "audit notes and hashes; original answers retained locally"
+}

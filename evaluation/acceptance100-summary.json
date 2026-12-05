@@ -1,0 +1,232 @@
+{
+  "as_of": "2026-12-05",
+  "complete": true,
+  "evaluation_closed": true,
+  "resume_ready": {
+    "retrieval": true,
+    "faithfulness": "qualified_offline_result_only",
+    "online_hallucination_rate": false
+  },
+  "case_counts": {
+    "total": 100,
+    "retrieval": 80,
+    "negative_or_missing_conditions": 20,
+    "first_generation_attempts_per_arm": 100
+  },
+  "retrieval": {
+    "baseline": {
+      "precision_at_1": 0.8375,
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 0.7833333333333333,
+      "recall_at_5": 0.8270833333333334,
+      "final_precision": 0.2222668650793651,
+      "final_recall": 0.8270833333333334
+    },
+    "optimized": {
+      "precision_at_1": 0.95,
+      "precision_at_3": 0.4625,
+      "recall_at_3": 0.9604166666666666,
+      "recall_at_5": 0.9895833333333334,
+      "final_precision": 0.6701190476190476,
+      "final_recall": 0.9708333333333334
+    }
+  },
+  "first_attempt_quality": {
+    "baseline": {
+      "answers": 100,
+      "facts_reviewed": 87,
+      "facts_unreviewed": 13,
+      "tasks_reviewed": 87,
+      "tasks_unreviewed": 13,
+      "pure_refusals": 2,
+      "claims": 342,
+      "unknown_claims": 9,
+      "faithfulness": 0.9707602339181286,
+      "factual_answers": 85,
+      "model_unsupported_answer_rate": 0.011764705882352941,
+      "correct_over_reviewed": 0.9425287356321839,
+      "complete_over_reviewed": 0.8505747126436781,
+      "unknown_correctness": 0,
+      "unknown_completeness": 0,
+      "refusal_decisions": 15,
+      "appropriate_refusal_rate": 1.0,
+      "unknown_refusal": 0,
+      "note": "模型标签，不是独立人工真值；纯拒答无声明时忠实度不可计算，不计100%。",
+      "valid_answers": 87,
+      "failed_generations": 13,
+      "supported_claims": 332,
+      "unsupported_claims": 1,
+      "unsupported_answers": 1,
+      "supplemented_facts_reviews": 5,
+      "api_calls": 300
+    },
+    "optimized": {
+      "answers": 100,
+      "facts_reviewed": 98,
+      "facts_unreviewed": 2,
+      "tasks_reviewed": 98,
+      "tasks_unreviewed": 2,
+      "pure_refusals": 7,
+      "claims": 221,
+      "unknown_claims": 3,
+      "faithfulness": 0.9864253393665159,
+      "factual_answers": 91,
+      "model_unsupported_answer_rate": 0.0,
+      "correct_over_reviewed": 0.9489795918367347,
+      "complete_over_reviewed": 0.9081632653061225,
+      "unknown_correctness": 0,
+      "unknown_completeness": 0,
+      "refusal_decisions": 18,
+      "appropriate_refusal_rate": 1.0,
+      "unknown_refusal": 0,
+      "note": "模型标签，不是独立人工真值；纯拒答无声明时忠实度不可计算，不计100%。",
+      "valid_answers": 98,
+      "failed_generations": 2,
+      "supported_claims": 218,
+      "unsupported_claims": 0,
+      "unsupported_answers": 0,
+      "supplemented_facts_reviews": 7,
+      "api_calls": 305,
+      "zero_observed_approx_95_upper_bound": 0.03296703296703297
+    }
+  },
+  "raw_model_quality": {
+    "baseline": {
+      "answers": 100,
+      "facts_reviewed": 82,
+      "facts_unreviewed": 18,
+      "tasks_reviewed": 87,
+      "tasks_unreviewed": 13,
+      "pure_refusals": 2,
+      "claims": 320,
+      "unknown_claims": 7,
+      "faithfulness": 0.978125,
+      "factual_answers": 80,
+      "model_unsupported_answer_rate": 0.0,
+      "correct_over_reviewed": 0.9425287356321839,
+      "complete_over_reviewed": 0.8505747126436781,
+      "unknown_correctness": 0,
+      "unknown_completeness": 0,
+      "refusal_decisions": 15,
+      "appropriate_refusal_rate": 1.0,
+      "unknown_refusal": 0,
+      "note": "模型标签，不是独立人工真值；纯拒答无声明时忠实度不可计算，不计100%。"
+    },
+    "optimized": {
+      "answers": 100,
+      "facts_reviewed": 91,
+      "facts_unreviewed": 9,
+      "tasks_reviewed": 97,
+      "tasks_unreviewed": 3,
+      "pure_refusals": 7,
+      "claims": 207,
+      "unknown_claims": 3,
+      "faithfulness": 0.9855072463768116,
+      "factual_answers": 84,
+      "model_unsupported_answer_rate": 0.0,
+      "correct_over_reviewed": 0.9484536082474226,
+      "complete_over_reviewed": 0.9072164948453608,
+      "unknown_correctness": 0,
+      "unknown_completeness": 0,
+      "refusal_decisions": 18,
+      "appropriate_refusal_rate": 1.0,
+      "unknown_refusal": 0,
+      "note": "模型标签，不是独立人工真值；纯拒答无声明时忠实度不可计算，不计100%。"
+    }
+  },
+  "followup": {
+    "attempts": 15,
+    "valid_answers": 9,
+    "remaining_failed": [
+      {
+        "id": "H057",
+        "arm": "baseline",
+        "errors": {
+          "generation": "ValueError"
+        }
+      },
+      {
+        "id": "H071",
+        "arm": "baseline",
+        "errors": {
+          "generation": "ValueError"
+        }
+      },
+      {
+        "id": "H074",
+        "arm": "baseline",
+        "errors": {
+          "generation": "ValueError"
+        }
+      },
+      {
+        "id": "H075",
+        "arm": "baseline",
+        "errors": {
+          "generation": "ValueError"
+        }
+      },
+      {
+        "id": "H081",
+        "arm": "baseline",
+        "errors": {
+          "generation": "ValueError"
+        }
+      },
+      {
+        "id": "H092",
+        "arm": "baseline",
+        "errors": {
+          "generation": "ValueError"
+        }
+      }
+    ],
+    "replaces_first_answers": false,
+    "diagnostic_limit": "日志只存异常类型，未存具体失败检查，不能确认每题的校验失败根因。"
+  },
+  "audit": {
+    "fixed_planned": 30,
+    "fixed_reviewed": 30,
+    "first_records_reviewed": 77,
+    "followup_reviewed": 15,
+    "reviewer": "assistant source review; not external human gold",
+    "model_labels_overwritten": false
+  },
+  "method": {
+    "baseline": "dense top5 + basic prompt + shared validation",
+    "optimized": "hybrid + rerank20 + structural context + production prompt",
+    "shared": "same corpus, scope, parents, model, budget, QA checks, one correction",
+    "model": "deepseek-flash",
+    "faithfulness": "supported claims / all extracted claims; unknown included in denominator",
+    "unsupported_answer_rate": "answers with >=1 unsupported claim / reviewed factual answers",
+    "pure_refusals": "no claims; excluded from claim-based faithfulness and unsupported-answer denominator"
+  },
+  "limitations": [
+    "known-policy reformulated-query holdout, inherited relevance labels",
+    "assistant annotations and same-model judging; source audit required",
+    "comparison includes retrieval and prompt changes, not a one-variable ablation",
+    "同模型评审与助手来源复核，仍有边界句、条件完整性及引用错配分歧，未将原模型标签改高。",
+    "质量指标仅对取得有效答案且评审完成的子集计算，必须同时报告首次失败率。",
+    "补充评审的声明粒度会影响忠实度分母，不解释为产品优化。",
+    "优化组91份事实回答未观察到确认unsupported，不能写成线上零幻觉或下降100%。",
+    "两组均最多一次修正；本实验未测多轮检索、工具任务、线上性能或统计显著性。"
+  ],
+  "historical_code_archive": {
+    "manifest": "evaluation/frozen/acceptance100/manifest.json",
+    "sha256": "c2710081cf65707d679d7de6d43f60b493ee692cb11a34d47f16972855fc3e46",
+    "purpose": "recompute historical scores, not evaluate refactored code"
+  },
+  "hashes": {
+    "config.json": "d6f4aabe6f5d0286414d932bed1a12caf130e95eac4be607d6cfc79d33a6ca7a",
+    "cases-freeze.json": "915ff8244b2054511994e1760810229a20c3fcc257eefae3d50b35270353ee40",
+    "evidence-freeze.json": "b44dd24be54edc274ea826924bb8dc0ca2da0daa354b9830697a1b11915135fd",
+    "retrieval.json": "7fc32ee0f70244b91b0bbd14f6c9f30fae826f02de364e1c884afac01c382a4b",
+    "answers.json": "1103b2b129c77c0f6f4fe9adade435ef3d79225da2c16b25ab8929b56e3a3a48",
+    "review-supplements.json": "606fc64bf8acae6a9c83b22bea37fd42afb3c438244f74f6146eff63589ea56a",
+    "review-supplements-final.json": "1c69dbffdca3fc713252e0fa08804969c5430f26ccfa31354ab860902d44b202",
+    "manual-audit-final.json": "133d22450b309803f181d588345cc23de3ae2c04acf3b1bdccfb798ee36df4db",
+    "audit-plan.json": "97c6cf7b040fb94d457be3eaeaef33fb11666fd201d345dd262e85609da884bf",
+    "generation-followup/answers.json": "cffcbc9d3083381836934da0c7d9316b9e57ec1cbc4b367efae426e56f93d066",
+    "generation-followup/source-audit.json": "129c7842725901698c81e2fbf6f75abd9b3a5e782387c34aaf45797fa3448212"
+  }
+}

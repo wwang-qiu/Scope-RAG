@@ -1,9 +1,13 @@
 """证据到生成的边界：澄清、空证据阻断、开发隔离和引用一致性。"""
 
+import json
 import re
 
+from scope_rag.context import expand_reference_context
 from scope_rag.generation.answer_checks import answer_issues
+from scope_rag.generation.deepseek import AnswerSchemaError
 from scope_rag.generation.evidence import render_context
+from scope_rag.pipelines.request_plan import OrderFacts
 
 
 # 功能：只在显式询问流程图且整个范围无可用流程边时跳过模型，不把召回失败当作无资料。
@@ -45,7 +49,20 @@ def answer_from_evidence(
             "skipped": package.get("skipped", []),
         }
     evidence, parents = package["evidence"], package["parents"]
-    if package["context"] != render_context(evidence, parents):
+    actual = expand_reference_context(package["context"])
+    case_facts = actual.pop("case_facts", [])
+    expected_facts = package.get("case_facts", [])
+    if case_facts != expected_facts:
+        raise ValueError("业务事实与证据包映射不一致")
+    for facts in case_facts:
+        checked = OrderFacts.model_validate(facts, strict=True)
+        if any(
+            e["scope"].get("seller_type") != checked.seller_type
+            or e["scope"].get("product_category") not in {None, checked.category}
+            for e in evidence
+        ):
+            raise ValueError("业务事实与政策证据范围不一致")
+    if actual != json.loads(render_context(evidence, parents)):
         raise ValueError("证据正文与证据包映射不一致")
     mapping = {e["citation_id"]: e for e in evidence}
     if len(mapping) != len(evidence):
@@ -62,10 +79,19 @@ def answer_from_evidence(
         raise ValueError("请在本机配置DeepSeek API Key后再调用生成")
     if require_insufficient and hasattr(client, "evidence_incomplete"):
         client.evidence_incomplete = True
-    answer = client.answer(question, package["context"])
-    usages = [dict(getattr(client, "last_usage", {}))]
+    usages = []
     revision_count = 0
-    for attempt in range(2):
+    try:
+        answer = client.answer(question, package["context"])
+    except AnswerSchemaError as exc:
+        if not callable(getattr(type(client), "repair_schema", None)):
+            raise
+        usages.append(dict(getattr(client, "last_usage", {})))
+        revision_count = 1
+        answer = client.repair_schema(question, package["context"], exc)
+    usages.append(dict(getattr(client, "last_usage", {})))
+    # 结构修正和语义/引用修正共用一次预算，结构修好后不得再开第二次修正。
+    for attempt in range(revision_count, 2):
         text = re.sub(r"【([EP]\d+)】", r"[\1]", answer.answer)
         inline = re.findall(r"\[([EP]\d+)\]", text)
         citations = list(dict.fromkeys(answer.citations))
@@ -86,6 +112,9 @@ def answer_from_evidence(
         if not issues:
             break
         if attempt or not callable(getattr(type(client), "revise", None)):
+            if isinstance(getattr(client, "last_diagnostics", None), dict):
+                # 仅记录程序生成的检查原因，不保存用户问题或无效模型原文。
+                client.last_diagnostics["validation_checks_failed"] = issues
             raise ValueError("；".join(issues))
         answer = client.revise(question, package["context"], answer, issues)
         usages.append(dict(getattr(client, "last_usage", {})))

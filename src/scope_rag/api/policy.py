@@ -17,6 +17,7 @@ router = APIRouter()
 _lock = Lock()
 _runtime = None
 _sessions = SessionStore()
+_long_memory = None
 
 
 class AskRequest(BaseModel):
@@ -27,12 +28,29 @@ class AskRequest(BaseModel):
     strategy: Literal["auto", "single", "multi"] = "auto"
     max_retrieval_rounds: int = Field(default=3, ge=1, le=3)
     session_id: UUID | None = None
+    workflow: Literal["adaptive", "langgraph"] = "langgraph"
+    tool_backend: Literal["local", "mcp"] = "local"
+    skill: str = Field(default="auto", max_length=40, pattern=r"^[a-z_]+$")
+    long_term_memory: bool = False
+
+
+# 功能：用户开启长期记忆后才建立本地数据库；删除操作可读取重启前存在的库。
+def get_long_memory(create=True):
+    global _long_memory
+    from scope_rag.long_memory import LongTermMemory
+
+    root = Path(__file__).resolve().parents[3]
+    path = Path(os.getenv("SCOPE_RAG_MEMORY_DB", str(root / "data/runtime/memory.sqlite3")))
+    if _long_memory is None and (create or path.exists()):
+        _long_memory = LongTermMemory(path)
+    return _long_memory
 
 
 # 功能：首次问答加载模型和数据库连接，后续请求复用，避免重复加载。
 def get_runtime():
     global _runtime
     if _runtime is None:
+        from scope_rag.retrieval.contextual import ContextualPolicySearch
         from scope_rag.retrieval.embedding import BgeEncoder
         from scope_rag.retrieval.hybrid import HybridPolicySearch
         from scope_rag.retrieval.milvus_store import MilvusPolicyStore, PolicyBundle
@@ -46,8 +64,12 @@ def get_runtime():
         )
         try:
             encoder = BgeEncoder(models / "bge-small-zh-v1.5-onnx")
-            search = RerankedPolicySearch(
-                HybridPolicySearch(store), BgeCrossEncoder(models / "bge-reranker-base-onnx")
+            search = ContextualPolicySearch(
+                RerankedPolicySearch(
+                    HybridPolicySearch(store),
+                    BgeCrossEncoder(models / "bge-reranker-base-onnx"),
+                    candidate_k=20,
+                )
             )
         except Exception:
             store.client.close()
@@ -87,7 +109,33 @@ def ask(request: AskRequest, http_request: Request):
             str(request.session_id) if request.session_id else None,
             (request.seller_type, request.category, request.allow_candidates),
         )
-        pipeline = AdaptivePolicyQA(get_runtime, model, phase)
+        memory_info = {"enabled": request.long_term_memory, "matched": False}
+        if request.long_term_memory:
+            saved, memory_info = get_long_memory().recall(
+                sid,
+                (request.seller_type, request.category, request.allow_candidates),
+                request.question,
+            )
+            history = list(dict.fromkeys([*saved, *history]))
+        from scope_rag.context import ContextManager
+
+        history, compression = ContextManager().prepare(request.question, history)
+        pipeline = AdaptivePolicyQA(
+            get_runtime,
+            model,
+            phase,
+            dynamic_evidence=os.getenv("SCOPE_RAG_DYNAMIC_EVIDENCE", "1") == "1",
+        )
+        if request.workflow == "langgraph":
+            from scope_rag.pipelines.graph_qa import GraphPolicyQA
+
+            pipeline = GraphPolicyQA(
+                Path(__file__).resolve().parents[3],
+                pipeline,
+                model,
+                request.tool_backend,
+                request.skill,
+            )
         result = pipeline.run(
             request.question,
             request.seller_type,
@@ -98,8 +146,17 @@ def ask(request: AskRequest, http_request: Request):
             max_hops=request.max_retrieval_rounds,
         )
         result["session_id"] = sid
+        result["long_term_memory"] = memory_info
+        result["context_compression"] = compression
         if result["status"] != "needs_clarification" and result["strategy"] != "direct":
-            _sessions.remember(sid, result["effective_question"])
+            remembered = result.get("effective_question", request.question)
+            _sessions.remember(sid, remembered)
+            if request.long_term_memory:
+                get_long_memory().remember(
+                    sid,
+                    (request.seller_type, request.category, request.allow_candidates),
+                    remembered,
+                )
         return result
     except HTTPException:
         raise
@@ -156,4 +213,20 @@ def close_runtime():
 def clear_session(session_id: UUID):
     with _lock:
         _sessions.forget(str(session_id))
+        durable = get_long_memory(create=False)
+        if durable is not None:
+            durable.forget(str(session_id))
     return {"status": "cleared"}
+
+
+# 功能：列出项目本地可热加载的Skill，不允许HTTP上传或执行未知扩展。
+@router.get("/skills")
+def skill_catalog():
+    from scope_rag.skills import load_skills
+
+    return {
+        "skills": [
+            s.model_dump() for s in load_skills(Path(__file__).resolve().parents[3] / "skills")
+        ],
+        "demo_tools_only": True,
+    }

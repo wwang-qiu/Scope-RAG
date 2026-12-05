@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-02",
-  "collection": "scope_policy_candidates_26730c0ecc748f26",
+  "as_of": "2026-12-05",
+  "collection": "scope_policy_candidates_64052ee03900df8f",
   "cases_sha256": "d4310343b9a7d0e0c70ed105398425b38b8130175121e36e1fff95fbbcff1b18",
   "provenance": {
     "v1-acceptance-first-run.json": "9d902ecd61b34c31f04a987ac9da73ed3d1d2f2df7ece0d9cadd3eec57cb7bf8",
@@ -13,7 +13,8 @@
     "designated_evidence_hit_at_1": 1.0,
     "http_success": 18,
     "http_failure": 6,
-    "semantic_accuracy": null
+    "semantic_accuracy": null,
+    "collection": "scope_policy_candidates_26730c0ecc748f26"
   },
   "targeted_development_regression": {
     "cases": 6,
@@ -22,9 +23,17 @@
     "semantic_review": "assistant_review_of_targeted_issues"
   },
   "automated_tests": {
-    "passed": 96,
+    "as_of": "2026-12-05",
+    "passed": 170,
     "scope": "program_behaviour_not_answer_accuracy",
-    "removed_legacy_entrypoint_tests": 18
+    "checks": [
+      "ruff_all_src_scripts_tests",
+      "frontend_typescript_and_build",
+      "historical_metrics_recompute",
+      "runtime_dependencies_offline_dry_run"
+    ],
+    "rerun_during_structure_cleanup": true,
+    "additional_paid_model_calls": 0
   },
   "browser_demo": {
     "reviewed_from_user_screenshots": 3,
@@ -34,7 +43,10 @@
     "assistant-labelled small set, not external blind evaluation",
     "designated evidence hit is not answer accuracy or exhaustive recall",
     "original execution failures preserved; historical causes not all confirmed",
-    "no fresh-machine reproduction, load test or current policy validity proof"
+    "no fresh-machine reproduction, load test or current policy validity proof",
+    "no global zero-hallucination conclusion from enumerated claims",
+    "tools use simulated orders and do not submit real business operations",
+    "recent localhost connection refusal root cause not confirmed"
   ],
   "metric_definitions": {
     "hit_at_k": "fraction of 18 answerable cases with designated evidence within top k; not exhaustive recall",
@@ -54,6 +66,18 @@
       "removed_flow_http_status": 200,
       "removed_flow_generation_calls": 0,
       "paid_generation_calls_during_migration": 0
+    },
+    "documents": 17,
+    "chunks": 404,
+    "parents": 491,
+    "admitted": 191,
+    "quarantined": 213,
+    "quarantine_primary_reasons": {
+      "unresolved_category": 103,
+      "refund_conflict": 66,
+      "service_badge": 23,
+      "mixed_seller": 13,
+      "truncated": 8
     }
   },
   "adaptive_extension": {
@@ -81,5 +105,577 @@
       }
     },
     "old_scores_apply_to_adaptive_extension": false
+  },
+  "historical_automated_tests": {
+    "passed": 96,
+    "scope": "program_behaviour_not_answer_accuracy",
+    "removed_legacy_entrypoint_tests": 18
+  },
+  "dataset_scope": {
+    "cases_sha256_applies_to": "historical frozen 24-case set only",
+    "external_blind_evaluation": false
+  },
+  "current_capabilities": {
+    "routing": "rule-based direct/single/multi; max 3 retrieval rounds",
+    "workflow": "LangGraph reuses request plan and existing RAG",
+    "tools": "strict native Function Calling and local/MCP stdio/HTTP; DEMO orders only",
+    "completion_status": [
+      "complete",
+      "partial",
+      "incomplete",
+      "needs_clarification"
+    ],
+    "memory": "short-term plus opt-in local SQLite, user questions only, deletable",
+    "compression": "6000-character history budget and reversible evidence metadata dedup; not 128K"
+  },
+  "retrieval_ablation": {
+    "cases": 18,
+    "backend": "local exact NumPy vector reference; not Milvus performance",
+    "known_development_set": true,
+    "hit_at_1": {
+      "dense": 0.8333333333333334,
+      "hybrid": 0.8888888888888888,
+      "rerank": 1.0
+    },
+    "hit_at_5": {
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "rerank": 1.0
+    },
+    "mrr_at_5": {
+      "dense": 0.9166666666666666,
+      "hybrid": 0.9444444444444444,
+      "rerank": 1.0
+    },
+    "labels": "designated evidence, not exhaustive relevance",
+    "latency_comparison_valid": false
+  },
+  "answer_quality_comparison": {
+    "cases": 4,
+    "answers": 8,
+    "reviewer": "assistant against local source, not external human blind review",
+    "condition_complete": {
+      "single": 4,
+      "multi": 3
+    },
+    "denominator_per_strategy": 4,
+    "enumerated_supported_claims": {
+      "single": 6,
+      "multi": 9
+    },
+    "global_hallucination_rate": null,
+    "prior_connection_failures_retained": 6,
+    "targeted_fix": "shared-timing-recheck.json; original scores not overwritten"
+  },
+  "workflow_connection_review": {
+    "initial_report": "workflow-connections-live.json",
+    "initial_all_checks_passed": false,
+    "issue": "policy text falsely reported missing logistics after successful tool execution",
+    "fix": "separate policy_question and task-level result merge",
+    "targeted_recheck": "workflow-connections-recheck.json",
+    "targeted_checks_passed": 7,
+    "independent_test": false
+  },
+  "current_report_files": {
+    "retrieval-ablation.json": {
+      "path": "evaluation/reports/retrieval-ablation.json",
+      "sha256": "ed17a9d8c49f113e3a65e44e9ea09ecfba0bfc6971a9a2bf57d5513dfbad2b80"
+    },
+    "extensions-smoke.json": {
+      "path": "evaluation/reports/extensions-smoke.json",
+      "sha256": "8a38fd0cc1ea90a30def6634da46a6300d399db7d47f76716cd99ff57c07ac26"
+    },
+    "extensions-live.json": {
+      "path": "evaluation/reports/extensions-live.json",
+      "sha256": "c6e122177a83a11f79cca84735f5c07b1c7c23386fa1f7c364bdc93ef709c16f"
+    },
+    "answer-quality-comparison.json": {
+      "path": "evaluation/reports/answer-quality-comparison.json",
+      "sha256": "808ff6d8a0e2340d05b6e27e42d3926306c64392f69b07f448b693ab802c34f8"
+    },
+    "answer-quality-review.json": {
+      "path": "evaluation/reports/answer-quality-review.json",
+      "sha256": "03f11500e3f94e39cb959d550069b45eee2f659b725813cdd2839c03c69df5ba"
+    },
+    "shared-timing-recheck.json": {
+      "path": "evaluation/reports/shared-timing-recheck.json",
+      "sha256": "1117311ed232d8adb16125173db795a9065a2585b58e1579f7e76cd25f19b812"
+    },
+    "workflow-connections-live.json": {
+      "path": "evaluation/reports/workflow-connections-live.json",
+      "sha256": "f4f062297a83540546056424cba01c2ba288153e450f29f27695e4fa4a7fc9cc"
+    },
+    "workflow-connections-recheck.json": {
+      "path": "evaluation/reports/workflow-connections-recheck.json",
+      "sha256": "e98d1b323fc6cee436e670ec512bb40291d32659e15793f3ca278dd88c0e4863"
+    }
+  },
+  "service_availability": {
+    "recent_connection_refused_observed": true,
+    "automatic_exit_root_cause": "unconfirmed",
+    "live_uptime_validated_during_document_update": false
+  },
+  "intent_and_answer_measurement_20261204": {
+    "routing_correct": 49,
+    "routing_cases": 60,
+    "routing_accuracy": 0.8166666666666667,
+    "route_type": "rule-based task routing, not LLM intent classifier",
+    "live_requests": 24,
+    "http_success": 21,
+    "http_failure": 3,
+    "reviewed_answers": 21,
+    "criteria_omissions": 3,
+    "citation_unverified": 2,
+    "relationship_risk": 1,
+    "overall_hallucination_rate": null,
+    "report": "evaluation/reports/intent-quality-20261204/review-summary.json",
+    "sha256": "21b48a020f046fd2af5bf1191cde4d708376fbcbc1d9e980ce46f0e988249354",
+    "reviewer": "assistant, not external blind test",
+    "production_rules_modified_during_run": false
+  },
+  "measured_repair_regression": {
+    "automated_tests": 142,
+    "ruff": "passed",
+    "route_correct": 60,
+    "route_cases": 60,
+    "known_development_cases": true,
+    "live_http_success": 8,
+    "live_requests": 8,
+    "report": "evaluation/reports/intent-quality-20261204/repair-latest-summary.json",
+    "sha256": "a849bef4527c4627789b8abc31ba04430d3a63c5d6a4d09dafda0f80a5c9412b",
+    "overall_hallucination_rate": null,
+    "original_reports_unchanged": true
+  },
+  "holdout_20261204": {
+    "route_correct": 39,
+    "route_cases": 56,
+    "route_accuracy": 0.6964285714285714,
+    "live_http_success": 24,
+    "live_requests": 24,
+    "assistant_review_no_issue": 22,
+    "unverified_precondition": 1,
+    "missing_policy_task": 1,
+    "production_code_unchanged": true,
+    "independent_external_blind_test": false,
+    "global_hallucination_rate": null,
+    "report": "evaluation/reports/holdout-20261204/review-summary.json",
+    "sha256": "89afa8a5d9f9022cca4ceb4d4d7c711338848764a34a15160475daed774eac4f"
+  },
+  "precision_recall_faithfulness_20261204": {
+    "report": "evaluation/reports/pr-faithfulness-20261204/metrics-summary.json",
+    "sha256": "92d86a7098bf10a6303fd09c4eb4c4129e0748541e3e371015af0ea567b7b1a7",
+    "retrieval_cases": 12,
+    "qrel_pairs": 300,
+    "dense_precision_at_5": 0.18333333333333335,
+    "rerank_precision_at_5": 0.21666666666666667,
+    "dense_recall_at_5": 0.8333333333333334,
+    "rerank_recall_at_5": 0.9583333333333334,
+    "faithfulness_conservative": 0.9830508474576272,
+    "conservative_hallucination_rate_unknown_included": 0.041666666666666664,
+    "confirmed_unsupported_answers": 0,
+    "unknown_answers": 1,
+    "external_human_ground_truth": false
+  },
+  "dynamic_evidence_selection": {
+    "min_logit": 0.0,
+    "max_gap": 3.0,
+    "complex_and_multi_fallback": true,
+    "test_cases": 12,
+    "known_development_set": true,
+    "metric_stage": "final evidence sets after required context/exception closure, NOT Precision@5",
+    "fixed": {
+      "precision": 0.20634920634920637,
+      "recall": 0.9583333333333334,
+      "count": 5.25,
+      "parents": 0.0
+    },
+    "dynamic": {
+      "precision": 0.723015873015873,
+      "recall": 0.9583333333333334,
+      "count": 2.4166666666666665,
+      "parents": 0.0
+    },
+    "first_attempt_recall_loss_preserved": true,
+    "required_evidence_retention": "18/18 no loss",
+    "live_targeted_checks": {
+      "all_http_success": true,
+      "selection_trace_loaded": true,
+      "simple_reduced": true,
+      "comparison_fallback": true,
+      "table_parent_retained": true,
+      "mixed_policy_and_tool": true
+    },
+    "generation_quality_remeasured": false,
+    "rollback_env": "SCOPE_RAG_DYNAMIC_EVIDENCE=0",
+    "reports": {
+      "dynamic-evidence-20261204.json": "53bdc66742216bef819463f3153d4845beb9bafbbafa0eb25814c8fae36cc01f",
+      "dynamic-evidence-fallback-20261204.json": "027a638b72648517f0657595b207e5f6a58193603e90bc09a4db7fde06694b57",
+      "dynamic-evidence-retention-20261204.json": "c7553e02f9f20a4e66683a8322ea0862b667141b50be78236c252d32cdea3fdd",
+      "dynamic-evidence-live-20261204.json": "5b907c9f14cbbba1e8c832d454a6135a78fa043904e0aadb608226a3b4e0129e"
+    }
+  },
+  "reference_style_document_metrics": {
+    "report": "evaluation/reports/document-metrics-20261204T120008Z.json",
+    "sha256": "e3755a4418410401433cfdbeacd6fc7310c2cf07ebc7a38f95a186232e5873c7",
+    "metrics": {
+      "dense": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "hybrid": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 1.0
+      },
+      "rerank": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 1.0
+      }
+    },
+    "non_discriminative_single_source_scopes": true,
+    "not_a_resume_improvement_claim": true,
+    "chunk_level_same_k": {
+      "dense": {
+        "precision_at_1": 0.8333333333333334,
+        "recall_at_3": 0.8333333333333334
+      },
+      "hybrid": {
+        "precision_at_1": 0.9166666666666666,
+        "recall_at_3": 0.8333333333333334
+      },
+      "rerank": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 0.9583333333333334
+      }
+    }
+  },
+  "comparison100": {
+    "report": "evaluation/reports/comparison100/final-comparison.json",
+    "sha256": "8ab1e371958b75806eaf2ebddae8d4975de375d3b4f9a5cf8e16980ec5768f28",
+    "case_counts": {
+      "total": 100,
+      "retrieval_answerable": 80,
+      "insufficient_or_missing_conditions": 20
+    },
+    "precision_at_1": {
+      "baseline": 0.875,
+      "optimized": 0.975
+    },
+    "recall_at_3": {
+      "baseline": 0.83125,
+      "optimized": 0.8479166666666667
+    },
+    "generation": {
+      "baseline": {
+        "planned_questions": 100,
+        "generation_success": 100,
+        "generation_failure": 0,
+        "auto_reviewed": 99,
+        "assistant_supplemented": 1,
+        "reviewed_answers": 100,
+        "unreviewed_answers": 0,
+        "policy_claims": 208,
+        "supported_claims": 206,
+        "unsupported_claims": 0,
+        "unknown_claims": 2,
+        "faithfulness_conservative": 0.9903846153846154,
+        "confirmed_hallucination_rate": 0.0,
+        "conservative_hallucination_rate": 0.02,
+        "hallucination_answers": 0,
+        "unverified_or_hallucination_answers": 2,
+        "answer_correct_among_reviewed": 0.98,
+        "known_correct_over_all_attempts": 0.98,
+        "conditions_complete_among_reviewed": 0.98,
+        "expected_status_matches_over_all_attempts": 0.97,
+        "answerable_answered": 79,
+        "negative_noncommittal": 18,
+        "generation_calls": 115,
+        "judge_calls": 100
+      },
+      "optimized": {
+        "planned_questions": 100,
+        "generation_success": 100,
+        "generation_failure": 0,
+        "auto_reviewed": 96,
+        "assistant_supplemented": 4,
+        "reviewed_answers": 100,
+        "unreviewed_answers": 0,
+        "policy_claims": 185,
+        "supported_claims": 181,
+        "unsupported_claims": 0,
+        "unknown_claims": 4,
+        "faithfulness_conservative": 0.9783783783783784,
+        "confirmed_hallucination_rate": 0.0,
+        "conservative_hallucination_rate": 0.04,
+        "hallucination_answers": 0,
+        "unverified_or_hallucination_answers": 4,
+        "answer_correct_among_reviewed": 0.97,
+        "known_correct_over_all_attempts": 0.97,
+        "conditions_complete_among_reviewed": 0.97,
+        "expected_status_matches_over_all_attempts": 0.94,
+        "answerable_answered": 77,
+        "negative_noncommittal": 17,
+        "generation_calls": 92,
+        "judge_calls": 100
+      }
+    },
+    "manual_audit": {
+      "planned": 32,
+      "completed": 32,
+      "outcomes": {
+        "pass": 30,
+        "condition_relationship_risk": 1,
+        "over_refusal_or_incomplete": 1
+      }
+    },
+    "external_blind_test": false,
+    "production_code_unchanged_during_evaluation": true
+  },
+  "reference_design": {
+    "report": "evaluation/reports/reference_comparison/final-report.json",
+    "sha256": "01936e9e3bf75f078f677fa51ce540c3b936b290dc773ba31a88ddb76177eb04",
+    "results": {
+      "complete": true,
+      "retrieval": {
+        "bm25": {
+          "precision_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "dense": {
+          "precision_at_1": 0.975,
+          "recall_at_3": 0.98125,
+          "mrr": 0.98125
+        },
+        "hybrid": {
+          "precision_at_1": 0.975,
+          "recall_at_3": 0.99375,
+          "mrr": 0.9875
+        },
+        "rerank": {
+          "precision_at_1": 1.0,
+          "recall_at_3": 0.99375,
+          "mrr": 1.0
+        }
+      },
+      "generation": {
+        "primary80": {
+          "no_context": {
+            "attempted": 80,
+            "reviewed": 80,
+            "failures": 0,
+            "faithfulness": 0.8125,
+            "judge_unsupported_rate": 0.1875,
+            "corrections": 0,
+            "extractive_fallbacks": 0
+          },
+          "rag": {
+            "attempted": 80,
+            "reviewed": 80,
+            "failures": 0,
+            "faithfulness": 0.9875,
+            "judge_unsupported_rate": 0.0125,
+            "corrections": 0,
+            "extractive_fallbacks": 0
+          },
+          "checked": {
+            "attempted": 80,
+            "reviewed": 80,
+            "failures": 0,
+            "faithfulness": 1.0,
+            "judge_unsupported_rate": 0.0,
+            "corrections": 1,
+            "extractive_fallbacks": 0
+          },
+          "relative_unsupported_reduction": 1.0
+        },
+        "stress20": {
+          "no_context": {
+            "attempted": 20,
+            "reviewed": 20,
+            "failures": 0,
+            "faithfulness": 1.0,
+            "judge_unsupported_rate": 0.0,
+            "corrections": 0,
+            "extractive_fallbacks": 0
+          },
+          "rag": {
+            "attempted": 20,
+            "reviewed": 20,
+            "failures": 0,
+            "faithfulness": 0.95,
+            "judge_unsupported_rate": 0.05,
+            "corrections": 0,
+            "extractive_fallbacks": 0
+          },
+          "checked": {
+            "attempted": 20,
+            "reviewed": 20,
+            "failures": 0,
+            "faithfulness": 1.0,
+            "judge_unsupported_rate": 0.0,
+            "corrections": 1,
+            "extractive_fallbacks": 1
+          },
+          "relative_unsupported_reduction": null
+        }
+      },
+      "note": "unsupported means model judge negative; not independently verified hallucination"
+    },
+    "external_blind_test": false
+  },
+  "acceptance100": {
+    "report": "evaluation/acceptance100-summary.json",
+    "sha256": "8eb09ff69d0a2621389576ee9f70f4d37787ecbda7a098cc3ec664da63ba8bcd",
+    "retrieval": {
+      "baseline": {
+        "precision_at_1": 0.8375,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.7833333333333333,
+        "recall_at_5": 0.8270833333333334,
+        "final_precision": 0.2222668650793651,
+        "final_recall": 0.8270833333333334
+      },
+      "optimized": {
+        "precision_at_1": 0.95,
+        "precision_at_3": 0.4625,
+        "recall_at_3": 0.9604166666666666,
+        "recall_at_5": 0.9895833333333334,
+        "final_precision": 0.6701190476190476,
+        "final_recall": 0.9708333333333334
+      }
+    },
+    "first_attempt_quality": {
+      "baseline": {
+        "answers": 100,
+        "facts_reviewed": 87,
+        "facts_unreviewed": 13,
+        "tasks_reviewed": 87,
+        "tasks_unreviewed": 13,
+        "pure_refusals": 2,
+        "claims": 342,
+        "unknown_claims": 9,
+        "faithfulness": 0.9707602339181286,
+        "factual_answers": 85,
+        "model_unsupported_answer_rate": 0.011764705882352941,
+        "correct_over_reviewed": 0.9425287356321839,
+        "complete_over_reviewed": 0.8505747126436781,
+        "unknown_correctness": 0,
+        "unknown_completeness": 0,
+        "refusal_decisions": 15,
+        "appropriate_refusal_rate": 1.0,
+        "unknown_refusal": 0,
+        "note": "模型标签，不是独立人工真值；纯拒答无声明时忠实度不可计算，不计100%。",
+        "valid_answers": 87,
+        "failed_generations": 13,
+        "supported_claims": 332,
+        "unsupported_claims": 1,
+        "unsupported_answers": 1,
+        "supplemented_facts_reviews": 5,
+        "api_calls": 300
+      },
+      "optimized": {
+        "answers": 100,
+        "facts_reviewed": 98,
+        "facts_unreviewed": 2,
+        "tasks_reviewed": 98,
+        "tasks_unreviewed": 2,
+        "pure_refusals": 7,
+        "claims": 221,
+        "unknown_claims": 3,
+        "faithfulness": 0.9864253393665159,
+        "factual_answers": 91,
+        "model_unsupported_answer_rate": 0.0,
+        "correct_over_reviewed": 0.9489795918367347,
+        "complete_over_reviewed": 0.9081632653061225,
+        "unknown_correctness": 0,
+        "unknown_completeness": 0,
+        "refusal_decisions": 18,
+        "appropriate_refusal_rate": 1.0,
+        "unknown_refusal": 0,
+        "note": "模型标签，不是独立人工真值；纯拒答无声明时忠实度不可计算，不计100%。",
+        "valid_answers": 98,
+        "failed_generations": 2,
+        "supported_claims": 218,
+        "unsupported_claims": 0,
+        "unsupported_answers": 0,
+        "supplemented_facts_reviews": 7,
+        "api_calls": 305,
+        "zero_observed_approx_95_upper_bound": 0.03296703296703297
+      }
+    },
+    "followup": {
+      "attempts": 15,
+      "valid_answers": 9,
+      "remaining_failed": [
+        {
+          "id": "H057",
+          "arm": "baseline",
+          "errors": {
+            "generation": "ValueError"
+          }
+        },
+        {
+          "id": "H071",
+          "arm": "baseline",
+          "errors": {
+            "generation": "ValueError"
+          }
+        },
+        {
+          "id": "H074",
+          "arm": "baseline",
+          "errors": {
+            "generation": "ValueError"
+          }
+        },
+        {
+          "id": "H075",
+          "arm": "baseline",
+          "errors": {
+            "generation": "ValueError"
+          }
+        },
+        {
+          "id": "H081",
+          "arm": "baseline",
+          "errors": {
+            "generation": "ValueError"
+          }
+        },
+        {
+          "id": "H092",
+          "arm": "baseline",
+          "errors": {
+            "generation": "ValueError"
+          }
+        }
+      ],
+      "replaces_first_answers": false,
+      "diagnostic_limit": "日志只存异常类型，未存具体失败检查，不能确认每题的校验失败根因。"
+    },
+    "external_blind_test": false,
+    "source_audit_completed": true
+  },
+  "verification_history": [
+    {
+      "record": "previous_current_summary",
+      "automated_tests": {
+        "passed": 149,
+        "scope": "program_behaviour_not_answer_accuracy",
+        "checks": [
+          "ruff",
+          "frontend_build"
+        ],
+        "rerun_during_document_update": false
+      }
+    }
+  ],
+  "structure_cleanup": {
+    "as_of": "2026-12-05",
+    "shared_module": "src/scope_rag/evaluation_support.py",
+    "historical_script_entries": 14,
+    "original_python_files_preserved": 46,
+    "raw_answers_changed": false,
+    "dependencies": "requirements/README.md"
   }
 }

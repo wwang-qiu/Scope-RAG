@@ -1,0 +1,43 @@
+{
+  "demo_only": true,
+  "orders": [
+    {
+      "order_id": "DEMO-1001",
+      "product": "模拟汽车轮胎",
+      "seller_type": "self_operated",
+      "category": "automotive",
+      "paid_cents": 89900,
+      "state": "delivered",
+      "installed": true,
+      "tracking": [
+        {
+          "step": "已出库",
+          "time": "模拟第1天"
+        },
+        {
+          "step": "已签收",
+          "time": "模拟第3天"
+        }
+      ]
+    },
+    {
+      "order_id": "DEMO-1002",
+      "product": "模拟笔记本电脑",
+      "seller_type": "self_operated",
+      "category": "computer",
+      "paid_cents": 599900,
+      "state": "in_transit",
+      "installed": false,
+      "tracking": [
+        {
+          "step": "已出库",
+          "time": "模拟第1天"
+        },
+        {
+          "step": "运输中",
+          "time": "模拟第2天"
+        }
+      ]
+    }
+  ]
+}

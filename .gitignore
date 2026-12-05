@@ -35,3 +35,6 @@ models/
 # Python 临时文件
 *.tmp
 *.temp
+
+# Local opt-in conversation memory
+data/runtime/

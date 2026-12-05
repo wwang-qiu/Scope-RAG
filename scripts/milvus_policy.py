@@ -162,9 +162,14 @@ def main():
 
                     retriever = HybridPolicySearch(store)
                 if method == "rerank":
+                    from scope_rag.retrieval.contextual import ContextualPolicySearch
                     from scope_rag.retrieval.reranker import BgeCrossEncoder, RerankedPolicySearch
 
-                    retriever = RerankedPolicySearch(retriever, BgeCrossEncoder(args.reranker_dir))
+                    retriever = ContextualPolicySearch(
+                        RerankedPolicySearch(
+                            retriever, BgeCrossEncoder(args.reranker_dir), candidate_k=20
+                        )
+                    )
                 result = retriever.search(
                     args.question,
                     encoder,

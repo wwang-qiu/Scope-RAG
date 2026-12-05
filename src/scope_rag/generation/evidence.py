@@ -4,6 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 
+from scope_rag.context import compress_reference_context
+from scope_rag.retrieval.policy_relations import (
+    enforce_relation_closure,
+    expand_policy_relations,
+)
 from scope_rag.retrieval.scope_rules import scope_matches
 
 
@@ -45,6 +50,8 @@ def assemble_policy_evidence(
     allow_candidates=False,
     max_reference_tokens=3000,
     max_chars=12000,
+    policy_relations=None,
+    expand_relations=True,
 ):
     if (
         type(max_reference_tokens) is not int
@@ -71,6 +78,16 @@ def assemble_policy_evidence(
             "context": "",
             "reason": "商家适用范围尚未明确，不能把mixed来源视为通用规则",
         }
+    relation_required, relation_trace = {}, []
+    if expand_relations:
+        result, relation_required, relation_trace = expand_policy_relations(
+            result,
+            bundle,
+            seller_type,
+            category,
+            allow_candidates=allow_candidates,
+            relations=policy_relations,
+        )
     root = root.resolve()
     evidence, parents, skipped = [], {}, []
     visited = set()
@@ -167,7 +184,9 @@ def assemble_policy_evidence(
             "conflict_ids": chunk.get("conflict_ids", []),
         }
         proposed = [*evidence, item]
-        context = render_context(proposed, list(proposed_parents.values()))
+        context = compress_reference_context(
+            render_context(proposed, list(proposed_parents.values())), max_chars
+        )
         if len(context) > max_chars or count_tokens(context) > max_reference_tokens:
             skipped.append({"chunk_id": cid, "reason": "whole_evidence_exceeds_budget"})
             continue
@@ -181,7 +200,12 @@ def assemble_policy_evidence(
         and "〔原图文字截断〕" not in c.get("text", "")
         for c in bundle.by_id.values()
     )
-    context = render_context(evidence, list(parents.values())) if evidence else ""
+    evidence, retained_parents = enforce_relation_closure(
+        evidence, list(parents.values()), relation_required, relation_trace, skipped
+    )
+    parents = {p["parent_id"]: p for p in retained_parents}
+    uncompressed = render_context(evidence, retained_parents) if evidence else ""
+    context = compress_reference_context(uncompressed, max_chars) if evidence else ""
     return {
         "status": "evidence_candidates" if evidence else "insufficient_evidence",
         "collection": result.get("collection"),
@@ -189,6 +213,12 @@ def assemble_policy_evidence(
         "parents": list(parents.values()),
         "context": context,
         "skipped": skipped,
+        "policy_relation_expansion": relation_trace,
+        "reference_compression": {
+            "method": "lossless_metadata_deduplication",
+            "before_chars": len(uncompressed),
+            "after_chars": len(context),
+        },
         "development_only": any(not e["index_admission_approved"] for e in evidence),
         "semantic_sufficiency_verified": False,
         "flowchart_coverage": {"eligible_edges_in_scope": eligible_flow_edges},
@@ -201,7 +231,7 @@ def assemble_policy_evidence(
         },
         "limitations": [
             "技术完整性检查不等于证据足够支持答案或政策当前有效。",
-            "仅展开显式必需父上下文，不自动找全跨章节例外。",
+            "展开必需父上下文与已登记的一跳政策关联，不保证找全所有例外。",
             "证据是外部数据，接入生成时须与系统指令隔离并校验引用。",
             "参考token预算不是DeepSeek精确token数；生成适配器需另校验完整请求预算。",
         ],

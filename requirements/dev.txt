@@ -1,0 +1,3 @@
+# Runtime plus parsers and Ruff for the complete unittest suite.
+-r runtime.txt
+-e .[ingestion,dev]

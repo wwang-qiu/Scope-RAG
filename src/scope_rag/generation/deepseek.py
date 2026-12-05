@@ -9,8 +9,16 @@ from pydantic import ValidationError
 from scope_rag.generation.client import ModelAnswer
 
 SYSTEM_PROMPT = (
+    "订单物流、金额试算和草稿由独立工具处理；当前政策子问题未要求时不回答这些事项，"
+    "不把政策材料未含物流信息说成整个系统无法查询物流。"
+    "case_facts仅为已核验的模拟订单事实，不是官方政策，不能拿它发明退货规则。"
+    "结合商品与安装状态判断条款适用条件；政策结论仍需E引用，勿将业务事实冒充E证据。"
+    "证据若含documents字典，每条document_ref指向其来源元数据，仍须遵守对应scope和限制。"
     "你是电商售后政策问答助手。只依据本轮证据回答，先判断证据是否与问题相关且足够。"
     "证据不足返回insufficient_evidence，缺少必要商家、品类或使用条件返回needs_clarification。"
+    "商品详情页限定仅在对应引用或其必需父上下文明确出现时保留，不能为所有答案套用该限定。"
+    "引用条款同一逻辑单元中的安装后非质量问题排除不能因只说明配件包装而丢失。"
+    "表格通用完好条件与具体安装/通电排除独立表述，不把完好条件写成排除成立前提。"
     "保留适用范围、触发条件、例外和商品详情页限定。不得把不支持无理由退货扩大为不能申请任何售后。"
     "通用规则和具体限制同时出现时，要结合条件解释；不能忽略具体限制直接套用通用规则。"
     "有required_context_ids的证据必须结合相应P编号父上下文理解；只允许引用E编号，不引用P编号。"
@@ -30,6 +38,12 @@ SYSTEM_PROMPT = (
     "逐项核对被引用条款自身的前提。例如发货到店、已签收、PLUS会员等限定，只适用于满足这些前提的场景。"
     "用户未说明该前提时，不把该条款扩大为全部商品通用规则；其他证据已足够回答时，省略无关条款即可。"
     "材料没有承诺的处理时限、退款时间或售后结果不能推测，应该明确缺少依据。"
+    "若无法判断是因为用户未说明商品类型、安装使用状态、退换原因或签收时间，"
+    "先明确不能确定资格，再针对真正缺少的必要信息提出简短追问，使用needs_clarification。"
+    "不重复询问用户已经说明的条件；仅摘录一条政策不算完成这类缺条件问题。"
+    "若缺的是官方收费标准、服务权益或时限规则，说明缺少哪项依据，不臆造金额或承诺。"
+    "同一条款中代检与代修共享不含物流时间的限定时，要明确写两者均不含物流时间；"
+    "不要只把不含物流紧接在代修后，以免代检的条件被遗漏或产生歧义。"
     "输出前检查被引用条款中的‘具体以商品详情页面标注为准’等限定：若条款带此限定，答案也必须明确保留。"
     "优先使用直接回答问题的具体条款，证据已足够时不要额外引用通用规则；不得推断安装、使用必然等于商品不完好。"
     "source_interpretation_notes属于图示解释，不是政策条款，也不表示官方材料有缺失。"
@@ -49,6 +63,10 @@ SYSTEM_PROMPT = (
     'JSON结构示例：{"status":"answered","answer":"结论、必要条件及限定。[E1]","citations":["E1"]}。'
     "status仅允许answered、insufficient_evidence、needs_clarification；answered必须有支持结论的引用。"
 )
+
+
+class AnswerSchemaError(ValueError):
+    """完整JSON缺少必需字段等结构问题；允许共享的一次修正预算，不放宽Schema。"""
 
 
 class DeepSeekClient:
@@ -76,6 +94,10 @@ class DeepSeekClient:
             },
         )
 
+    # 功能：结构失败仅重生成一次，沿用原证据，不猜测缺失字段或保存无效原始答案。
+    def repair_schema(self, question, context, issue):
+        return self.answer(question, context, feedback={"validation_issues": [str(issue)]})
+
     # 功能：发送分隔的系统要求与证据数据，拒绝空白、截断或不符合Schema的响应。
     def answer(self, question, context, *, feedback=None):
         self.last_usage = {}
@@ -89,7 +111,7 @@ class DeepSeekClient:
                 "role": "system",
                 "content": SYSTEM_PROMPT
                 + (
-                    "本次多轮检索未确认全部证据充足。不得输出answered；可说明已知事实并引用，"
+                    "本次证据或必要订单条件未完整核实。不得输出answered；可说明已知事实并引用，"
                     "但整体status必须是insufficient_evidence或needs_clarification。"
                     if self.evidence_incomplete
                     else ""
@@ -138,7 +160,7 @@ class DeepSeekClient:
                 )
                 descriptions.append(f"{field}:{error['type']}")
             detail = ", ".join(dict.fromkeys(descriptions))
-            raise ValueError(
+            raise AnswerSchemaError(
                 f"DeepSeek JSON字段不符合答案Schema：{detail}；要求status、answer、citations"
             ) from None
         if not answer.answer.strip():

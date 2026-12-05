@@ -1,39 +1,37 @@
 # Scope-RAG
 
-面向电商售后政策的检索增强问答项目。处理网页正文、表格和图片流程图，回答保留适用条件与可追溯引用。
+面向电商售后政策的检索增强问答项目。支持正文、表格和图片资料解析，按商家、品类和审核准入检索，返回带原文引用的答案；通过有界工作流组合政策问答与模拟业务工具。
 
-## 当前实现
+## 当前能力
 
-截至2026-12-02，离线构建、在线问答、HTTP接口和本机网页均已实现。17篇官方政策形成404个知识块、491条父上下文记录。用户已确认人工审核完成；按快照、范围、冲突及截断条件判断，191块可默认检索，213块隔离。审核通过不代表政策当前有效，也不代表所有块均可使用。
+截至2026-12-05，本地语料为17篇京东公开政策、404个知识块、491条父上下文记录。404块均保留向量和来源，其中191块默认可检索、213块隔离。人工文字核对、检索准入、政策当前有效性是三件不同的事。
 
-| 环节 | 实现 | 主要边界 |
+| 环节 | 工具与实现 | 输入 → 输出 |
 | --- | --- | --- |
-| 采集与解析 | httpx、BeautifulSoup；PaddleOCR/PP-StructureV3辅助图片解析，保留人工校订结果 | 不补造未展示的流程和截断文字 |
-| 切分 | 结构优先，段落、表格逻辑行、流程边分别处理，实际tokenizer检查长度 | 当前参数来自开发验证，未证明最优 |
-| 向量化 | BGE-small-zh-v1.5，Tokenizers + ONNX Runtime，CLS与L2归一化 | 404×512 float32；模型放在项目外 |
-| 检索 | Milvus FLAT/COSINE、中文BM25、RRF与BGE-reranker-base | 明确商家与品类，通用来源显式登记，未知范围不自动放开 |
-| 证据与生成 | 必需父上下文、预算、来源哈希、E引用，DeepSeek结构化回答 | 有限输出规则可触发最多一次修正，不等于完整语义验证 |
-| 服务与界面 | FastAPI、React、TypeScript、Vite；后端可直接提供构建页面 | 单机、短期会话消歧；无订单执行、持久会话和流式输出 |
+| 采集解析 | HTTPX、BeautifulSoup，PaddleOCR/PP-StructureV3辅助图片解析与校订 | URL清单 → 原始HTML/图片 → body.md、structure.json、parse.json |
+| 结构切分 | 按章节、段落、表格逻辑行和流程边组织，超长再分窗 | structure.json及图片结构结果 → chunks.json、parents.json、manifest.json、preview.md |
+| 向量化入库 | Tokenizers、ONNX Runtime、BGE-small-zh-v1.5；Milvus FLAT/COSINE | 知识块 → 404×512 float32向量、正文、元数据及索引 |
+| 混合检索 | 中文BM25、向量召回、RRF、BGE-reranker-base | 问题与固定范围 → 排序后的候选及必要父上下文、例外关联 |
+| 自适应问答 | 规则路由；固定交流、单轮检索、最多3轮检索；DeepSeek结构化输出 | 问题、会话、证据 → 答案、状态、引用、调用轨迹 |
+| 工作流与工具 | LangGraph、原生Function Calling、受控JSON Skill、本地函数/MCP | 统一请求计划 → 模拟工具结果、政策回答、逐任务完成状态 |
+| 上下文与记忆 | 历史原话抽取、可逆证据元数据去重；短期内存和可选SQLite | 用户问题历史 → 消歧上下文；不把旧回答作为政策证据 |
+| 服务界面 | FastAPI、React、TypeScript、Vite | 本机网页/API，展示引用、任务状态、工具事实和诊断轨迹 |
 
-离线：资料清单 → 保存原文与图片 → 分类型解析 → 校订审核 → 结构切分 → 向量化 → 快照校验 → Milvus。
+离线统一处理全部语料：来源清单 → 采集 → 分类型解析 → 核对与准入 → 结构切分 → 向量化 → 快照一致性检查 → Milvus。阶段中出现的旧版本报告仅作为历史证据，不是并行运行的另一套知识库。
 
-在线：问题与短期会话消歧 → 复杂度路由。白名单交流直接回复；政策问题按商家/品类和准入过滤，执行单轮或有界多轮检索。每轮使用向量/BM25召回、RRF和重排，组装证据后生成并检查引用，最多修正一次。
+在线先做请求计划，区分交流、政策、模拟工具及混合任务。订单事实必须经工具读取和类型校验，再传给政策分支；物流查询等业务子问题与政策子问题分开。各任务分别返回结果，部分失败保留已有结果并标记partial，不能只凭HTTP 200判断全部成功。详见[整体工作流](docs/architecture.md)。
 
-## 本机启动
+## 启动
 
-环境：Python 3.11以上、Node.js满足frontend/package.json、Docker Desktop Linux容器。已有项目使用现成虚拟环境；首次安装：
+需要Python 3.11以上、符合frontend/package.json的Node.js、Docker Desktop Linux容器。在线、离线解析、OCR及开发依赖已拆分，入口见[依赖说明](requirements/README.md)。模型、原始资料、解析与向量数据另行准备；克隆代码不会自动获得可用知识库。
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[ingestion,retrieval,generation,milvus,hybrid,dev]"
-```
-
-模型、原始资料、解析结果和向量包需另行准备，安装依赖不会自动生成。权重默认位于 `C:\Users\Public\ScopeRAGModels`；PP-StructureV3使用独立解析环境。
-
-在项目根目录启动数据库并构建网页：
-
-```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements/runtime.txt
 docker compose -f deploy/milvus/compose.yaml up -d
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe scripts/milvus_policy.py import
+.\.venv\Scripts\python.exe scripts/milvus_policy.py verify
 cd frontend
 npm ci
 npm run build
@@ -41,97 +39,55 @@ cd ..
 .\scripts\start_web_api.ps1
 ```
 
-按终端提示隐藏输入DeepSeek密钥，看到Uvicorn运行信息后保持终端开启。访问 **http://127.0.0.1:8002/**。网页与API同源，正常演示不需要另开5173。密钥不进入浏览器或仓库；启动脚本不会保存密钥。
+隐藏输入DeepSeek密钥后，保持终端运行，打开 **http://127.0.0.1:8002/**。正常演示网页由后端提供，不需要另开5173。`.env.example`只列配置，启动脚本不会自动加载.env；密钥不会写入仓库或浏览器。默认模型目录为`C:\Users\Public\ScopeRAGModels`，OCR使用独立解析环境。
 
-开发前端时可另开终端运行 `cd frontend; npm run dev`，访问5173并代理到8002。Python源码自动重载为显式可选：`scripts/start_web_api.ps1 -Reload`；默认单进程启动。
-
-## 检查与定位
-
-- `/api/v1/health`：只检查API进程存活。
-- `/api/v1/ready`：预检密钥配置、模型文件、快照完整性及Milvus集合是否存在；不调用收费模型，也不保证模型服务实时可用。
-- `/docs`：HTTP接口说明。
-- 每次请求返回 `X-Request-ID` 和耗时；错误响应包含稳定错误码及请求编号。日志仅记录编号、阶段和异常类型，不记录密钥、问题或政策正文。
-
-问答错误区分运行环境、检索、证据版本和生成阶段。引用编号合法不等于结论正确。安装/激活/拆封/使用等常见条件的句内引用检查只覆盖有限模式；失败时最多修正一次，仍失败则报错。不会因限流或网络故障无限自动重试。
-
-## 审核、索引与验证
-
-人工确认位于 `evaluation/reports/manual-review-confirmation.json`，绑定当前17篇文件哈希。源文件变化需重新审核受影响版本。`scripts/refresh_reviewed_index.py`重建准入元数据，只有检索正文完全相同时才复用向量；不放开未解决冲突和未知范围。
-
-```powershell
-$env:PYTHONPATH = "$PWD\src"
-.\.venv\Scripts\python.exe -m unittest discover -s tests -q
-.\.venv\Scripts\python.exe scripts/milvus_policy.py verify
-.\.venv\Scripts\python.exe scripts/evaluate_web.py --suite reviewed
-```
-
-最后一条会通过本机后端进行真实模型调用并产生费用，候选材料开关关闭。`--suite fixes`仅运行两道生成修正题。当前HTTP评测入口仅保留reviewed和fixes，均默认关闭候选材料。
-
-
-## 目录
-
-```text
-src/scope_rag/ingestion/  解析、切分、审核准入
-src/scope_rag/retrieval/  向量、混合召回、重排与范围规则
-src/scope_rag/generation/ 证据、DeepSeek适配和有限输出检查
-src/scope_rag/api/        问答、存活与就绪接口
-frontend/                React页面及构建配置
-scripts/                 构建、启动、索引同步和评测
-deploy/milvus/           数据库与Attu配置
-data/                    本地原文、解析、知识块和向量
-evaluation/              测试题与本地报告
-tests/                   自动化回归
-docs/                    需求、工作流和学习记录
-```
-
-## 当前边界与剩余工作
-
-本项目是可演示的本地政策问答原型。退款冲突、未确定范围和部分截断内容仍隔离；政策有效日期未完全核实。已完成24题首轮验收及针对性开发复测；外部盲测和全新环境复现尚未完成。公网鉴权、用户隔离、订单操作、持久化会话和流式输出不属于当前版本交付范围。
-
-
-更多说明：[网页启动](frontend/README.md)、[Milvus部署](deploy/milvus/README.md)、[需求](docs/requirements.md)、[工作流](docs/architecture.md)。
+`/api/v1/health`检查进程；`/api/v1/ready`检查本机依赖、配置与快照，不进行收费模型实时探测；`/docs`查看接口。默认单进程、不自动重载。启动、MCP、记忆和连接拒绝排查见[部署说明](docs/deployment.md)。
 
 ## 验证结果
 
-| 检查 | 已观察结果 | 解释 |
+| 验证 | 已记录结果 | 适用范围 |
 | --- | --- | --- |
-| 自动化测试 | 96项通过；Ruff、依赖检查、前端安装构建通过 | 验证程序行为，不代表问答准确率 |
-| 24题冻结首轮 | 18题指定证据全部Top-1；HTTP成功18/24 | 小集合、助手标注；存在6次执行失败及内容问题 |
-| 6题忠实表达开发回归 | HTTP成功6/6，目标问题改善 | 已用于修改，不是独立成绩 |
-| 网页演示 | 普通规则、复杂条件、资料不足三种可见结果符合检查重点 | 用户截图未展开全部引用 |
+| 自动化回归与前端 | 2026-12-05：170项通过；TypeScript检查与生产构建通过 | 程序行为与构建检查，不是回答准确率 |
+| 100题首次对照 | 80题块级P@1：83.75%→95.00%；R@3：78.33%→96.04% | 已知政策的新措辞查询留出；包含检索及提示词改进 |
+| 生成质量 | 首次有效答案87/100→98/100；声明级Faithfulness 97.08%→98.64% | 模型辅助＋失败评审来源补充，仅有效回答子集；原评分分歧保留 |
+| 检索消融 | 18题Hit@1：向量83.33%、融合88.89%、重排100% | 同一开发题集、指定证据；本地精确向量参考，不是Milvus性能评测 |
+| 历史24题首轮 | HTTP成功18/24；18道可回答题指定证据Top-1 | 原快照、助手标注，失败及内容问题保留 |
+| 回答对照 | 4题×单轮/多轮，完整性单轮4/4、多轮3/4 | 助手对照原文复核；共享时限条件曾遗漏，修正后另存定向复测 |
+| 协议与组合任务 | MCP stdio/HTTP、持久记忆、工具与政策组合均有本地验证报告 | 初次混合回答误报物流缺失的失败保留，修正后另存单题复测 |
 
-原始失败不覆盖。评测口径、问题与后续回归见 [验收报告](docs/evaluation.md)；公开摘要和原报告哈希见 [评测摘要](evaluation/results-summary.json)。不要把指定证据命中或HTTP成功写成答案正确率。
+不引用参考项目的成绩，不把HTTP成功、引用合法或指定证据命中写成答案正确率。报告、快照与失败记录见[评测说明](docs/evaluation.md)和[机器可读摘要](evaluation/results-summary.json)。
 
-## 交付与演示
+## 边界
 
-- [复现和排错](docs/deployment.md)：环境、资料包、模型目录、启动顺序和常见问题。
-- [演示与面试](docs/demo-and-interview.md)：三分钟演示、代码入口、取舍和简历表述。
-- [支持范围](docs/supported-scope.md)：191条准入及213条隔离项的边界。
+这是本机演示项目，没有公网鉴权、多租户隔离、流式输出、高并发或全新机器复现结论。只提供DEMO-1001、DEMO-1002模拟订单；物流、退款金额试算、售后草稿均不接入真实京东系统，草稿不提交，试算不代表资格审批。
 
-Python版本快照见requirements-windows.txt，前端依赖使用package-lock.json。Git仓库不含本地资料包、原始资料、模型权重及完整运行报告；克隆代码不等于已有可用知识库。见交付说明准备资料和外部模型。
+规则路由不是训练的分类器；多轮检索不是完整复现论文训练流程。历史压缩基于6000字符预算，不声称128K上下文能力。长期记忆默认关闭，只保存用户问题，可删除。政策有效日期、新旧退款冲突和未知范围仍有限制；213块隔离不等于213处OCR错误。近期曾出现8002连接拒绝，现有证据不足以确认自动退出根因，不宣称稳定性问题已全部解决。
 
-统一数据目录：`data/processed/<source>/<snapshot>/parsed/`、`data/processed/chunks/`、`data/vectors/policies/`。只有一套问答入口：网页/API或`scripts/milvus_policy.py ask`。当前96项测试覆盖保留的全量流程；已移除旧汽车样本入口及其18项测试。路径迁移后集合为`scope_policy_candidates_64052ee03900df8f`，原评测报告保留原快照，不声称重新完成全量生成评测。
+## 目录与阅读
 
-## 自适应回答与对话
-
-| 分支 | 当前实现 |
-| --- | --- |
-| 直接交流 | 你好、谢谢、身份与功能等精确白名单，固定回复，零检索、零生成调用；不让政策问题绕过证据 |
-| 单轮检索 | 一轮混合召回、重排、前5证据及必要上下文，然后生成与引用检查 |
-| 多轮检索 | 检索→结构化充分性评估→补充查询→再次检索；按ID累计，针对原问题重排，最多3轮，组装上限10条且受原证据预算限制 |
-| 回答修正 | 引用或有限条件检查失败最多修正一次；与多轮检索是不同环节 |
-| 短期会话 | 最多6条用户问题、30分钟过期、128个本机会话；追问通过结构化改写消歧，历史回答不当政策证据 |
-
-自动路由采用明确规则，不宣称训练了复杂度分类器。页面可指定单轮/多轮，展示实际轮数、查询和总模型调用数；多轮有充分证据时可在第1轮停止。每轮固定商家、品类、准入和快照。重复查询、无新候选、到达上限会停止；评估故障返回服务错误，不冒充知识缺失。模型的充分性判断不是事实验证。
-
-CLI问答也复用同一API，需先启动8002服务：
-
-```powershell
-.\.venv\Scripts\python.exe scripts/milvus_policy.py ask "京东自营轮胎安装后还能无理由退货吗？" --seller-type self_operated --category automotive --strategy single
+```text
+src/scope_rag/ingestion/   解析、切分、审核准入
+src/scope_rag/retrieval/   向量、混合召回、重排、范围和例外关联
+src/scope_rag/generation/  证据、模型接口、工具调用与有限校验
+src/scope_rag/pipelines/   请求计划、自适应RAG与LangGraph编排
+src/scope_rag/tools/       模拟业务注册表及MCP
+src/scope_rag/             上下文、短期与长期记忆、Skill配置加载
+skills/                   受控JSON能力配置
+frontend/                 本机问答页面
+scripts/                  构建、启动、导入及评测
+deploy/milvus/            数据库与Attu
+data/                     本地数据，模型另存
+evaluation/               题集、评测摘要与本地报告
+tests/                    自动化回归
+docs/                     需求、设计、部署与面试材料
 ```
 
-返回的session_id可通过`--session-id`继续追问。新建会话或更换范围会清空上下文；服务重启会丢失内存会话。当前是本机原型，不提供公网多用户身份隔离。
+统一数据路径为`data/processed/<source>/<snapshot>/parsed/`、`data/processed/chunks/`、`data/vectors/policies/`。当前集合为`scope_policy_candidates_64052ee03900df8f`，实际以本地快照和verify为准。
 
-新增分支已通过96项单元回归、前端构建以及真实Milvus/ONNX配合模拟生成传输的集成验证；该集成验证包含真正的第二轮检索，不是模型质量分数。真实模型开发复测单独记录到`evaluation/reports/adaptive-live-*.json`。96项由保留的80项与新增16项构成，不覆盖历史报告中的测试数量。
+[需求](docs/requirements.md) · [工作流](docs/architecture.md) · [工作流开发历史](docs/history/workflow-development.md) · [部署](docs/deployment.md) · [网页](frontend/README.md) · [数据库](deploy/milvus/README.md) · [面试与演示](docs/demo-and-interview.md) · [范围与冲突](docs/policy-scope-and-conflicts.md)
 
-路由与检索循环有改编复用，原始MIT许可和涉及模块见[第三方声明](THIRD_PARTY_NOTICES.md)。
+路由与检索循环含开源改编复用，相关MIT许可及模块见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+动态证据选择仅用于单轮简单问题，复杂问题和多轮保留宽证据，必需父上下文与已登记例外照常补齐。12题已知开发集在最终证据集合口径下精确率20.63%→72.30%，该历史12题召回率为95.83%，平均5.25→2.42条；扩大到80题后曾发现召回损失，当前已修复负分清空与结构限定漏召回，不能将12题结果推广为整体结论。可用SCOPE_RAG_DYNAMIC_EVIDENCE=0回退，详见评测说明。
+
+当前100题查询措辞留出评测：同一80道可回答题、知识块级口径，基础检索P@1 83.75%、R@3 78.33%，修复后完整检索管线P@1 95.00%、R@3 96.04%。优化包含扩大重排候选及结构限定补召回，不能归因于单一模块。题目基于已知政策与旧金标重新措辞，不是外部盲测。生成与审计已结束：首次有效答案87/100→98/100；有效回答的声明级Faithfulness 97.08%→98.64%。无依据断言回答为1/85→0/91，未知断言另列，不写线上零幻觉或下降100%。15条首次失败单独补测，9条通过、6条基础组仍失败，不覆盖首次成绩。完整口径见[公开评测摘要](evaluation/acceptance100-summary.json)、[评测说明](docs/evaluation.md)及[项目收尾](docs/project-closeout.md)。

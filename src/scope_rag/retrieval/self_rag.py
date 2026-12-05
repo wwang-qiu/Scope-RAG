@@ -34,6 +34,7 @@ class SelfRAGLoop:
             package = self.assemble(merged)
             row = {
                 "round": hop,
+                "policy_relation_expansion": package.get("policy_relation_expansion", []),
                 "query": current_query,
                 "retrieved_ids": [h["chunk_id"] for h in result["hits"]],
                 "new_evidence_count": len(new_ids),

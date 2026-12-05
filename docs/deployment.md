@@ -1,40 +1,44 @@
-# 复现与演示检查
+# 本机部署与排错
 
-## 交付范围
+更新日期：2026-12-05。已在现有Windows环境验证，尚未完成全新机器复现。正常网页由8002后端提供，5173仅用于前端开发。
 
-17篇政策，404个知识块、491条父上下文。191块准入，213块隔离。
-默认演示是本机 FastAPI + React + Milvus + DeepSeek 单次政策问答。
-退款冲突、范围未知和截断材料不因演示而放开。已删除的电脑流程图不恢复。
+## 准备环境与数据
 
-## 环境与资料
-
-当前核验环境：Windows、Python 3.12.10。Python版本快照见根目录
-`requirements-windows.txt`；它记录本机依赖，不是跨平台锁文件。
-前端用 `frontend/package-lock.json` 和 `npm ci`，Node要求见 package.json。
-
-在已安装Python的项目根目录创建虚拟环境并安装：
+在项目根目录运行，在线依赖使用requirements/runtime.txt，其他场景见[依赖说明](../requirements/README.md)；Node版本以frontend/package.json为准。需要Docker Desktop处于Linux容器模式。
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-windows.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+.\.venv\Scripts\python.exe -m pip install -r requirements/runtime.txt
 ```
 
-本地资料包 `dist/scope-rag-data.zip` 解压到项目根目录；包内
-`data-manifest.json` 记录逐文件哈希及主动排除的历史引用。
-模型权重独立准备，默认在 `C:\Users\Public\ScopeRAGModels`。
-资料包不含密钥、模型、虚拟环境、node_modules和数据库卷。
-历史记录中出现被移除图片路径不表示该图片仍参与检索。
+仓库不含模型、完整语料、向量包、运行数据库与完整评测报告。准备与本地manifest一致的数据，不能将任意旧数据包直接当作当前快照。
 
-## 启动顺序
+```text
+C:\Users\Public\ScopeRAGModels\bge-small-zh-v1.5-onnx\model_quantized.onnx
+C:\Users\Public\ScopeRAGModels\bge-small-zh-v1.5-onnx\tokenizer.json
+C:\Users\Public\ScopeRAGModels\bge-reranker-base-onnx\onnx\model.onnx
+data/processed/<source>/<snapshot>/parsed/
+data/processed/chunks/
+data/vectors/policies/
+```
 
-在 Scope-RAG 根目录运行：
+两套模型还需各自配置与tokenizer配套文件。PP-StructureV3在独立解析环境运行，不要把下载权重放进Git仓库。离线流程针对全部17篇执行；恢复已有快照不需要重新OCR。
+
+## 启动数据库、导入并验证
 
 ```powershell
 docker compose -f deploy/milvus/compose.yaml up -d
+docker compose -f deploy/milvus/compose.yaml ps
 $env:PYTHONPATH = "$PWD\src"
 .\.venv\Scripts\python.exe scripts/milvus_policy.py import
 .\.venv\Scripts\python.exe scripts/milvus_policy.py verify
+```
+
+当前集合scope_policy_candidates_64052ee03900df8f；以verify绑定的向量包为准。404行均存储，191默认准入，213隔离；491父上下文不是另一组向量。Attu打开http://127.0.0.1:3000，连接容器内standalone:19530，在default数据库查看。详见[数据库说明](../deploy/milvus/README.md)。
+
+## 构建并启动网页
+
+```powershell
 cd frontend
 npm ci
 npm run build
@@ -42,81 +46,60 @@ cd ..
 .\scripts\start_web_api.ps1
 ```
 
-隐藏输入自己的 DeepSeek 密钥，保持终端运行，打开 http://127.0.0.1:8002/。
-已有当前集合时可以直接 verify，不必重复 import。正常演示不需要5173。
-端口占用先检查已有服务，不要重复启动。根目录404、空响应、依赖未就绪要先定位服务，不能当成模型答案。
+隐藏输入DeepSeek密钥，看到Uvicorn running后保持终端运行，访问http://127.0.0.1:8002/。默认单进程，不启用reload。修改Python代码后Ctrl+C再启动；只改前端需重新build并刷新页面。开发时可另开终端运行npm run dev，5173代理到8002。
 
-## 演示顺序
+## 配置和扩展
 
-1. 检查 `/api/v1/health` 与 `/api/v1/ready`；ready不调用收费模型。
-2. 选择自营/汽车用品，问“轮胎安装后还能无理由退货吗？”；核对安装限制、详情页限定和引用。
-3. 选择自营/电脑，问“出现质量问题办理退换修需要满足哪些条件？”；核对条件与可选检测路径。
-4. 展开引用，比较答案、证据正文、来源链接；引用编号合法不代表语义一定正确。
-5. 问已删除电脑流程图中的步骤，确认说明当前资料不足，而不是编造路径。
+`.env.example`不是自动加载文件。PowerShell用`$env:变量名 = "值"`设置当前进程环境，密钥优先通过启动脚本隐藏输入。不要把真实密钥提交到Git。
 
-真实问答会产生API费用。不要在截图、日志、资料包或仓库中放密钥。
-
-## 已核验与限制
-
-当前 Ruff通过、96项单元测试通过、pip check无冲突、npm ci与构建通过，
-当前 Milvus 集合逐条一致性核验通过。当前机器验证不等于全新机器安装验证。
-24题首轮验收保留失败原始记录；修正后6题开发复测不是独立测试准确率。
-详见 `docs/evaluation.md`。本轮建立本地Git检查点，具体提交号见 `git log -1 --oneline`；是否发布以远程仓库为准。
-政策实时有效性、外部盲测和全新环境复现仍未验证。
-
-## 模型与资料前置检查
-
-默认模型根目录含`bge-small-zh-v1.5-onnx`和`bge-reranker-base-onnx`，每个目录须有本项目编码器认可的manifest、tokenizer和对应ONNX文件，不能只建一个空文件夹。网页后端可通过进程环境变量`SCOPE_RAG_MODELS`修改根目录；Milvus地址用`MILVUS_URI`。CLI另用`--model-dir`/`--reranker-dir`，不要以为网页环境变量自动改变所有脚本。
-
-资料包是本地产物，未发布到GitHub。已有完整资料环境可运行`python scripts/package_data.py`重新打包；只有代码的机器无法凭该命令凭空恢复资料。解压前核对包来源和SHA256，包内manifest记录各成员哈希。PP-StructureV3在独立解析环境，运行已构建知识库不需要重新下载OCR模型。
-
-## 常见启动问题
-
-| 现象 | 检查顺序 |
+| 环境变量 | 用途/默认值 |
 | --- | --- |
-| 找不到start_web_api.ps1 | 先cd到Scope-RAG根目录，不是在用户主目录运行相对路径 |
-| 网页无法连接 | 检查8002是否监听、启动终端是否仍在；关闭终端会停止服务 |
-| 10048端口占用 | 查看8002所属进程，优先复用已运行服务，不盲目结束其他程序 |
-| 首页404或无页面 | 核对启动的是否本项目API；执行前端npm ci与npm run build后再启动 |
-| ready=false | 按返回的依赖项逐一核对模型、快照、密钥配置、Milvus集合 |
-| 模型接口429/超时 | 查看脱敏错误码与请求ID，检查服务商限制；不自动无限重试 |
-| 明明有资料却拒答 | 先查商家/品类和审核准入，再看检索证据；不要直接勾选候选掩盖问题 |
+| DEEPSEEK_API_KEY | 后端密钥；启动脚本可隐藏输入 |
+| DEEPSEEK_MODEL | deepseek-flash |
+| SCOPE_RAG_MODELS | C:\Users\Public\ScopeRAGModels，供API模型目录配置 |
+| MILVUS_URI | http://127.0.0.1:19530，CLI另有显式--uri参数 |
+| SCOPE_RAG_MEMORY_DB | 本地SQLite路径；默认data/runtime/memory.sqlite3，不设置空字符串 |
+| SCOPE_RAG_MCP_URL | 可选管理员HTTP MCP地址；未设时使用stdio子进程 |
+| SCOPE_RAG_APP_NAME / SCOPE_RAG_ENV | 应用名称和运行环境标记 |
 
-## 本机检查命令
+网页选择LangGraph使用模拟业务。仅DEMO-1001（自营汽车用品轮胎，已安装）及DEMO-1002（自营电脑）；普通RAG不执行工具。Skill配置在skills/，每请求重载受控JSON，工具仍须代码注册。
+
+默认stdio MCP自动启动；若要验证HTTP传输，另开项目终端：
 
 ```powershell
 $env:PYTHONPATH = "$PWD\src"
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m ruff check src scripts tests
+.\.venv\Scripts\python.exe -m scope_rag.tools.mcp_server --http --port 8004
+```
+
+再为后端进程设置`SCOPE_RAG_MCP_URL=http://127.0.0.1:8004/mcp`后启动。HTTP仅支持HTTPS或本机HTTP，禁止URL内嵌凭据；不提供公网业务认证。长期记忆需页面主动开启，默认关闭；清除会话删除该持久历史。SQLite是本机存储，不等于多租户记忆系统。
+
+## 验证顺序
+
+1. 浏览器或Invoke-RestMethod访问/api/v1/health，再查看/api/v1/ready。ready不实时请求DeepSeek，不能替代一次真实问答。
+2. 执行milvus_policy.py verify确认数据与向量对应；在默认关闭待审核候选的情况下问轮胎安装规则并展开引用。
+3. 询问已移除电脑流程图应返回本地证据不足，不能声称官方图不存在步骤。
+4. LangGraph查询模拟订单，再测试物流与政策混合任务，检查task_results和completion_status，不能只看200。
+
+```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -q
-.\.venv\Scripts\python.exe scripts/milvus_policy.py verify
+.\.venv\Scripts\python.exe scripts/evaluate_policy_relations.py
 ```
 
-这些检查不请求生成模型。真实问答和HTTP评测需要后端密钥并可能收费；首次验收脚本拒绝覆盖原始报告。要再次评测，先检查脚本参数与报告策略，不能为了得到漂亮结果删除首轮失败记录。
+最近代码验证170项测试、Ruff和前端构建通过。真实模型脚本会产生费用，并可能写报告；运行前看脚本参数与报告覆盖策略，不把原始失败报告重写成成功。评测口径见[evaluation.md](evaluation.md)。
 
-## 当前统一目录
+## 故障定位
 
-```text
-data/raw/<source>/<snapshot>/                  原始网页、图片与采集记录
-data/processed/<source>/<snapshot>/parsed/     body.md、structure.json、parse.json、图片校订结果
-data/processed/chunks/                        全量知识块、父上下文、清单和预览
-data/vectors/policies/                        全量向量及对应知识块、父上下文、清单
-```
+| 现象 | 先做什么 |
+| --- | --- |
+| 找不到start_web_api.ps1 | Set-Location到项目根目录，不能从C:\Users\用户名直接运行相对路径 |
+| 8002端口占用10048 | Get-NetTCPConnection -LocalPort 8002 -State Listen查看监听；确认旧后端所属终端，不盲目结束未知进程 |
+| ERR_CONNECTION_REFUSED | 检查上述监听与后端末尾日志；表示无可用连接，不能仅凭截图判断退出原因。若脚本自动返回，记录最后错误和$LASTEXITCODE |
+| 首页404但health成功 | 确认运行的是本项目API，frontend/dist存在且已build；404与端口拒绝不是同一故障 |
+| ready失败 | 按返回分类检查密钥配置、模型路径、向量包、Docker与集合；不要先反复请求收费模型 |
+| 模型429、连接失败或输出校验失败 | 保留请求ID、阶段与错误类型；有限输出修正不处理网络限流，不无限重试 |
+| MCP本机连接失败 | 确认8004和/mcp、传输选择、后端环境；stdio不需要手工启动HTTP服务 |
+| 回答范围不对/任务部分完成 | 检查商家品类、候选开关、request_plan、订单事实、task_results及本轮E证据 |
 
-不再保留汽车小样本本地索引和独立智谱问答入口。统一问答用网页或`scripts/milvus_policy.py ask`，结构解析用`scripts/parse_policy.py --source <source_id>`，正文含图时显式传`--allow-images`。解析已审核材料会影响审核绑定，不要为了启动网页重复覆盖解析结果。
+近期8002曾停止监听，根因尚未确认；本次只同步文档，不声称已经完成长期稳定性修复。
 
-2026-12-02目录迁移只改变路径、关联元数据和模块名称，404个块的ID、正文、检索文本、准入结果及向量内容保持一致；人工审核绑定已校验。路径改变会导致清单哈希与Milvus快照集合名称变化。原始24题报告仍绑定旧快照并保留原样，不能把旧报告直接称为新快照的完整问答评测。
-
-当前默认目录没有版本后缀；JSON中的schema_version仍是格式校验字段，接口/api/v1仍是API协议版本，不应当作旧样本删除。迁移后保留80项当前链路测试，旧入口18项测试随旧代码移除，不能说当前仍运行98项。
-
-统一迁移核验记录：`evaluation/reports/repository-unification.json`。已验证全部Milvus正文/元数据/向量对应关系、汽车和电脑两道实际检索证据、首页200及已删除流程图零调用拒答。此次不含收费模型生成复测，浏览器已运行的旧后端需重启才能加载新模块和目录。
-
-## 自适应模式运行
-
-后端源码升级后重启start_web_api.ps1，前端重新npm run build。控制评估增加模型调用，适合先单轮验证，再测多轮；不启用候选材料。`python scripts/evaluate_adaptive.py`会通过已启动后端执行5道真实模型开发题并收费，逐次保存报告、不自动重试。CLI ask现在请求8002 API，不再单独读取模型密钥；用返回的session_id和--session-id继续追问。
-
-## 自适应真实模型复测结果
-
-五道开发请求均HTTP 200：直接交流0次模型调用；单轮1轮检索；证据缺少金额的多轮问题实际检索3轮并保留不足结论；追问使用本次会话消歧；已删除流程图零模型调用拒答。初次追问出现回答状态与证据不足措辞不一致，原结果保留。新增状态检查后，定向重跑原问题与追问，两题均HTTP 200，复测未再出现该矛盾。
-
-实际结果见`evaluation/reports/adaptive-live-20261202T103745358335Z.json`和`evaluation/reports/adaptive-followup-20261202T105052880386Z.json`。定向复测共4次模型调用，原问题使用1次受限修正；上述是已知开发题的助手核对，不代表独立准确率或所有措辞都已充分优化。
+动态证据选择默认启用。需要回退时在启动终端设置`$env:SCOPE_RAG_DYNAMIC_EVIDENCE = "0"`再启动；`.env.example`仍不会自动加载。`scripts/history/evaluate_dynamic_evidence.py`使用evaluation/evidence-selection-cases.json执行固定种子与动态种子的离线对照，生成时间戳报告，不调用收费模型。

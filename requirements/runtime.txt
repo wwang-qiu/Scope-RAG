@@ -1,0 +1,3 @@
+# Run the API, retrieval, LangGraph and MCP; no OCR stack.
+-c constraints.txt
+-e .[runtime]

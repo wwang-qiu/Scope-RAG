@@ -1,0 +1,7 @@
+{
+  "name": "return_draft",
+  "description": "生成未提交的模拟退货草稿",
+  "tools": [
+    "draft_demo_return"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "review_status": "assistant_checked_against_current_local_text_not_human_approved",
+  "limitations": "显式有向关联，不穷尽例外，不自动判定优先级或政策当前有效性。",
+  "relations": [
+    {
+      "relation_id": "PR01",
+      "anchor": {
+        "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+        "source_id": "jd_automotive_aftersale",
+        "body_sha256": "402f5286be73ececed4f3cbe4c16b0e15c86eb957375d73b166f88faf8f34fd3",
+        "text_sha256": "3d2f398379d93a204fc4da5ccc2508682b7ef09840d9d0cfcded1c4b55f69626"
+      },
+      "target": {
+        "chunk_id": "chunk_c817635c5233688cb083204e",
+        "source_id": "jd_automotive_aftersale",
+        "body_sha256": "402f5286be73ececed4f3cbe4c16b0e15c86eb957375d73b166f88faf8f34fd3",
+        "text_sha256": "d54395fcefc6d68ef692cc343316188b26fa3121fc9f115a95f3344cb5e61a4d"
+      },
+      "relation_type": "exception",
+      "reason": "七日无理由通用条款需同时查看列举汽车用品的安装使用限制。"
+    },
+    {
+      "relation_id": "PR02",
+      "anchor": {
+        "chunk_id": "chunk_8da2ebdee3d16670ba59c424",
+        "source_id": "jd_automotive_aftersale",
+        "body_sha256": "402f5286be73ececed4f3cbe4c16b0e15c86eb957375d73b166f88faf8f34fd3",
+        "text_sha256": "3d2f398379d93a204fc4da5ccc2508682b7ef09840d9d0cfcded1c4b55f69626"
+      },
+      "target": {
+        "chunk_id": "chunk_ad767abf201b651bbce5186a",
+        "source_id": "jd_automotive_aftersale",
+        "body_sha256": "402f5286be73ececed4f3cbe4c16b0e15c86eb957375d73b166f88faf8f34fd3",
+        "text_sha256": "2f0cf473d9669d7356dfb054af1935b68a7e4e9e53112c37af62f202bc4cbe0d"
+      },
+      "relation_type": "condition",
+      "reason": "无理由退货需保留品质、功能和配件等条件。"
+    },
+    {
+      "relation_id": "PR03",
+      "anchor": {
+        "chunk_id": "chunk_5c13703411d7de30b7743925",
+        "source_id": "jd_automotive_aftersale",
+        "body_sha256": "402f5286be73ececed4f3cbe4c16b0e15c86eb957375d73b166f88faf8f34fd3",
+        "text_sha256": "808e3d7177ebb2805ff07a1d5f686887f867ac3163678a4d909407e366614a39"
+      },
+      "target": {
+        "chunk_id": "chunk_bb27b3e7ab32a0dd3e213edf",
+        "source_id": "jd_automotive_aftersale",
+        "body_sha256": "402f5286be73ececed4f3cbe4c16b0e15c86eb957375d73b166f88faf8f34fd3",
+        "text_sha256": "74a74d3963deffbfd38a7eeacd060720e95ccdd8b61792e3ff8732296915f430"
+      },
+      "relation_type": "exclusion",
+      "reason": "质量问题条目需同时查看消费者原因损坏的排除范围。"
+    },
+    {
+      "relation_id": "PR04",
+      "anchor": {
+        "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "d876a775b43972f8f541efd6d48d429518264929cff6d22c95c302c7677dba21"
+      },
+      "target": {
+        "chunk_id": "chunk_db305058acda611b1a5ba2b3",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "05b4ec8ac6fe68d2d18e80a56c4b63c7a2616951647a8e5630c6fdd08dd991bc"
+      },
+      "relation_type": "exception",
+      "reason": "电脑七日无理由条款需同时查看系统或Office已激活的限制。"
+    },
+    {
+      "relation_id": "PR05",
+      "anchor": {
+        "chunk_id": "chunk_0b426ef79a63bf00b638fb11",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "d876a775b43972f8f541efd6d48d429518264929cff6d22c95c302c7677dba21"
+      },
+      "target": {
+        "chunk_id": "chunk_192f5c385fca8c236691f1ce",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "fca0877669bbf2b8421297346f72b1c55985fd673ced8effd82048415afbbda5"
+      },
+      "relation_type": "exception",
+      "reason": "电脑七日无理由条款需同时查看包装防伪码刮开的限制。"
+    },
+    {
+      "relation_id": "PR06",
+      "anchor": {
+        "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "1251f76fed01dc15f1c203d00fea4a997dc995c6d594c5da40e7ad62cc9f2329"
+      },
+      "target": {
+        "chunk_id": "chunk_d9ccdbe557f05863396751c6",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "ffc8cd40660b38053fe64a43d912ae51c9bdef39e83cf4d46dd80910132a3fd8"
+      },
+      "relation_type": "condition",
+      "reason": "质量问题短条款需同时查看检测和正常使用条件。"
+    },
+    {
+      "relation_id": "PR07",
+      "anchor": {
+        "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "1251f76fed01dc15f1c203d00fea4a997dc995c6d594c5da40e7ad62cc9f2329"
+      },
+      "target": {
+        "chunk_id": "chunk_d0c0df96457e815d3773ce1f",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "20a613f0660b88286fd4bd6acdb64987bd520cfe6889f8d8a87aeb3f448639b4"
+      },
+      "relation_type": "exclusion",
+      "reason": "质量问题条目需同时查看误用、维修等排除情形。"
+    },
+    {
+      "relation_id": "PR08",
+      "anchor": {
+        "chunk_id": "chunk_abb11ee2685aa8a8755138d3",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "1251f76fed01dc15f1c203d00fea4a997dc995c6d594c5da40e7ad62cc9f2329"
+      },
+      "target": {
+        "chunk_id": "chunk_6125a2b2fe966fd1965cd6ad",
+        "source_id": "jd_computer_self",
+        "body_sha256": "ff12ecd2de7becf2cc32939fb4511bef8d655856d7dbfc94a3942f8b71cf9d62",
+        "text_sha256": "bf46cc8fb3d296aa458499488eaab2ab4358f7476078ff80e5e9efc7def146ca"
+      },
+      "relation_type": "condition",
+      "reason": "办理售后还需核实为京东出售商品。"
+    }
+  ]
+}

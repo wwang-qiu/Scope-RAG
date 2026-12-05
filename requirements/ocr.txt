@@ -1,0 +1,6 @@
+# Install in a separate Python 3.12 OCR environment; models are downloaded separately.
+httpx==0.28.1
+pillow==12.1.0
+paddleocr==3.7.0
+paddlepaddle==3.2.0
+paddlex==3.7.2

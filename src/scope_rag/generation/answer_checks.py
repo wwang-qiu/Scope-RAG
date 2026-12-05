@@ -27,6 +27,25 @@ def answer_issues(answer, text, cited_evidence, parents):
     # 功能：拦截已发现的过度解读；这是有限表达规则，不是通用法律/语义判定器。
     rejection = r"(?:不作|不按|不作为|不属于|不算|不构成)[^。；\n]{0,18}(?:描述不符|与描述不符)"
     support = "\n".join(e["text"] for e in cited_evidence)
+    # 已知周期条款的共享限定需覆盖代检与代修，不能只挂在最后一项后。
+    if (
+        answer.status == "answered"
+        and "代检" in support
+        and "代修" in support
+        and "不含物流" in support
+        and "代检" in text
+        and "代修" in text
+    ):
+        shared = re.search(
+            r"(?:均|都|两者|二者|上述周期|以上周期|这两个周期)[^。；\n]{0,16}不含物流",
+            text,
+        )
+        parenthetical = re.search(r"[（(][^）)]{0,8}不含物流[^）)]{0,8}[）)]", text)
+        if not shared and not parenthetical and text.count("不含物流") < 2:
+            issues.append(
+                "代检与代修共享不含物流时间的限定：明确写两者均不含物流时间，"
+                "或分别说明，不能只把限定紧接在代修后"
+            )
     if not re.search(rejection, support):
         for sentence in re.split(r"[。；\n]", text):
             if re.search(rejection, sentence) and not any(
@@ -45,6 +64,14 @@ def answer_issues(answer, text, cited_evidence, parents):
                 )
     if answer.status != "answered":
         return issues
+    # 同一条明确安装排除不能在回答包装问题时丢掉；不凭通用完好条件发明排除。
+    if (
+        "安装后非质量问题不支持退换货" in support
+        and any(w in support for w in ("遥控器", "独立包装"))
+        and any(w in text for w in ("遥控器", "独立包装"))
+        and not re.search(r"安装[^。；\n]{0,20}非质量[^。；\n]{0,12}不支持", text)
+    ):
+        issues.append("同条包装说明还含安装后非质量问题排除，请独立保留，不承诺满足包装就一定可退")
     evidence_map = {e["citation_id"]: e for e in cited_evidence}
     parent_map = {p["context_id"]: p["text"] for p in parents}
     # 只处理常见明确触发词；不根据词语重合宣称整句话语义正确。
@@ -66,6 +93,14 @@ def answer_issues(answer, text, cited_evidence, parents):
             + "\n".join(parent_map[pid] for pid in e.get("required_context_ids", []))
             for e in sources
         )
+        if re.search(r"(?:详情页|详情页面).*?为准", claim) and not re.search(
+            r"(?:详情页|详情页面).*?为准", support
+        ):
+            issues.append("句内引用没有直接支持商品详情页限定，删除模板化补充或引用实际支持条款")
+        if "不适用7天无理由" in support.replace(" ", "") and re.search(
+            r"该结论需结合.*(?:完好|包装)", claim
+        ):
+            issues.append("具体排除独立适用，不把通用完好条件写成排除成立的前提")
         for name, pattern in conditions.items():
             if re.search(pattern, claim) and name not in support:
                 issues.append(
